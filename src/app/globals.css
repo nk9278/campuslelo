@@ -1,0 +1,593 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Brand palette — sampled from the CampusLelo logo (Oct 2026) ───────────
+     navy #012858 ("Campus"), deep navy #011B40, royal blue #024692 (cap / C),
+     red #EB1B11 ("Lelo") → accessible CTA red #E0170F (4.88:1 with white),
+     orange-red #FB4312 (gradient start, decorative / large text only),
+     deep red #C90D11 (gradient end, hover). */
+  --color-background: #F6F8FB;
+  --color-foreground: #0F172A;
+  --color-primary: #012858;
+  --color-secondary: #024692;
+  --color-navy: #012858;
+  --color-navy-deep: #011B40;
+  --color-navy-light: #024692;
+  --color-brand-blue: #024692;
+  /* Primary CTA — logo red */
+  --color-accent: #E0170F;
+  --color-orange: #E0170F;
+  --color-brand-red: #E0170F;
+  --color-brand-red-dark: #C90D11;
+  --color-brand-orange: #FB4312;
+
+  /* Tailwind's orange scale re-mapped to the logo's red-orange so every
+     existing orange-* utility follows the brand. 500+ pass 4.5:1 on white. */
+  --color-orange-50: #FFF4F2;
+  --color-orange-100: #FFE6E1;
+  --color-orange-200: #FFC9BE;
+  --color-orange-300: #FF9E8A;
+  --color-orange-400: #FB4312;
+  --color-orange-500: #D4140D;
+  --color-orange-600: #C90D11;
+  --color-orange-700: #A50B0F;
+  --color-orange-800: #840A0E;
+  --color-orange-900: #6B0B0F;
+  --color-orange-950: #3D0507;
+  /* Semantic */
+  --color-surface: #F6F8FB;
+  --color-success: #16A34A;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-muted: #475569;
+  --color-border: #E5E9F0;
+  --font-heading: var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-body: var(--font-plus-jakarta), system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Everything is sized in rem, so this one value scales text, spacing, cards and containers together.
+     Phones 100% (16px body text). Tablet and desktop 96%, which is 20% bigger than the earlier 80%,
+     so max-w-7xl is about 1180px with gutters either side instead of 1024px. */
+  font-size: 100%;
+}
+@media (min-width: 768px) {
+  html { font-size: 96%; }
+}
+
+body {
+  font-family: var(--font-body, system-ui, sans-serif);
+  color: var(--color-foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #F6F8FB;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading, system-ui, sans-serif);
+}
+
+/* Page and section titles use the serif; card titles (h3 and below) stay sans for legibility in UI */
+h1, h2 {
+  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  font-optical-sizing: auto;
+}
+
+/* ── Marquee ── */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-33.3333%); }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;   /* faster on mobile (cards narrower) */
+}
+
+@media (min-width: 768px) {
+  .animate-marquee {
+    animation-duration: 28s;               /* original speed on desktop */
+  }
+}
+
+/* ── News sidebar auto-scroll ── */
+@keyframes newsScroll {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+.animate-news-scroll {
+  animation: newsScroll 22s linear infinite;
+}
+
+@media (min-width: 768px) {
+  .animate-news-scroll {
+    animation-duration: 30s;
+  }
+}
+
+/* ── Guides horizontal scroll ── */
+@keyframes guidesScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-guides-scroll {
+  animation: guidesScroll 28s linear infinite;
+}
+
+@media (min-width: 768px) {
+  .animate-guides-scroll {
+    animation-duration: 40s;
+  }
+}
+
+.guides-pause-on-hover:hover .animate-guides-scroll {
+  animation-play-state: paused;
+}
+
+/* ── Prevent horizontal overflow site-wide ── */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* ── Existing animations ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ── Long-form content (blog bodies, guides) ─────────────────────────────────
+   The `prose` classes were used without @tailwindcss/typography installed, so
+   HTML article bodies rendered unstyled (h2 at 16px/400). Minimal equivalent.
+   :where() keeps specificity at 0 so utility classes on the element still win. */
+:where(.prose) { color: #374151; line-height: 1.75; }
+:where(.prose) :where(h2) { font-size: 1.25rem; font-weight: 800; color: #111827; margin: 2rem 0 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid #f3f4f6; line-height: 1.35; }
+:where(.prose) :where(h3) { font-size: 1.05rem; font-weight: 700; color: #111827; margin: 1.5rem 0 0.5rem; line-height: 1.4; }
+:where(.prose) :where(p) { margin: 0 0 1rem; }
+:where(.prose) :where(ul, ol) { margin: 0 0 1rem; padding-left: 1.4rem; }
+:where(.prose) :where(ul) { list-style: disc; }
+:where(.prose) :where(ol) { list-style: decimal; }
+:where(.prose) :where(li) { margin: 0.3rem 0; }
+:where(.prose) :where(a) { color: #C90D11; text-decoration: underline; text-underline-offset: 2px; }
+:where(.prose) :where(strong) { color: #111827; font-weight: 700; }
+:where(.prose) :where(table) { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.875rem; }
+:where(.prose) :where(th) { text-align: left; font-weight: 700; color: #111827; background: #f9fafb; border-bottom: 2px solid #e5e7eb; padding: 0.5rem 0.75rem; white-space: nowrap; }
+:where(.prose) :where(td) { border-bottom: 1px solid #f3f4f6; padding: 0.5rem 0.75rem; vertical-align: top; }
+:where(.prose) :where(blockquote) { border-left: 4px solid #FF9E8A; background: #FFF4F2; padding: 0.5rem 1rem; margin: 1rem 0; border-radius: 0 0.5rem 0.5rem 0; }
+:where(.prose) :where(em) { font-style: italic; }
+
+/* ── Accessibility foundations (UI/UX audit, Oct 2026) ───────────────────────── */
+
+/* Visible keyboard focus everywhere. Many components use outline-none for mouse
+   users; :focus-visible restores a clear ring only for keyboard navigation. */
+:where(a, button, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 3px solid #024692;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Skip link — hidden until focused with the keyboard */
+.skip-link {
+  position: absolute; left: 8px; top: -100px; z-index: 1000;
+  background: #012858; color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 700;
+}
+.skip-link:focus { top: 8px; }
+
+/* Respect "reduce motion": stop marquees/tickers and shorten transitions */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-marquee, .animate-news-scroll, .animate-guides-scroll { animation: none !important; transform: none !important; }
+}
+
+/* ── Homepage "Trending insights" animations ───────────────────────────────── */
+/* Reveal: items rise in with a stagger once their block scrolls into view.
+   Only blocks that start off-screen get data-reveal (see components/home/Reveal). */
+[data-reveal="pending"] .reveal-item, [data-reveal="pending"].reveal-item { opacity: 0; transform: translateY(18px); }
+[data-reveal="in"] .reveal-item, [data-reveal="in"].reveal-item {
+  animation: insights-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+@keyframes insights-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* Drifting glow orbs on the featured card */
+.insights-orb { animation: insights-drift 9s ease-in-out infinite alternate; }
+.insights-orb--slow { animation-duration: 13s; }
+@keyframes insights-drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-24px, 18px) scale(1.15); } }
+
+/* Pulsing "live" dot */
+.insights-ping { animation: insights-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@keyframes insights-ping { 75%, 100% { transform: scale(2.2); opacity: 0; } }
+
+/* Animated underline on hover (titles inside a .group link) */
+.insights-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 2px; background-position: 0 100%; background-repeat: no-repeat;
+  transition: background-size 0.35s ease;
+}
+.group:hover .insights-underline, .group:focus-visible .insights-underline { background-size: 100% 2px; }
+.insights-underline--dark { background-image: linear-gradient(#E0170F, #E0170F); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal="pending"] .reveal-item, [data-reveal="pending"].reveal-item { opacity: 1; transform: none; }
+  .insights-orb, .insights-ping { animation: none !important; }
+}
+
+/* ── Homepage exam tracker ("tickets") ─────────────────────────────────────── */
+/* Faint dotted grid background */
+.tracker-grid {
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+/* Ticket notches on the perforation line */
+.ticket-stub::before, .ticket-stub::after {
+  content: ""; position: absolute; left: -9px; width: 16px; height: 16px; border-radius: 9999px;
+  background: #F6F8FB; box-shadow: inset 0 0 0 1px #e5e7eb;
+}
+.ticket-stub::before { top: -8px; }
+.ticket-stub::after { bottom: -8px; }
+/* Progress bar fills when the ticket is revealed (or immediately if already visible) */
+.ticket-progress { width: var(--p, 0%); transition: width 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s; }
+[data-reveal="pending"] .ticket-progress { width: 0; }
+/* Gentle blink on the "registration open" icon */
+.ticket-blink { }
+@keyframes ticket-blink { 50% { opacity: 0.35; } }
+/* Subtle 3D tilt on hover (pointer devices only) */
+@media (hover: hover) {
+  .ticket { transform-style: preserve-3d; }
+  .ticket:hover { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticket-blink { animation: none !important; }
+  .ticket:hover { transform: none; }
+}
+
+/* ── Homepage AI finder + How it works ─────────────────────────────────────── */
+/* Animated gradient border around the finder form */
+.finder-border {
+  background: #012858;
+}
+@property --finder-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes finder-spin { to { --finder-angle: 360deg; } }
+
+/* Twinkling sparkle icon */
+.finder-sparkle { }
+@keyframes finder-twinkle { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(1.25) rotate(15deg); opacity: 0.7; } }
+
+/* Step connector draws itself left → right once revealed */
+.how-line { transform-origin: left center; transform: scaleX(1); transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s; }
+[data-reveal="pending"] .how-line { transform: scaleX(0); }
+
+/* Horizontal card rails: edge fades + hover lift for cards inside */
+.rail-fade {
+  mask-image: linear-gradient(to right, black calc(100% - 32px), transparent 100%);
+}
+.rail-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.rail-card:hover { transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .finder-border, .finder-sparkle { animation: none !important; }
+  [data-reveal="pending"] .how-line { transform: none; }
+  .rail-card:hover { transform: none; }
+}
+
+/* ── Homepage hero ─────────────────────────────────────────────────────────── */
+/* Staggered entrance on load (runs once) */
+.hero-in { animation: hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+/* Floating info cards pop in after the copy */
+.hero-pop { animation: hero-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(var(--i, 0) * 110ms + 200ms); }
+@keyframes hero-pop { from { opacity: 0; transform: translateY(12px) scale(0.92); } to { opacity: 1; transform: none; } }
+/* Photo frame: slight zoom-out reveal */
+.hero-frame img { animation: hero-zoom 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes hero-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+/* Rotating stream word slides up */
+.hero-word { animation: hero-word 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes hero-word { from { opacity: 0; transform: translateY(70%); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+
+/* Marquee: pause via button, keyboard focus or hover */
+[data-marquee-paused="true"] :is(.animate-marquee, .animate-guides-scroll), .marquee-wrap:focus-within :is(.animate-marquee, .animate-guides-scroll) { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in, .hero-pop, .hero-frame img, .hero-word, .rot-underline { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+  .rot-word { transition: none !important; }
+}
+
+/* ── Surfaces (flat, one tint per band) ────────────────────────────────────── */
+body { background-color: #F6F8FB; }
+
+/* A section is separated from the one above by a plain hairline, not a glow */
+.section-pearl, .section-ivory { position: relative; }
+.section-pearl::before, .section-ivory::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; pointer-events: none;
+  background: #E2E8F0;
+}
+
+/* Tinted band */
+.section-pearl { background-color: #EEF2F8; }
+
+/* Light band */
+.section-ivory { background-color: #FFFFFF; }
+
+/* Hero */
+.hero-mesh { background-color: #F3F6FB; }
+
+/* Navy bands and footer */
+.bg-rich-navy { background-color: #011B40 !important; }
+
+/* Header: near-opaque white with a hairline */
+.header-glass {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #E2E8F0;
+}
+
+/* White cards on tinted bands get a border, not a drop shadow */
+.section-pearl .bg-white.rounded-2xl, .section-pearl .bg-white.rounded-xl {
+  box-shadow: none;
+  border: 1px solid #DDE4EE;
+}
+
+/* ── Colleges page: filter sheet + chip animations ─────────────────────────── */
+.sheet-up { animation: sheet-up 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+.fade-in { animation: fade-in 0.25s ease-out both; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .sheet-up, .fade-in { animation: none !important; }
+}
+
+/* ── Rankings, FAQ accordion ───────────────────────────────────────────────── */
+@keyframes accordion-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
+@keyframes accordion-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
+.acc-content { overflow: hidden; }
+.acc-content[data-state="open"] { animation: accordion-down 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.acc-content[data-state="closed"] { animation: accordion-up 0.2s ease-in; }
+/* Package bar grows from 0 once the row appears */
+.rank-bar { transform-origin: left center; animation: rank-bar 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 70ms + 250ms); }
+@keyframes rank-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .acc-content, .rank-bar { animation: none !important; transform: none !important; } }
+
+.career-bar { transform-origin: left center; animation: career-bar 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes career-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .career-bar { animation: none !important; } }
+
+/* ── "Why CampusLelo" drawings and the example chat ─────────────────────────── */
+/* Lines draw themselves once the section is in view */
+.sg-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sg-draw 1.1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards; }
+@keyframes sg-draw { to { stroke-dashoffset: 0; } }
+[data-reveal="pending"] .sg-draw { animation: none; }
+
+/* Bars grow from the baseline */
+.sg-bar { transform-box: fill-box; transform-origin: bottom; animation: sg-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--d, 0) * 90ms + 150ms); }
+@keyframes sg-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+[data-reveal="pending"] .sg-bar { animation: none; transform: scaleY(0); }
+
+/* Marker dots pop in after the line has drawn; the ring on the calendar pulses once */
+.sg-pop { transform-box: fill-box; transform-origin: center; animation: sg-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 1.1s both; }
+@keyframes sg-pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+[data-reveal="pending"] .sg-pop { animation: none; transform: scale(0); }
+.sg-star { transform-box: fill-box; transform-origin: center; animation: sg-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 1s both; }
+[data-reveal="pending"] .sg-star { animation: none; transform: scale(0); }
+a:hover .sg-bar, a:focus-visible .sg-bar { animation: sg-grow 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--d, 0) * 50ms); }
+
+/* Chat bubbles arrive one after another; the typing dots bounce */
+.bubble { animation: bubble-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--b, 0) * 0.7s + 0.3s); }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
+[data-reveal="pending"] .bubble { animation: none; opacity: 0; }
+.typing-dot { display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: #BFD0EA; animation: typing 1.1s ease-in-out infinite; }
+@keyframes typing { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-draw { animation: none; stroke-dashoffset: 0; }
+  .sg-bar, .sg-pop, .sg-star, .bubble { animation: none !important; transform: none !important; opacity: 1 !important; }
+  [data-reveal="pending"] .sg-draw { stroke-dashoffset: 0; }
+  .typing-dot { animation: none; }
+}
+
+/* ── "How it works" pictures ────────────────────────────────────────────────── */
+.how-fill { width: var(--w, 50%); animation: how-fill 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s both; }
+@keyframes how-fill { from { width: 0; } to { width: var(--w, 50%); } }
+.how-thumb { left: calc(var(--w, 50%) - 0.5rem); animation: how-thumb 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s both; }
+@keyframes how-thumb { from { left: -0.5rem; } to { left: calc(var(--w, 50%) - 0.5rem); } }
+[data-reveal="pending"] .how-fill { animation: none; width: 0; }
+[data-reveal="pending"] .how-thumb { animation: none; left: -0.5rem; }
+
+.how-row { animation: how-row 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--r, 0) * 0.35s + 0.5s); }
+@keyframes how-row { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+[data-reveal="pending"] .how-row { animation: none; opacity: 0; }
+
+.how-ring { animation: how-ring 2.4s ease-out infinite; }
+@keyframes how-ring { 0% { transform: scale(0.9); opacity: 0.8; } 100% { transform: scale(1.5); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .how-fill, .how-thumb, .how-row, .how-ring { animation: none !important; opacity: 1 !important; }
+  .how-ring { opacity: 0 !important; }
+}
+
+/* Exam tickets: semicircle notches where the stub is torn off */
+.exam-tear::before, .exam-tear::after {
+  content: ""; position: absolute; left: -9px; width: 16px; height: 16px; border-radius: 9999px; background: #011B40;
+}
+.exam-tear::before { top: -8px; }
+.exam-tear::after { bottom: -8px; }
+
+/* ── Career quiz, interest hexagon and plan timeline ────────────────────────── */
+.hex-shape { transform-box: view-box; transform-origin: 130px 130px; animation: hex-grow 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both; }
+@keyframes hex-grow { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.hex-dot { transform-box: fill-box; transform-origin: center; animation: sg-pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) both; animation-delay: calc(var(--d, 0) * 80ms + 0.9s); }
+.hex-node { cursor: pointer; transition: transform 0.2s ease; transform-box: fill-box; transform-origin: center; }
+.hex-node:hover, a:focus-visible .hex-node { transform: scale(1.12); }
+a:focus-visible { outline: none; }
+a:focus-visible .hex-node circle { stroke: #E0170F; stroke-width: 3; }
+
+.quiz-page-in { animation: quiz-page-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes quiz-page-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.quiz-pick { animation: quiz-pick 0.28s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+@keyframes quiz-pick { 0% { transform: scale(0.96); } 100% { transform: scale(1); } }
+
+.plan-line { position: relative; }
+.plan-line::before { content: ""; position: absolute; left: 0; top: 0.35rem; bottom: 0.35rem; width: 2px; background: #CBD5E1; transform-origin: top; animation: plan-line 0.9s cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes plan-line { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.plan-dot { position: absolute; left: -1.6rem; top: 0.55rem; width: 0.7rem; height: 0.7rem; border-radius: 9999px; background: #E0170F; box-shadow: 0 0 0 3px #fff; animation: sg-pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) both; animation-delay: calc(var(--p, 0) * 70ms + 0.2s); }
+.plan-item { animation: how-row 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--p, 0) * 70ms + 0.15s); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hex-shape, .hex-dot, .quiz-page-in, .quiz-pick, .plan-line::before, .plan-dot, .plan-item { animation: none !important; transform: none !important; opacity: 1 !important; }
+}
+
+/* ── Psychometric test ──────────────────────────────────────────────────────── */
+.psy-card-in { animation: psy-card-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes psy-card-in { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
+.psy-pick { animation: quiz-pick 0.28s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+.psy-ring { transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+.psy-orbit { animation: psy-spin 24s linear infinite; }
+.psy-orbit--rev { animation-direction: reverse; animation-duration: 32s; }
+@keyframes psy-spin { to { transform: rotate(360deg); } }
+.psy-float { animation: psy-float 4.5s ease-in-out infinite; }
+@keyframes psy-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .psy-card-in, .psy-pick, .psy-orbit, .psy-float { animation: none !important; transform: none !important; opacity: 1 !important; }
+  .psy-ring { transition: none; }
+}
+
+/* How it works: looping mini-demos */
+.hw-card { transition: transform .3s ease, box-shadow .3s ease; }
+.hw-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -20px rgba(1,40,88,.45); }
+.hw-chip { animation: hw-chip 6s ease-in-out infinite; animation-delay: calc(var(--c, 0) * 2s); }
+@keyframes hw-chip { 0%, 28% { background: #012858; color: #fff; transform: scale(1.06); } 34%, 100% { background: #F1F4F9; color: #4b5563; transform: none; } }
+.hw-fill { animation: hw-fill 6s cubic-bezier(.3,.7,.2,1) infinite; animation-delay: calc(var(--d, 0) * .6s); }
+@keyframes hw-fill { 0% { width: 8%; } 45%, 85% { width: var(--w, 50%); } 100% { width: 8%; } }
+.hw-thumb { animation: hw-thumb 6s cubic-bezier(.3,.7,.2,1) infinite; animation-delay: calc(var(--d, 0) * .6s); }
+@keyframes hw-thumb { 0% { left: calc(8% - .5rem); } 45%, 85% { left: calc(var(--w, 50%) - .5rem); } 100% { left: calc(8% - .5rem); } }
+.hw-in { animation: hw-in 6s ease-out infinite; animation-delay: calc(var(--r, 0) * .5s); }
+@keyframes hw-in { 0% { opacity: 0; transform: translateY(10px); } 10%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.hw-tick { animation: hw-tick 6s ease-out infinite; animation-delay: calc(var(--r, 0) * .5s + .3s); }
+@keyframes hw-tick { 0%, 6% { transform: scale(0); } 16% { transform: scale(1.25); } 22%, 88% { transform: scale(1); } 100% { transform: scale(0); } }
+.hw-dot { animation: hw-dot 1.1s ease-in-out infinite; animation-delay: calc(var(--k, 0) * .18s); }
+@keyframes hw-dot { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-4px); opacity: 1; } }
+.hw-msg1 { animation: hw-msg 8s ease-out infinite; }
+.hw-msg2 { animation: hw-msg 8s ease-out infinite; animation-delay: 1.6s; }
+@keyframes hw-msg { 0% { opacity: 0; transform: translateY(8px) scale(.96); } 8%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.hw-typing { animation: hw-typing 8s ease-out infinite; animation-delay: .6s; }
+@keyframes hw-typing { 0% { opacity: 0; } 4%, 18% { opacity: 1; } 22%, 100% { opacity: 0; } }
+[data-reveal="pending"] .hw-chip, [data-reveal="pending"] .hw-fill, [data-reveal="pending"] .hw-in { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .hw-chip, .hw-fill, .hw-thumb, .hw-in, .hw-tick, .hw-dot, .hw-msg1, .hw-msg2, .hw-typing, .hw-card { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+  .hw-typing { opacity: 0 !important; }
+}
+
+/* Start here: signature tool cards */
+.us-card { transition: transform .3s ease, box-shadow .3s ease; }
+.us-card:hover { transform: translateY(-5px); }
+.us-shine { animation: us-shine 5s ease-in-out infinite; }
+@keyframes us-shine { 0%, 55% { transform: translateX(0) skewX(-12deg); opacity: 0; } 65% { opacity: 1; } 100% { transform: translateX(520%) skewX(-12deg); opacity: 0; } }
+.us-hint { animation: us-hint 1.6s ease-in-out infinite; }
+@keyframes us-hint { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) { .us-card, .us-shine, .us-hint { animation: none !important; transition: none !important; transform: none !important; } .us-shine { display: none; } }
+
+/* Mobile tap comfort: breadcrumb links get a 36px hit area without changing layout much */
+@media (max-width: 767px) {
+  nav[aria-label*="readcrumb" i] a { display: inline-flex; align-items: center; min-height: 2.25rem; }
+}
+
+.us-note { animation: us-note 4s ease-in-out infinite; }
+@keyframes us-note { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(-1deg) translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .us-note { animation: none !important; } }
+
+/* Header dropdowns fade and slide in */
+.nav-drop { animation: nav-drop .18s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes nav-drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-drop { animation: none !important; } }
+
+/* Hero: soft drifting colour orbs */
+.hero-orb { animation: hero-orb 14s ease-in-out infinite alternate; }
+.hero-orb--b { animation-duration: 18s; animation-direction: alternate-reverse; }
+@keyframes hero-orb { from { transform: translate(0, 0) scale(1); } to { transform: translate(28px, 18px) scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .hero-orb { animation: none !important; } }
+
+/* Hero background photo is static: no zoom, no fade */
+
+
+/* Hero background: each photo slowly zooms in and eases back. No scrolling, no fade. */
+.hero-slide-img { animation: hero-zoomin 40s ease-in-out infinite alternate; will-change: transform; }
+@keyframes hero-zoomin { from { transform: scale(1); } to { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .hero-slide-img { animation: none !important; } }
+
+/* Hero heading: the rotating stream word is drawn from data-w so it is not text in the H1 */
+.rot-word { display: inline-block; position: relative; min-width: 6.2em; height: 1.2em; margin-right: 0.22em; overflow: hidden; vertical-align: bottom; transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.rot-word-inner { position: absolute; left: 0; top: 0; color: #C90D11; white-space: nowrap; }
+.rot-word-inner::before { content: attr(data-w); }
+/* Typewriter letters: faded in one by one from a script; the caret blinks on the letter just typed */
+.tw-ch { opacity: 0; }
+.tw-ch.tw-on { opacity: 1; }
+.tw-caret { box-shadow: 2px 0 0 #C90D11; animation: tw-blink 0.9s steps(1) infinite; }
+@keyframes tw-blink { 50% { box-shadow: 2px 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .tw-ch { opacity: 1 !important; } .tw-caret { box-shadow: none; animation: none; } }
+/* A red line is drawn under each new word */
+.rot-underline { position: absolute; left: 0; bottom: 0.04em; height: 0.09em; width: 100%; border-radius: 99px; background: linear-gradient(90deg, #E0170F, #FB4312); transform-origin: left; animation: rot-underline 0.7s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes rot-underline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
