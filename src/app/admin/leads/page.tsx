@@ -1,10 +1,10 @@
 import { Fragment } from 'react'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { createClient } from '@/lib/supabase/server'
-import { createAdminClient } from '@/lib/supabase/admin'
-import { getAllLeadsAdmin } from '@/lib/supabase/queries-admin'
-import type { Lead } from '@/lib/supabase/types'
+import { createClient } from '@/lib/db/server'
+import { createAdminClient } from '@/lib/db/client'
+import { getAllLeadsAdmin } from '@/lib/db/queries-admin'
+import type { Lead } from '@/lib/db/types'
 
 export const revalidate = 0
 
@@ -63,9 +63,9 @@ export default async function AdminLeadsPage({
 }: {
   searchParams: Promise<{ status?: string; q?: string; expand?: string }>
 }) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  const { data: profile } = await supabase
+  const authDb = await createClient()
+  const { data: { user } } = await authDb.auth.getUser()
+  const { data: profile } = await authDb
     .from('profiles').select('role').eq('id', user!.id).single()
   if (profile?.role !== 'super_admin') redirect('/admin')
 

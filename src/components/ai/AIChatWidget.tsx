@@ -11,7 +11,7 @@ interface Message {
 }
 
 const QUICK_QUESTIONS = [
-  "Best BTech college in Pune?",
+  "Best BTech college in India?",
   "MBA fees at SIBM?",
   "Top placement colleges?",
   "COEP vs VIT Pune?",
@@ -24,7 +24,7 @@ export default function AIChatWidget() {
     {
       id: "welcome",
       role: "assistant",
-      content: "Hi! I'm your AI Pune college counselor. Ask me anything about colleges, fees, placements, or admissions in Pune. 🎓",
+      content: "Hi! I'm your AI college counselor. Ask me anything about colleges, fees, placements, or admissions in India. 🎓",
       timestamp: new Date(),
     },
   ])
@@ -233,7 +233,7 @@ export default function AIChatWidget() {
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={handleKeyDown}
-                    placeholder="Ask about any Pune college..."
+                    placeholder="Ask about any college..."
                     className="flex-1 text-sm bg-transparent outline-none text-gray-800 placeholder-gray-400"
                     disabled={isLoading}
                   />

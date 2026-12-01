@@ -48,7 +48,7 @@ export default function MBAClusterPage({
         <div className="max-w-6xl mx-auto">
           <nav className="text-xs text-blue-300 mb-4 flex flex-wrap items-center gap-1.5">
             <Link href="/" className="hover:text-white">Home</Link><span>›</span>
-            <Link href="/mba-colleges-in-pune" className="hover:text-white">MBA Colleges in Pune</Link><span>›</span>
+            <Link href="/colleges/mba-colleges-in-india" className="hover:text-white">MBA Colleges in India</Link><span>›</span>
             <span className="text-white">{h1}</span>
           </nav>
           <h1 className="text-3xl md:text-4xl font-extrabold mb-3 leading-tight">{h1}</h1>

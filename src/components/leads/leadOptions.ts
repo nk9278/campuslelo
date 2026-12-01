@@ -25,7 +25,7 @@ export const BUDGET_TOTAL: Option[] = [
 
 /** Where the student wants to study (sent as `city_preference`, max 40 chars). */
 export const LOCATIONS: Option[] = [
-  o("Pune"), o("Noida"), o("Greater Noida"), o("Delhi NCR"), o("Mumbai"), o("Bangalore"), o("Other city"), o("Open to any"),
+  o("Delhi NCR"), o("Noida"), o("Greater Noida"), o("Lucknow"), o("Dehradun"), o("Bangalore"), o("Pune"), o("Mumbai"), o("Other city"), o("Open to any"),
 ]
 
 export const COURSES: Option[] = [

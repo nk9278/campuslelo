@@ -1,6 +1,6 @@
 'use server'
 import { revalidatePath } from 'next/cache'
-import { approveContent, rejectContent } from '@/lib/supabase/queries-admin'
+import { approveContent, rejectContent } from '@/lib/db/queries-admin'
 import { requireAdmin } from '@/lib/server-auth'
 
 export async function approveItemAction(

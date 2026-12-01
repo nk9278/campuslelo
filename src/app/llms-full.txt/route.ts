@@ -27,7 +27,7 @@ export function GET() {
     "# CampusLelo: LLMs Full Reference",
     `# Generated ${today} from the site's own data. Short version: ${BASE}/llms.txt | JSON: ${BASE}/api/ai-context`,
     "",
-    `> CampusLelo (${BASE}) is a college discovery portal for Pune and Delhi NCR with a dedicated MBA/PGDM section.`,
+    `> CampusLelo (${BASE}) is a college discovery across India and Delhi NCR with a dedicated MBA/PGDM section.`,
     "> Exam dates and cut-offs below are linked to official sources on the pages they come from. Where a fact is not confirmed, this file says so.",
     "",
     "## Counselling and student support",

@@ -6,6 +6,7 @@ import { GraduationCap, Search, ChevronRight, MapPin, TrendingUp, Award, Externa
 import Link from "next/link"
 import { colleges } from "@/data/colleges"
 import { cn } from "@/lib/utils"
+import { ToolHeader, MoreTools, TOOL_CONTAINER } from "@/components/tools/ToolLayout"
 
 type Exam = "MHT-CET" | "JEE Main" | "JEE Advanced" | "NEET" | "CAT" | "SNAP" | "MAT" | "CMAT"
 type Category = "General" | "OBC" | "SC" | "ST"
@@ -80,22 +81,8 @@ export default function PredictorPage() {
 
   return (
     <div className="bg-surface min-h-screen">
-      {/* Hero */}
-      <div className="bg-gradient-to-br from-[#011B40] to-[#024692] py-12 px-4">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-orange-500/20 text-orange-300 text-xs font-bold px-3 py-1.5 rounded-full mb-4">
-            <GraduationCap className="w-3.5 h-3.5" /> FREE COLLEGE PREDICTOR
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-3">
-            Find Your Best-Fit Colleges
-          </h1>
-          <p className="text-blue-200 max-w-xl mx-auto text-base">
-            Enter your exam score and get a personalised list of Pune colleges with admission probability.
-          </p>
-        </div>
-      </div>
-
-      <div className="max-w-4xl mx-auto px-4 py-8">
+      <div className={`${TOOL_CONTAINER} py-8`}>
+        <ToolHeader title={"College predictor: find your best-fit colleges"} intro={"Enter your exam score and get a personalised list of colleges with admission probability."} crumbs={[{ label: "Tools", href: "/tools" }, { label: "College predictor" }]} />
         {/* Predictor Form */}
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 mb-8">
           <h2 className="text-lg font-bold text-gray-900 mb-5">Enter Your Details</h2>
@@ -151,7 +138,7 @@ export default function PredictorPage() {
 
           {/* Score range hint */}
           <p className="text-xs text-gray-400 mt-3">
-            Valid range: {examConfig.min} to {examConfig.max} {examConfig.unit} | Covers: {examConfig.streams.join(", ")} stream colleges in Pune
+            Valid range: {examConfig.min} to {examConfig.max} {examConfig.unit} | Covers: {examConfig.streams.join(", ")} stream colleges in India
           </p>
         </div>
 
@@ -233,9 +220,9 @@ export default function PredictorPage() {
       {/* ── SEO Content Section ── */}
       <div className="bg-white border-t border-gray-100 py-12 px-4">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-xl font-bold text-gray-900 mb-4">About the Pune College Predictor 2026</h2>
+          <h2 className="text-xl font-bold text-gray-900 mb-4">About the College Predictor 2026</h2>
           <p className="text-gray-600 text-sm leading-relaxed mb-4">
-            The CampusLelo College Predictor helps students identify which Pune colleges they are eligible for based on their entrance exam performance. Enter your <strong>MHT-CET percentile</strong>, <strong>JEE Main score</strong>, <strong>NEET score</strong>, <strong>CAT percentile</strong>, or <strong>SNAP score</strong> and instantly see admission probabilities for 100+ Pune colleges including COEP, PICT, VIT Pune, SIBM Pune, AFMC, and BJ Medical College.
+            The CampusLelo College Predictor helps students identify which colleges they are eligible for based on their entrance exam performance. Enter your <strong>MHT-CET percentile</strong>, <strong>JEE Main score</strong>, <strong>NEET score</strong>, <strong>CAT percentile</strong>, or <strong>SNAP score</strong> and instantly see admission probabilities for 100+ colleges including COEP, PICT, VIT Pune, SIBM Pune, AFMC, and BJ Medical College.
           </p>
           <div className="grid sm:grid-cols-3 gap-4 mb-6">
             {[
@@ -255,7 +242,7 @@ export default function PredictorPage() {
               "Select your entrance exam (MHT-CET, JEE Main, NEET, CAT, or SNAP) from the dropdown.",
               "Enter your score or percentile in the input box.",
               "Select your category (General, OBC, SC, or ST), reserved categories get cutoff relaxation.",
-              "Click Predict: the tool ranks all eligible Pune colleges by your admission probability.",
+              "Click Predict: the tool ranks all eligible colleges by your admission probability.",
               "Click View Details on any college to see fees, placements, and admission process.",
             ].map((step, i) => (
               <li key={i} className="flex items-start gap-2">
@@ -268,7 +255,7 @@ export default function PredictorPage() {
       </div>
       </div>
       <NextSteps exclude="/predictor" />
+      <div className={`${TOOL_CONTAINER} pb-10`}><MoreTools current="/predictor" /></div>
     </div>
   )
 }
-

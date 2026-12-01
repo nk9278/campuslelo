@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createAdminClient } from '@/lib/supabase/admin'
+import { createAdminClient } from '@/lib/db/client'
 import { sendLeadEmail } from '@/lib/mailer'
 
 const phoneRegex = /^[6-9]\d{9}$/

@@ -22,7 +22,7 @@ export default function FeeEnquiryButton({ collegeName, collegeSlug, courses }: 
       </button>
       {open && typeof document !== "undefined" && createPortal(
         <div onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
-          <EnquiryForm collegeName={collegeName} collegeSlug={collegeSlug} courses={courses} isOpen={open} onClose={() => setOpen(false)} />
+          <EnquiryForm collegeName={collegeName} collegeSlug={collegeSlug} courses={courses} intent="fees" isOpen={open} onClose={() => setOpen(false)} />
         </div>,
         document.body,
       )}

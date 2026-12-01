@@ -67,7 +67,7 @@ const body = `
 <p>For a PGDM, check current AICTE approval and, if relevant, AIU equivalence. For placements, ask for the latest batch's report and look at the median, not only the highest package.</p>
 
 <h2>Delhi NCR vs Pune for an MBA</h2>
-<p>Both regions offer university MBAs and PGDMs. The big admission difference is process. Many Pune MBA seats are allotted through Maharashtra's centralised CAP using MAH MBA CET (with national exams for All-India seats). Delhi NCR schools mostly run their own shortlisting on CAT and other national tests. Pune options are in our guides to <a href="/mba-colleges-in-pune-accepting-cat">Pune MBA colleges accepting CAT</a> and <a href="/exams/mah-mba-cet">MAH MBA CET</a>.</p>
+<p>Both regions offer university MBAs and PGDMs. The big admission difference is process. Many Pune MBA seats are allotted through Maharashtra's centralised CAP using MAH MBA CET (with national exams for All-India seats). Delhi NCR schools mostly run their own shortlisting on CAT and other national tests. Pune options are in our guides to <a href="/colleges/mba-colleges-in-pune">Pune MBA colleges accepting CAT</a> and <a href="/exams/mah-mba-cet">MAH MBA CET</a>.</p>
 
 <h2>Frequently asked questions</h2>
 <h3>Which are the main MBA colleges in Delhi NCR?</h3>

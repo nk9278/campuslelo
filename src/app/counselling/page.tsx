@@ -1,6 +1,6 @@
 import { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight, BookOpen, CalendarCheck, GraduationCap, Handshake, MessageCircle, Phone, ShieldCheck, Target, Users } from "lucide-react"
+import { ArrowRight, BookOpen, CalendarCheck, CheckCircle2, GraduationCap, Handshake, MessageCircle, Phone, ShieldCheck, Target, Users } from "lucide-react"
 import CounsellingBooking from "@/components/leads/CounsellingBooking"
 import CounsellingPlans from "@/components/counselling/CounsellingPlans"
 import { generateMetadata as genMeta, generateBreadcrumbSchema, generateFAQSchema } from "@/lib/seo"
@@ -19,9 +19,7 @@ export const metadata: Metadata = genMeta({
     "cap round counselling",
     "career counselling for students",
     "video counselling for admission",
-    "college shortlist",
-    "admission guidance pune",
-  ],
+    "college shortlist"],
 })
 
 const VIDEO_HELPS = [
@@ -36,6 +34,14 @@ const STEPS = [
   { icon: CalendarCheck, title: "We confirm on WhatsApp", desc: `For the video session we confirm a slot and send a secure payment link for ₹${VIDEO_PRICE_INR}. Phone counselling needs no payment.` },
   { icon: Users, title: "Talk and get your shortlist", desc: "Walk away with options that fit you and a clear next step." },
 ]
+
+/** "Yes" → green tick, "No" → grey dash, "Yes: detail" → tick + detail */
+function Cell({ v }: { v: string }) {
+  if (/^no\b/i.test(v.trim())) return <span className="text-gray-400" aria-label="No">—</span>
+  const m = v.match(/^yes[:,.]?\s*(.*)$/i)
+  if (m) return <span className="inline-flex items-start gap-1.5"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-label="Yes" />{m[1] && <span>{m[1]}</span>}</span>
+  return <>{v}</>
+}
 
 export default function CounsellingPage() {
   const breadcrumb = generateBreadcrumbSchema([{ name: "Home", url: "/" }, { name: "Counselling", url: "/counselling" }])
@@ -78,26 +84,38 @@ export default function CounsellingPage() {
       <script id="service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(service) }} />
 
       {/* Hero */}
-      <div className="bg-rich-navy relative overflow-hidden">
-        <div aria-hidden="true" className="tracker-grid pointer-events-none absolute inset-0 opacity-[0.12]" />
-        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#E0170F]/20 blur-3xl" />
-        <div className="relative mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 sm:py-20">
-          <p className="hero-in inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-bold text-white ring-1 ring-white/20" style={{ "--i": 0 } as React.CSSProperties}>
-            Free phone counselling · ₹{VIDEO_PRICE_INR} expert video session
+      <div className="bg-surface px-4 pt-6 sm:px-6">
+        <section className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-gradient-to-br from-rose-50 via-white to-blue-50 px-6 py-12 text-center shadow-sm ring-1 ring-gray-200 sm:px-10 sm:py-16">
+          <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-[#E0170F]/10 blur-3xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-[#024692]/10 blur-3xl" />
+          <p className="relative inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#012858] shadow-sm ring-1 ring-gray-200">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" aria-hidden="true" /> Free phone counselling · ₹{VIDEO_PRICE_INR} expert video session
           </p>
-          <h1 className="hero-in mt-5 text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl" style={{ "--i": 1 } as React.CSSProperties}>
-            The right guidance for your <span className="bg-gradient-to-r from-[#FB4312] to-[#FF9E8A] bg-clip-text text-transparent">college and career</span>
+          <h1 className="relative mt-5 text-3xl font-extrabold leading-[1.1] tracking-tight text-[#012858] sm:text-5xl">
+            The right guidance for your <span className="bg-gradient-to-r from-[#E0170F] via-[#B4235A] to-[#024692] bg-clip-text text-transparent">college and career</span>
           </h1>
-          <p className="hero-in mx-auto mt-4 max-w-2xl text-base leading-relaxed text-blue-100 sm:text-lg" style={{ "--i": 2 } as React.CSSProperties}>
-            Start free: a counsellor calls you, and you get scholarship information and alumni to talk to. Want one-to-one help with CAP rounds, career choice and a shortlist? Book a video session for ₹{VIDEO_PRICE_INR}.
+          <p className="relative mx-auto mt-4 max-w-2xl text-base leading-relaxed text-gray-600 sm:text-lg">
+            Start free: a counsellor calls you, and you get scholarship information and alumni to talk to. Want one-to-one help with counselling rounds, career choice and a shortlist? Book a video session for ₹{VIDEO_PRICE_INR}.
           </p>
-          <div className="hero-in mt-7 flex flex-wrap justify-center gap-3" style={{ "--i": 3 } as React.CSSProperties}>
-            <a href="#plans" className="group inline-flex items-center gap-2 rounded-xl bg-[#E0170F] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-black/25 transition-all hover:-translate-y-0.5 hover:bg-[#C90D11]">
-              Compare the two plans <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+          <div className="relative mt-7 flex flex-wrap justify-center gap-3">
+            <a href="#book" className="group inline-flex items-center gap-2 rounded-xl bg-[#E0170F] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-900/15 transition-all hover:-translate-y-0.5 hover:bg-[#C90D11]">
+              Request a free call <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </a>
-            <a href="#book" className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-6 py-3.5 text-sm font-bold text-white ring-1 ring-white/25 transition-colors hover:bg-white/20">Book now</a>
+            <a href="#plans" className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-[#012858] ring-1 ring-gray-300 transition-colors hover:ring-[#012858]">Compare the two plans</a>
           </div>
-        </div>
+          <ul className="relative mx-auto mt-9 grid max-w-3xl gap-3 text-left sm:grid-cols-3">
+            {[
+              { icon: Phone, t: "Free first call", d: "Phone or WhatsApp, no card needed" },
+              { icon: Target, t: `₹${VIDEO_PRICE_INR} video session`, d: "Pay only after your slot is confirmed" },
+              { icon: Users, t: "Across India", d: "Delhi NCR, UP, Uttarakhand, Pune, Bengaluru" },
+            ].map(({ icon: Icon, t, d }) => (
+              <li key={t} className="flex items-start gap-3 rounded-2xl bg-white/80 p-4 shadow-sm ring-1 ring-gray-200 backdrop-blur">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#012858] text-white"><Icon className="h-5 w-5" aria-hidden="true" /></span>
+                <span><strong className="block text-sm text-[#012858]">{t}</strong><span className="text-xs text-gray-600">{d}</span></span>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
 
       <div className="mx-auto max-w-6xl space-y-20 px-4 py-14 sm:px-6 sm:py-20">
@@ -123,15 +141,15 @@ export default function CounsellingPage() {
                 <tr>
                   <th scope="col" className="px-5 py-3">What you get</th>
                   <th scope="col" className="px-5 py-3">Free phone counselling</th>
-                  <th scope="col" className="px-5 py-3">Expert video counselling (₹{VIDEO_PRICE_INR})</th>
+                  <th scope="col" className="bg-[#012858] px-5 py-3 text-white">Expert video counselling (₹{VIDEO_PRICE_INR})</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
                 {COMPARISON.map((r) => (
                   <tr key={r.feature} className="align-top">
                     <th scope="row" className="px-5 py-3.5 text-left font-semibold text-gray-900">{r.feature}</th>
-                    <td className="px-5 py-3.5 text-gray-700">{r.free}</td>
-                    <td className="px-5 py-3.5 font-medium text-gray-900">{r.video}</td>
+                    <td className="px-5 py-3.5 text-gray-700"><Cell v={r.free} /></td>
+                    <td className="bg-blue-50/40 px-5 py-3.5 font-medium text-gray-900"><Cell v={r.video} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -170,7 +188,7 @@ export default function CounsellingPage() {
             ))}
           </ul>
           <p className="mt-4 text-sm text-gray-600">
-            Looking for state counselling basics first? Read our <Link href="/mht-cet-counselling-pune-2026" className="font-bold text-[#C90D11] hover:underline">MHT-CET counselling guide</Link> or the <Link href="/mba-admission-process-pune" className="font-bold text-[#C90D11] hover:underline">MBA admission process in Pune</Link>. Planning an MBA or PGDM? See <Link href="/mba-counselling" className="font-bold text-[#C90D11] hover:underline">MBA counselling and career guidance</Link>.
+            Want to see where your score stands first? Try the <Link href="/cutoff-finder" className="font-bold text-[#C90D11] hover:underline">cutoff finder</Link> or browse <Link href="/cutoffs" className="font-bold text-[#C90D11] hover:underline">cutoffs 2026</Link>. Planning an MBA or PGDM? See <Link href="/mba-counselling" className="font-bold text-[#C90D11] hover:underline">MBA counselling and career guidance</Link>.
           </p>
         </section>
       </div>

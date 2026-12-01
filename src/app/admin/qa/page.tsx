@@ -1,7 +1,7 @@
-import { createAdminClient } from '@/lib/supabase/admin'
+import { createAdminClient } from '@/lib/db/client'
 import StatusBadge from '@/components/admin/StatusBadge'
 import { approveItemAction, rejectItemAction } from '../approvals/actions'
-import type { ContentStatus, QaQuestion } from '@/lib/supabase/types'
+import type { ContentStatus, QaQuestion } from '@/lib/db/types'
 
 export const revalidate = 0
 

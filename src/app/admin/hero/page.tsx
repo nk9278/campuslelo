@@ -1,7 +1,7 @@
-import { createAdminClient } from '@/lib/supabase/admin'
+import { createAdminClient } from '@/lib/db/client'
 import { upsertHeroAction, deleteHeroAction, toggleHeroBannerActive } from './actions'
 import DeleteButton from '@/components/admin/DeleteButton'
-import type { HeroBanner } from '@/lib/supabase/types'
+import type { HeroBanner } from '@/lib/db/types'
 
 export const revalidate = 0
 

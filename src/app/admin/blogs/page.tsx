@@ -1,8 +1,8 @@
 import Link from 'next/link'
-import { getAllBlogsAdmin } from '@/lib/supabase/queries-admin'
+import { getAllBlogsAdmin } from '@/lib/db/queries-admin'
 import StatusBadge from '@/components/admin/StatusBadge'
 import { deleteBlogAction, approveBlogAction, rejectBlogAction } from './actions'
-import type { Blog, ContentStatus } from '@/lib/supabase/types'
+import type { Blog, ContentStatus } from '@/lib/db/types'
 
 export const revalidate = 0
 

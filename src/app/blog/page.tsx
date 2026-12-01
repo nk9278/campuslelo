@@ -11,11 +11,11 @@ import { safeJsonLd } from "@/lib/jsonld"
 export const revalidate = 300
 
 export const metadata: Metadata = genMeta({
-  title: "Pune College Blog 2026 | Admission Guides & Tips | CampusLelo",
+  title: "College Blog 2026 | Admission Guides & Tips | CampusLelo",
   description:
-    "Expert articles on Pune college admissions 2026. MHT-CET prep, MBA fees, NEET cutoffs, SNAP strategy & career planning. Latest guides from CampusLelo experts.",
+    "Expert articles on college admissions 2026. MHT-CET prep, MBA fees, NEET cutoffs, SNAP strategy & career planning. Latest guides from CampusLelo experts.",
   path: "/blog",
-  keywords: ["pune college guides", "mht-cet preparation", "mba admission pune", "best colleges pune blog"],
+  keywords: [ "mht-cet preparation"],
 })
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://campuslelo.com"
@@ -119,7 +119,7 @@ export default async function BlogPage({
     "@context": "https://schema.org",
     "@type": "Blog",
     name: "CampusLelo Blog",
-    description: "Expert guides on Pune college admissions, MHT-CET, MBA, NEET and career planning.",
+    description: "Expert guides on college admissions, MHT-CET, MBA, NEET and career planning.",
     url: `${BASE_URL}/blog`,
     publisher: { "@type": "Organization", name: "CampusLelo", url: BASE_URL },
     blogPost: allPosts.slice(0, 10).map((post) => ({
@@ -151,7 +151,7 @@ export default async function BlogPage({
                 Guides, Tips & Expert Advice
               </h1>
               <p className="text-gray-500 mt-2 max-w-xl">
-                Everything you need for Pune college admissions, entrance exams, fees, placements, scholarships and more.
+                Everything you need for college admissions, entrance exams, fees, placements, scholarships and more.
               </p>
             </div>
             {/* Search */}
@@ -351,9 +351,9 @@ export default async function BlogPage({
         {/* ── Explore links ─────────────────────────────────── */}
         <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { label: "Best Engineering Colleges", href: "/engineering-colleges-pune", icon: "⚙️" },
-            { label: "Top MBA Colleges",          href: "/mba-colleges-pune",         icon: "📊" },
-            { label: "Medical Colleges",          href: "/medical-colleges-pune",     icon: "🏥" },
+            { label: "Best Engineering Colleges", href: "/colleges/engineering-colleges-in-pune", icon: "⚙️" },
+            { label: "Top MBA Colleges",          href: "/colleges/mba-colleges-in-pune",         icon: "📊" },
+            { label: "Medical Colleges",          href: "/colleges/medical-colleges-in-pune",     icon: "🏥" },
             { label: "Free Counselling",          href: "/counselling",               icon: "🎯" },
           ].map(({ label, href, icon }) => (
             <Link

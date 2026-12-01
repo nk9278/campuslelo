@@ -11,19 +11,15 @@ import { safeJsonLd } from "@/lib/jsonld"
 export const revalidate = 3600 // ISR, re-render every hour
 
 export const metadata: Metadata = genMeta({
-  title: "Pune College News & Admission Updates 2026 | MHT-CET, NEET, CAT",
-  description: "Latest Pune college news, MHT-CET 2026 results, NEET merit list, MBA admission updates, scholarship alerts, and education news from Maharashtra. Updated daily.",
+  title: "College News & Admission Updates 2026 | MHT-CET, NEET, CAT",
+  description: "Latest college news, MHT-CET 2026 results, NEET merit list, MBA admission updates, scholarship alerts, and education news from Maharashtra. Updated daily.",
   path: "/news",
   keywords: [
-    "pune college news 2026",
     "mht-cet 2026 result",
-    "pune college admission news",
     "neet 2026 maharashtra",
-    "cap round 2026 pune",
     "maharashtra college admission update",
     "snap 2026 result",
     "cat 2026 news",
-    "pune university news",
     "sppu news 2026",
   ],
 })
@@ -59,7 +55,7 @@ const latestNews = [
   {
     id: "n2",
     title: "COEP Pune: Maintains Top 50 in Engineering Category",
-    excerpt: "College of Engineering Pune ranked #49 in Engineering category, maintaining its position as top government engineering college in Pune.",
+    excerpt: "College of Engineering Pune ranked #49 in Engineering category, maintaining its position as top government engineering college in India.",
     date: "2026-01-05",
     category: "Engineering",
     source: "NIRF India",
@@ -103,7 +99,7 @@ const latestNews = [
     date: "2025-12-28",
     category: "MBA",
     source: "CampusLelo Research",
-    link: "/mba-colleges-pune",
+    link: "/colleges/mba-colleges-in-pune",
     urgent: false,
   },
 ]
@@ -125,8 +121,8 @@ export default async function NewsPage() {
 
   const faqSchema = generateFAQSchema([
     { question: "When will MHT-CET 2026 results be declared?", answer: "MHT-CET 2026 results are expected in June 2026. PCM paper results typically come 3–4 weeks after the exam ends. CET Cell Maharashtra announces results at mahacet.org. Subscribe to our WhatsApp alerts to get notified the moment results are declared." },
-    { question: "When does NEET 2026 happen?", answer: "NEET UG 2026 is scheduled for May 3, 2026 (Sunday). Application form deadline: March 10, 2026. Results: June 2026. AFMC Pune cutoff for 2026: 665+ NEET score. BJ Medical College Pune: 625+ marks." },
-    { question: "What is the CAP Round 2026 schedule for Pune engineering colleges?", answer: "MHT-CET 2026 CAP rounds for Pune engineering colleges: CAP Round 1: July 2026, CAP Round 2. August 2026, Institutional Round. August 2026. Dates will be confirmed by CET Cell after MHT-CET 2026 results in June." },
+    { question: "When does NEET 2026 happen?", answer: "NEET UG 2026 is scheduled for May 3, 2026 (Sunday). Application form deadline: March 10, 2026. Results: June 2026. AFMC cutoff for 2026: 665+ NEET score. BJ Medical College Pune: 625+ marks." },
+    { question: "What is the CAP Round 2026 schedule across India engineering colleges?", answer: "MHT-CET 2026 CAP rounds across India engineering colleges: CAP Round 1: July 2026, CAP Round 2. August 2026, Institutional Round. August 2026. Dates will be confirmed by CET Cell after MHT-CET 2026 results in June." },
   ])
 
   return (
@@ -143,7 +139,7 @@ export default async function NewsPage() {
               <span>›</span>
               <span className="text-white">News & Updates</span>
             </nav>
-            <h1 className="text-3xl font-extrabold text-white mb-2">Pune College News 2026</h1>
+            <h1 className="text-3xl font-extrabold text-white mb-2">College News 2026</h1>
             <p className="text-gray-300 max-w-xl mb-4">MHT-CET results, admission dates, scholarship alerts, and exam news, updated daily.</p>
             {/* Alert subscribe */}
             <div className="flex items-center gap-3 bg-white/10 rounded-xl px-4 py-3 max-w-md">
@@ -284,10 +280,10 @@ export default async function NewsPage() {
                   {[
                     { label: "MHT-CET Cutoffs 2026", href: "/cutoffs/mht-cet/coep-college-of-engineering-pune" },
                     { label: "College Predictor", href: "/predictor" },
-                    { label: "Admission Deadlines", href: "/pune-admission-deadline-tracker-2026" },
+                    { label: "Admission Deadlines", href: "/admission-deadline-tracker-2026" },
                     { label: "Scholarships 2026", href: "/scholarships" },
-                    { label: "Engineering Colleges", href: "/engineering-colleges-pune" },
-                    { label: "MBA Colleges", href: "/mba-colleges-pune" },
+                    { label: "Engineering Colleges", href: "/colleges/engineering-colleges-in-pune" },
+                    { label: "MBA Colleges", href: "/colleges/mba-colleges-in-pune" },
                   ].map((link) => (
                     <Link key={link.href} href={link.href} className="flex items-center justify-between py-1.5 text-gray-700 hover:text-orange-600 border-b border-gray-100 last:border-0">
                       <span>{link.label}</span>

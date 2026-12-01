@@ -44,3 +44,4 @@ data/*.db
 
 # Keep the env template in git (it has names and placeholders only)
 !.env.example
+/uploads

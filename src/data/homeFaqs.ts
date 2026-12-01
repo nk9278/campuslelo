@@ -19,8 +19,8 @@ export const homeFaqs: HomeFaq[] = [
     a: "Neither is better by default. An MBA is a degree from a university; a PGDM is a diploma from an autonomous institute, usually AICTE approved. What matters more is the college, what it teaches and how it handles placements. If you plan to study abroad or do a PhD later, check how the degree is recognised before you pick a PGDM.",
   },
   {
-    q: "How does engineering admission work in Pune?",
-    a: "Most seats in Maharashtra go through MHT-CET and the centralised admission process (CAP) run by the State CET Cell. Some institutes also accept JEE Main scores or run their own test. Registration dates and seat rules change every year, so read the current CAP notice instead of trusting last year's blog post, including ours.",
+    q: "How does engineering admission work in India?",
+    a: "NITs, IIITs and many private universities admit through JEE Main and JoSAA or their own counselling. State seats go through a state test and counselling, such as UPTAC in Uttar Pradesh, MHT-CET CAP in Maharashtra or KCET in Karnataka. Some institutes run their own test. Registration dates and seat rules change every year, so read the current CAP notice instead of trusting last year's blog post, including ours.",
   },
   {
     q: "Where can I find colleges in Noida, Greater Noida, Lucknow or Dehradun?",

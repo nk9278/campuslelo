@@ -1,14 +1,14 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { createAdminClient } from '@/lib/supabase/admin'
-import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/db/client'
+import { createClient } from '@/lib/db/server'
 
 async function assertAuth() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const authDb = await createClient()
+  const { data: { user } } = await authDb.auth.getUser()
   if (!user) throw new Error('Unauthorized')
-  const { data: profile } = await supabase.from('profiles').select('is_active').eq('id', user.id).single()
+  const { data: profile } = await authDb.from('profiles').select('is_active').eq('id', user.id).single()
   if (!profile?.is_active) throw new Error('Forbidden')
 }
 

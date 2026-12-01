@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createAdminClient } from '@/lib/supabase/admin'
+import { createAdminClient } from '@/lib/db/client'
 import { rateLimit } from '@/lib/ratelimit'
 
 // GET /api/reviews?college_slug=coep-pune

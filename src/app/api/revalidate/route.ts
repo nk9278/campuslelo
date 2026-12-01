@@ -18,11 +18,11 @@ import { revalidatePath } from 'next/cache'
 import { timingSafeEqual, createHash } from 'crypto'
 
 const LISTING_PATHS = [
-  '/blog', '/colleges', '/engineering-colleges-pune', '/mba-colleges-pune',
-  '/medical-colleges-pune', '/arts-colleges-pune', '/bca-colleges-pune',
-  '/pharmacy-colleges-pune', '/law-colleges-pune', '/design-colleges-pune',
-  '/government-colleges-pune', '/top-10-engineering-colleges-in-pune',
-  '/top-10-mba-colleges-in-pune',
+  '/blog', '/colleges', '/colleges/engineering-colleges-in-pune', '/colleges/mba-colleges-in-pune',
+  '/colleges/medical-colleges-in-pune', '/colleges/arts-and-science-colleges-in-pune', '/colleges/colleges-in-pune',
+  '/colleges/pharmacy-colleges-in-pune', '/colleges/law-colleges-in-pune', '/colleges/design-colleges-in-pune',
+  '/colleges/government-colleges-in-pune', '/colleges/engineering-colleges-in-pune',
+  '/colleges/mba-colleges-in-pune',
 ]
 
 // Allowed path prefixes — prevents revalidating arbitrary strings

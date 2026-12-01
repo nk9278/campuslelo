@@ -19,9 +19,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!path) return {}
   return genMeta({
     title: `${path.title} Career Path 2026: Roadmap & Courses`,
-    description: `Complete ${path.title} career guide: step-by-step roadmap, top recruiters, required courses, and best Pune colleges. Free career guidance.`,
+    description: `Complete ${path.title} career guide: step-by-step roadmap, top recruiters, required courses, and best colleges. Free career guidance.`,
     path: `/career-paths/${slug}`,
-    keywords: [`${path.title.toLowerCase()} career path`, `${path.title.toLowerCase()} salary india`, `${path.title.toLowerCase()} courses pune`, `career in ${path.title.toLowerCase()}`],
+    keywords: [`${path.title.toLowerCase()} career path`, `${path.title.toLowerCase()} salary india`, `career in ${path.title.toLowerCase()}`],
   })
 }
 
@@ -145,10 +145,10 @@ export default async function CareerPathDetailPage({ params }: Props) {
           </div>
         </div>
 
-        {/* Pune Colleges */}
+        {/* Colleges */}
         {path.puneColeges.length > 0 && (
           <div>
-            <h2 className="text-xl font-extrabold text-gray-900 mb-4">🏛️ Best Pune Colleges for {path.title}</h2>
+            <h2 className="text-xl font-extrabold text-gray-900 mb-4">🏛️ Best Colleges for {path.title}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {path.puneColeges.map(college => (
                 <Link key={college.slug} href={collegeHref(college.slug)}
@@ -229,7 +229,7 @@ export default async function CareerPathDetailPage({ params }: Props) {
         <div className="bg-gradient-to-r from-orange-500 to-orange-600 rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-5">
           <div className="flex-1 text-center sm:text-left">
             <h2 className="font-extrabold text-white text-lg mb-1">Ready to pursue {path.title}?</h2>
-            <p className="text-orange-100 text-sm">Chat with Aarav to find the best Pune college for your profile, scores, and budget.</p>
+            <p className="text-orange-100 text-sm">Chat with Aarav to find the best college for your profile, scores, and budget.</p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <Link href="/ai-counselor"

@@ -4,6 +4,7 @@ import { useState, useMemo } from "react"
 import { Calculator, TrendingUp, IndianRupee, Clock, CheckCircle, AlertCircle } from "lucide-react"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
+import { ToolHeader, MoreTools, TOOL_CONTAINER } from "@/components/tools/ToolLayout"
 
 const COURSE_DATA: Record<string, { avgSalary: number; growth: number; duration: number; label: string }> = {
   "btech-cs":     { label: "B.Tech Computer Engineering", avgSalary: 850000,  growth: 0.12, duration: 4 },
@@ -63,22 +64,8 @@ export default function ROICalculatorPage() {
 
   return (
     <div className="bg-surface min-h-screen">
-      {/* Hero */}
-      <div className="bg-gradient-to-br from-[#011B40] to-[#024692] py-12 px-4">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-green-500/20 text-green-300 text-xs font-bold px-3 py-1.5 rounded-full mb-4">
-            <Calculator className="w-3.5 h-3.5" /> EDUCATION ROI CALCULATOR
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-3">
-            Is Your Degree Worth It?
-          </h1>
-          <p className="text-blue-200 max-w-xl mx-auto">
-            Calculate the real return on investment for any Pune college course, break-even point, 10-year earnings, and net ROI.
-          </p>
-        </div>
-      </div>
-
-      <div className="max-w-5xl mx-auto px-4 py-8">
+      <div className={`${TOOL_CONTAINER} py-8`}>
+        <ToolHeader title={"Education ROI calculator: is your degree worth it?"} intro={"Calculate the return on investment for a course: break-even point, 10-year earnings and net ROI."} crumbs={[{ label: "Tools", href: "/tools" }, { label: "ROI calculator" }]} />
         <div className="grid lg:grid-cols-2 gap-6">
           {/* Input Panel */}
           <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
@@ -251,9 +238,9 @@ export default function ROICalculatorPage() {
       {/* ── SEO Content Section ── */}
       <div className="bg-white border-t border-gray-100 py-12 px-4">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-xl font-bold text-gray-900 mb-4">Is Your Pune College Worth the Investment?</h2>
+          <h2 className="text-xl font-bold text-gray-900 mb-4">Is Your College Worth the Investment?</h2>
           <p className="text-gray-600 text-sm leading-relaxed mb-6">
-            The CampusLelo ROI Calculator helps you decide whether a college is a good financial investment. Compare total fees against expected salary, estimate your payback period, and project 10-year earnings for any Pune college, covering B.Tech, MBA, MBBS, BCA, BBA, LLB, and more.
+            The CampusLelo ROI Calculator helps you decide whether a college is a good financial investment. Compare total fees against expected salary, estimate your payback period, and project 10-year earnings for any college, covering B.Tech, MBA, MBBS, BCA, BBA, LLB, and more.
           </p>
           <div className="grid sm:grid-cols-3 gap-4 mb-6">
             {[
@@ -271,13 +258,14 @@ export default function ROICalculatorPage() {
               </div>
             ))}
           </div>
-          <h2 className="text-lg font-bold text-gray-900 mb-3">Best ROI Colleges in Pune 2026</h2>
+          <h2 className="text-lg font-bold text-gray-900 mb-3">Best ROI Colleges in India 2026</h2>
           <p className="text-sm text-gray-600 leading-relaxed">
             PICT Pune offers strong ROI for CS/IT. <strong>For MBA:</strong> Indira Institute of Management and MIT-SOM offer better ROI than SIBM if cost is a priority. <strong>For Medical:</strong> AFMC Pune is unbeatable, near-zero fees, a prestigious armed forces medical career with service obligation, and unmatched national recognition.
           </p>
         </div>
       </div>
       <NextSteps exclude="/roi-calculator" />
+      <div className={`${TOOL_CONTAINER} pb-10`}><MoreTools current="/roi-calculator" /></div>
     </div>
   )
 }

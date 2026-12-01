@@ -6,6 +6,7 @@ import { safeJsonLd } from "@/lib/jsonld"
 import { QuickAnswer } from "@/components/exams/MbaExamPage"
 import CutoffChecker from "@/components/mba/CutoffChecker"
 import MbaLeadForm from "@/components/leads/MbaLeadForm"
+import { ToolHeader, MoreTools, TOOL_CONTAINER } from "@/components/tools/ToolLayout"
 import RelatedMbaSearches from "@/components/mba/RelatedMbaSearches"
 
 export const revalidate = 3600
@@ -46,20 +47,14 @@ export default function MbaCutoffCheckerPage() {
       }) }} />
 
       <div className="min-h-screen bg-[#F6F8FB]">
-        <div className="bg-[#012858] text-white">
-          <div className="mx-auto max-w-5xl px-4 py-10 md:py-14">
-            <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-blue-200">
-              <Link href="/" className="hover:text-white">Home</Link><span>›</span>
-              <Link href="/mba" className="hover:text-white">MBA & PGDM</Link><span>›</span>
-              <span className="text-white">Cut-off checker</span>
-            </nav>
-            <h1 className="mb-3 text-3xl font-bold md:text-4xl">MBA cut-off checker</h1>
-            <p className="max-w-3xl text-blue-100">Type your CAT percentiles. See, college by college, which published minimums you meet, which you miss and by how much.</p>
-            <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs text-blue-50 ring-1 ring-white/20"><ShieldCheck className="h-4 w-4" aria-hidden="true" /> Only figures an institute published. Last reviewed 15 Oct 2026.</p>
-          </div>
-        </div>
 
-        <div className="mx-auto max-w-5xl space-y-6 px-4 py-8">
+        <div className={`${TOOL_CONTAINER} space-y-6 py-8`}>
+          <ToolHeader
+            title={"MBA cut-off checker"}
+            intro={"Type your CAT percentiles. See, college by college, which published minimums you meet, which you miss and by how much."}
+            crumbs={[{"label":"MBA & PGDM","href":"/mba"},{"label":"Cut-off checker"}]}
+            badge={<>Only figures an institute published. Last reviewed 15 Oct 2026.</>}
+          />
           <QuickAnswer text={QUICK} />
           <CutoffChecker />
 
@@ -84,6 +79,7 @@ export default function MbaCutoffCheckerPage() {
           <div className="max-w-xl">
             <MbaLeadForm exam="CAT" city="Delhi NCR" placement="cutoff-checker" heading="Want a person to read your result?" subheading="A counsellor will compare your percentiles with colleges that publish no cut-off and suggest a realistic shortlist." />
           </div>
+          <MoreTools current={PATH} />
         </div>
       </div>
       <RelatedMbaSearches path={PATH} />

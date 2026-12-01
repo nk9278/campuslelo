@@ -17,17 +17,13 @@ import { colleges as staticColleges } from "@/data/colleges"
 import { exams } from "@/data/exams"
 import { mbaExams } from "@/data/mba/exams"
 import { programAdmissions, maharashtraCap } from "@/data/mba/programAdmissions"
-import { createClient } from "@supabase/supabase-js"
+import { createAdminClient } from "@/lib/db/client"
 
 const BASE = process.env.NEXT_PUBLIC_BASE_URL || "https://campuslelo.com"
 
 async function getPublishedCollegeCount(): Promise<number> {
   try {
-    const sb = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
-      { auth: { autoRefreshToken: false, persistSession: false } }
-    )
+    const sb = createAdminClient()
     const { count } = await sb
       .from("colleges")
       .select("id", { count: "exact", head: true })
@@ -159,10 +155,10 @@ export async function GET() {
     // ── Key pages for AI agents ────────────────────────────────────────────
     keyPages: {
       allColleges: `${BASE}/colleges`,
-      engineering: `${BASE}/engineering-colleges-pune`,
-      mba: `${BASE}/mba-colleges-pune`,
-      medical: `${BASE}/medical-colleges-pune`,
-      government: `${BASE}/government-colleges-pune`,
+      engineering: `${BASE}/colleges/engineering-colleges-in-pune`,
+      mba: `${BASE}/colleges/mba-colleges-in-pune`,
+      medical: `${BASE}/colleges/medical-colleges-in-pune`,
+      government: `${BASE}/colleges/government-colleges-in-pune`,
       cutoffs: `${BASE}/cutoffs`,
       predictor: `${BASE}/predictor`,
       compare: `${BASE}/compare`,

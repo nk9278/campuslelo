@@ -1,9 +1,9 @@
 import Sidebar from '@/components/admin/Sidebar'
-import { createClient } from '@/lib/supabase/server'
+import { createClient } from '@/lib/db/server'
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const client = await createClient()
+  const { data: { user } } = await client.auth.getUser()
 
   // No user — middleware will redirect to /admin/login.
   // Render bare children so the login page can display without a sidebar.
@@ -11,7 +11,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     return <>{children}</>
   }
 
-  const { data: profile } = await supabase
+  const { data: profile } = await client
     .from('profiles')
     .select('role, is_active')
     .eq('id', user.id)

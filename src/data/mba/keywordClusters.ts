@@ -22,7 +22,7 @@ export const keywordClusters: KeywordCluster[] = [
     "intent": "commercial",
     "pillar": "/blog/mba-fees-in-india-guide",
     "supporting": [
-      "/low-fees-mba-colleges-pune",
+      "/colleges/mba-colleges-in-pune",
       "/mba-colleges-noida"
     ],
     "size": 569,
@@ -68,7 +68,7 @@ export const keywordClusters: KeywordCluster[] = [
     "intent": "commercial",
     "pillar": "/blog/how-to-choose-an-mba-college-in-india",
     "supporting": [
-      "/mba-colleges-pune",
+      "/colleges/mba-colleges-in-pune",
       "/mba-colleges-noida",
       "/compare"
     ],
@@ -117,7 +117,7 @@ export const keywordClusters: KeywordCluster[] = [
     "intent": "transactional",
     "pillar": "/blog/mba-admission-process-in-india",
     "supporting": [
-      "/mba-admission-process-pune",
+      "/colleges/mba-colleges-in-pune",
       "/exams"
     ],
     "size": 292,
@@ -140,7 +140,7 @@ export const keywordClusters: KeywordCluster[] = [
     "intent": "commercial",
     "pillar": "/blog/mba-cutoff-vs-percentile-explained",
     "supporting": [
-      "/mba-cutoff-pune",
+      "/cutoffs/cat",
       "/mba-cutoff-delhi-ncr"
     ],
     "size": 222,
@@ -163,8 +163,8 @@ export const keywordClusters: KeywordCluster[] = [
     "intent": "transactional",
     "pillar": "/blog/mba-without-cat-india",
     "supporting": [
-      "/mba-admission-pune-without-cat",
-      "/mba-colleges-in-pune-without-entrance-exam"
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 176,
     "keywords": [
@@ -211,9 +211,9 @@ export const keywordClusters: KeywordCluster[] = [
     "intent": "informational",
     "pillar": "/blog/executive-online-part-time-mba-india",
     "supporting": [
-      "/mba-colleges-in-pune-executive",
-      "/mba-colleges-in-pune-online",
-      "/mba-colleges-in-pune-part-time"
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 152,
     "keywords": [
@@ -236,7 +236,7 @@ export const keywordClusters: KeywordCluster[] = [
     "pillar": "/blog/mba-eligibility-criteria-in-india",
     "supporting": [
       "/exams",
-      "/mba-admission-process-pune"
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 135,
     "keywords": [
@@ -304,12 +304,12 @@ export const keywordClusters: KeywordCluster[] = [
     "id": "fees-funding:pune",
     "name": "MBA fees, scholarships & loans (pune)",
     "intent": "commercial",
-    "pillar": "/low-fees-mba-colleges-pune",
+    "pillar": "/colleges/mba-colleges-in-pune",
     "supporting": [
-      "/mba-colleges-in-pune-online",
-      "/pgdm-colleges-pune",
-      "/mba-colleges-in-pune-with-hostel",
-      "/mba-colleges-in-pune-executive"
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 129,
     "keywords": [
@@ -356,7 +356,7 @@ export const keywordClusters: KeywordCluster[] = [
     "intent": "commercial",
     "pillar": "/mba-vs-pgdm",
     "supporting": [
-      "/mba-colleges-in-pune"
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 104,
     "keywords": [
@@ -549,12 +549,12 @@ export const keywordClusters: KeywordCluster[] = [
     "id": "general:pune",
     "name": "General MBA queries (pune)",
     "intent": "informational",
-    "pillar": "/mba-colleges-in-pune",
+    "pillar": "/colleges/mba-colleges-in-pune",
     "supporting": [
-      "/pgdm-colleges-pune",
-      "/mba-colleges-in-pune-accepting-cat",
-      "/mba-colleges-in-pune-accepting-cmat",
-      "/mba-colleges-in-pune-accepting-mh-cet"
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 95,
     "keywords": [
@@ -814,9 +814,9 @@ export const keywordClusters: KeywordCluster[] = [
     "id": "college-specific:pune",
     "name": "College-specific MBA queries (pune)",
     "intent": "commercial",
-    "pillar": "/mba-colleges-in-pune",
+    "pillar": "/colleges/mba-colleges-in-pune",
     "supporting": [
-      "/pgdm-colleges-pune"
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 61,
     "keywords": [
@@ -939,12 +939,12 @@ export const keywordClusters: KeywordCluster[] = [
     "id": "cutoff-percentile:pune",
     "name": "MBA cut-offs & percentiles (pune)",
     "intent": "commercial",
-    "pillar": "/mba-cutoff-pune",
+    "pillar": "/cutoffs/cat",
     "supporting": [
-      "/mba-colleges-in-pune-cutoff-70-percentile",
-      "/mba-colleges-in-pune-for-hr",
-      "/mba-colleges-in-pune-for-business-analytics",
-      "/mba-colleges-in-pune-for-finance"
+      "/cutoffs/cat",
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 54,
     "keywords": [
@@ -966,8 +966,8 @@ export const keywordClusters: KeywordCluster[] = [
     "intent": "informational",
     "pillar": "/blog/mba-specialisations-explained",
     "supporting": [
-      "/mba-colleges-in-pune-for-marketing",
-      "/mba-colleges-in-pune-for-finance"
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 63,
     "keywords": [
@@ -1047,7 +1047,7 @@ export const keywordClusters: KeywordCluster[] = [
     "id": "admission-process:pune",
     "name": "MBA admission process (pune)",
     "intent": "transactional",
-    "pillar": "/mba-admission-process-pune",
+    "pillar": "/colleges/mba-colleges-in-pune",
     "supporting": [],
     "size": 37,
     "keywords": [
@@ -1069,8 +1069,8 @@ export const keywordClusters: KeywordCluster[] = [
     "intent": "informational",
     "pillar": "/blog/mba-specialisations-explained",
     "supporting": [
-      "/mba-colleges-in-pune-for-marketing",
-      "/mba-colleges-in-pune-for-finance"
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 37,
     "keywords": [
@@ -1092,8 +1092,8 @@ export const keywordClusters: KeywordCluster[] = [
     "intent": "informational",
     "pillar": "/blog/mba-specialisations-explained",
     "supporting": [
-      "/mba-colleges-in-pune-for-marketing",
-      "/mba-colleges-in-pune-for-finance"
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 40,
     "keywords": [
@@ -1303,11 +1303,11 @@ export const keywordClusters: KeywordCluster[] = [
     "id": "mode-format:pune",
     "name": "Executive, online, part-time MBA (pune)",
     "intent": "informational",
-    "pillar": "/mba-colleges-in-pune-executive",
+    "pillar": "/colleges/mba-colleges-in-pune",
     "supporting": [
-      "/mba-colleges-in-pune-online",
-      "/mba-colleges-in-pune",
-      "/mba-colleges-in-pune-part-time"
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 26,
     "keywords": [
@@ -1411,12 +1411,12 @@ export const keywordClusters: KeywordCluster[] = [
     "id": "no-exam-direct:pune",
     "name": "MBA without entrance exam / direct admission (pune)",
     "intent": "transactional",
-    "pillar": "/mba-colleges-in-pune-without-entrance-exam",
+    "pillar": "/colleges/mba-colleges-in-pune",
     "supporting": [
-      "/mba-colleges-in-pune-accepting-cat",
-      "/mba-colleges-in-pune-direct-admission",
-      "/mba-admission-pune-without-cat",
-      "/pgdm-colleges-pune"
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 16,
     "keywords": [
@@ -1501,9 +1501,9 @@ export const keywordClusters: KeywordCluster[] = [
     "id": "eligibility-profile:pune",
     "name": "MBA eligibility & profile (pune)",
     "intent": "informational",
-    "pillar": "/mba-admission-process-pune",
+    "pillar": "/colleges/mba-colleges-in-pune",
     "supporting": [
-      "/mba-colleges-in-pune-for-finance"
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 23,
     "keywords": [
@@ -1525,8 +1525,8 @@ export const keywordClusters: KeywordCluster[] = [
     "intent": "informational",
     "pillar": "/blog/mba-specialisations-explained",
     "supporting": [
-      "/mba-colleges-in-pune-for-marketing",
-      "/mba-colleges-in-pune-for-finance"
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 22,
     "keywords": [
@@ -1548,8 +1548,8 @@ export const keywordClusters: KeywordCluster[] = [
     "intent": "informational",
     "pillar": "/blog/mba-specialisations-explained",
     "supporting": [
-      "/mba-colleges-in-pune-for-marketing",
-      "/mba-colleges-in-pune-for-finance"
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 21,
     "keywords": [
@@ -1653,8 +1653,8 @@ export const keywordClusters: KeywordCluster[] = [
     "intent": "commercial",
     "pillar": "/blog/mba-specialisations-explained",
     "supporting": [
-      "/mba-colleges-in-pune-for-marketing",
-      "/mba-colleges-in-pune-for-finance"
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 21,
     "keywords": [
@@ -1721,8 +1721,8 @@ export const keywordClusters: KeywordCluster[] = [
     "intent": "informational",
     "pillar": "/blog/mba-specialisations-explained",
     "supporting": [
-      "/mba-colleges-in-pune-for-marketing",
-      "/mba-colleges-in-pune-for-finance"
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 18,
     "keywords": [
@@ -1744,8 +1744,8 @@ export const keywordClusters: KeywordCluster[] = [
     "intent": "informational",
     "pillar": "/blog/mba-specialisations-explained",
     "supporting": [
-      "/mba-colleges-in-pune-for-marketing",
-      "/mba-colleges-in-pune-for-finance"
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 20,
     "keywords": [
@@ -1765,10 +1765,10 @@ export const keywordClusters: KeywordCluster[] = [
     "id": "exam-dates-prep:pune",
     "name": "MBA entrance exam dates & prep (pune)",
     "intent": "transactional",
-    "pillar": "/mba-colleges-in-pune",
+    "pillar": "/colleges/mba-colleges-in-pune",
     "supporting": [
-      "/mba-colleges-in-pune-for-finance",
-      "/pgdm-colleges-pune"
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 20,
     "keywords": [
@@ -1790,8 +1790,8 @@ export const keywordClusters: KeywordCluster[] = [
     "intent": "commercial",
     "pillar": "/blog/mba-specialisations-explained",
     "supporting": [
-      "/mba-colleges-in-pune-for-marketing",
-      "/mba-colleges-in-pune-for-finance"
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 21,
     "keywords": [
@@ -1893,8 +1893,8 @@ export const keywordClusters: KeywordCluster[] = [
     "intent": "informational",
     "pillar": "/blog/mba-specialisations-explained",
     "supporting": [
-      "/mba-colleges-in-pune-for-marketing",
-      "/mba-colleges-in-pune-for-finance"
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 17,
     "keywords": [
@@ -1956,8 +1956,8 @@ export const keywordClusters: KeywordCluster[] = [
     "intent": "informational",
     "pillar": "/blog/mba-specialisations-explained",
     "supporting": [
-      "/mba-colleges-in-pune-for-marketing",
-      "/mba-colleges-in-pune-for-finance"
+      "/colleges/mba-colleges-in-pune",
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 16,
     "keywords": [
@@ -2447,7 +2447,7 @@ export const keywordClusters: KeywordCluster[] = [
     "id": "specialization:finance:pune",
     "name": "MBA in finance (pune)",
     "intent": "informational",
-    "pillar": "/mba-colleges-in-pune-for-finance",
+    "pillar": "/colleges/mba-colleges-in-pune",
     "supporting": [],
     "size": 7,
     "keywords": [
@@ -2482,10 +2482,10 @@ export const keywordClusters: KeywordCluster[] = [
     "id": "campus-life:india",
     "name": "MBA hostel, girls & campus",
     "intent": "informational",
-    "pillar": "/mba-colleges-in-pune-with-hostel",
+    "pillar": "/colleges/mba-colleges-in-pune",
     "supporting": [
       "/mba-colleges-in-lucknow",
-      "/mba-colleges-in-pune-for-girls"
+      "/colleges/mba-colleges-in-pune"
     ],
     "size": 5,
     "keywords": [
@@ -2614,7 +2614,7 @@ export const keywordClusters: KeywordCluster[] = [
     "id": "specialization:business-analytics:pune",
     "name": "MBA in business analytics (pune)",
     "intent": "informational",
-    "pillar": "/mba-colleges-in-pune-for-business-analytics",
+    "pillar": "/colleges/mba-colleges-in-pune",
     "supporting": [],
     "size": 5,
     "keywords": [
@@ -2629,7 +2629,7 @@ export const keywordClusters: KeywordCluster[] = [
     "id": "specialization:hr:pune",
     "name": "MBA in hr (pune)",
     "intent": "informational",
-    "pillar": "/mba-colleges-in-pune-for-hr",
+    "pillar": "/colleges/mba-colleges-in-pune",
     "supporting": [],
     "size": 5,
     "keywords": [
@@ -2644,7 +2644,7 @@ export const keywordClusters: KeywordCluster[] = [
     "id": "specialization:marketing:pune",
     "name": "MBA in marketing (pune)",
     "intent": "informational",
-    "pillar": "/mba-colleges-in-pune-for-marketing",
+    "pillar": "/colleges/mba-colleges-in-pune",
     "supporting": [],
     "size": 4,
     "keywords": [

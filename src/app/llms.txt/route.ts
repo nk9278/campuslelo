@@ -21,7 +21,7 @@ export async function GET() {
 
   const content = `# CampusLelo
 
-> CampusLelo (${BASE}) helps students in India compare colleges and read entrance-exam information for Pune, Noida, Greater Noida, Delhi NCR, Uttar Pradesh and Dehradun. Exam, eligibility, cut-off and admission-route facts come from the exam body or the institute's own page, and each one shows the date we checked it. Where a fact cannot be verified it is left out. CampusLelo does not guarantee admission.
+> CampusLelo (${BASE}) helps students in India compare colleges and read entrance-exam information across India, Noida, Greater Noida, Delhi NCR, Uttar Pradesh and Dehradun. Exam, eligibility, cut-off and admission-route facts come from the exam body or the institute's own page, and each one shows the date we checked it. Where a fact cannot be verified it is left out. CampusLelo does not guarantee admission.
 
 Last updated: ${new Date().toISOString().slice(0, 10)}. Programme data last checked: ${checked}.
 

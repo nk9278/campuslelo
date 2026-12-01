@@ -13,7 +13,7 @@ export default function ExploreCards() {
     {
       title: "Colleges", icon: GraduationCap, href: "/colleges", cta: "Browse all colleges", tint: "bg-blue-50 text-[#024692]",
       text: `${colleges.length}+ colleges with fees, courses and accepted exams.`,
-      chips: [{ label: "Pune", href: "/colleges-in-pune" }, { label: "Noida", href: "/colleges-in-noida" }, { label: "Greater Noida", href: "/colleges-in-greater-noida" }],
+      chips: [{ label: "Pune", href: "/colleges/colleges-in-pune" }, { label: "Noida", href: "/colleges-in-noida" }, { label: "Greater Noida", href: "/colleges-in-greater-noida" }],
     },
     {
       title: "Entrance exams", icon: CalendarCheck, href: "/exams", cta: "See all exams", tint: "bg-red-50 text-[#C90D11]",
@@ -23,7 +23,7 @@ export default function ExploreCards() {
     {
       title: "Courses", icon: BookOpen, href: "/courses", cta: "Explore courses", tint: "bg-amber-50 text-amber-800",
       text: "Course length, the exams asked and the colleges that offer it.",
-      chips: [{ label: "MBA", href: "/mba" }, { label: "BBA", href: "/courses/bba-bachelor-business-administration-pune" }, { label: "BCA", href: "/courses/bca-bachelor-computer-applications-pune" }, { label: "B.Tech", href: "/courses/btech-computer-engineering-pune" }],
+      chips: [{ label: "MBA", href: "/mba" }, { label: "BBA", href: "/courses/bba-bachelor-business-administration" }, { label: "BCA", href: "/courses/bca-bachelor-computer-applications" }, { label: "B.Tech", href: "/courses/btech-computer-engineering" }],
     },
     {
       title: "College predictor", icon: Target, href: "/predictor", cta: "Predict my options", tint: "bg-emerald-50 text-emerald-700",

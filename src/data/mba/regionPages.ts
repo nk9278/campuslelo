@@ -284,7 +284,7 @@ export const regionPages: RegionPageDef[] = [
     question: "Which PGDM colleges in India have we verified, and which exams do they accept?",
     keywords: ["pgdm colleges in india", "best pgdm colleges in india", "top pgdm colleges in india", "pgdm course colleges", "pgdm colleges accepting cet score", "pgdm vs mba", "is pgdm equal to mba"],
     leadCity: "Delhi NCR",
-    related: ["/best-mba-colleges-in-india", "/mba-vs-pgdm", "/pgdm-colleges-in-delhi", "/pgdm-colleges-in-uttar-pradesh", "/pgdm-colleges-in-delhi-ncr", "/pgdm-colleges-pune", "/mba-exam-acceptance"],
+    related: ["/best-mba-colleges-in-india", "/mba-vs-pgdm", "/pgdm-colleges-in-delhi", "/pgdm-colleges-in-uttar-pradesh", "/pgdm-colleges-in-delhi-ncr", "/colleges/mba-colleges-in-pune", "/mba-exam-acceptance"],
   },
   {
     path: "/pgdm-colleges-in-uttar-pradesh",

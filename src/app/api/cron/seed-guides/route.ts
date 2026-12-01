@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server"
 import { timingSafeEqual } from "node:crypto"
 import { revalidatePath } from "next/cache"
-import { createAdminClient } from "@/lib/supabase/admin"
+import { createAdminClient } from "@/lib/db/client"
 import { researchGuides } from "@/data/blog-posts/research-guides"
 
-// One-off seeding of the research guides into Supabase so they appear in the admin Blogs list and can be edited.
+// One-off seeding of the research guides into the database so they appear in the admin Blogs list and can be edited.
 // Protected by CRON_SECRET (same as the auto-blog route). Idempotent: a guide whose slug already exists is left alone,
 // so edits made in the admin panel are never overwritten. Add ?dry=1 to see what would be inserted.
 export const dynamic = "force-dynamic"

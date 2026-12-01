@@ -1,8 +1,8 @@
 import Link from 'next/link'
-import { createAdminClient } from '@/lib/supabase/admin'
+import { createAdminClient } from '@/lib/db/client'
 import { deleteCourseAction } from './actions'
 import DeleteButton from '@/components/admin/DeleteButton'
-import type { CollegeCourse } from '@/lib/supabase/types'
+import type { CollegeCourse } from '@/lib/db/types'
 
 export const revalidate = 0
 

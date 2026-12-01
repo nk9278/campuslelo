@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { revalidatePath } from 'next/cache'
-import { createAdminClient } from '@/lib/supabase/admin'
-import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/db/client'
+import { createClient } from '@/lib/db/server'
 
 async function requireAdmin() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const authDb = await createClient()
+  const { data: { user } } = await authDb.auth.getUser()
   if (!user) return null
-  const { data: profile } = await supabase.from('profiles').select('role, is_active').eq('id', user.id).single()
+  const { data: profile } = await authDb.from('profiles').select('role, is_active').eq('id', user.id).single()
   if (!profile?.is_active) return null
   return profile
 }

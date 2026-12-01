@@ -1,11 +1,11 @@
 import Link from 'next/link'
-import { getAllCollegesAdmin } from '@/lib/supabase/queries-admin'
+import { getAllCollegesAdmin } from '@/lib/db/queries-admin'
 import { deleteCollegeAction, syncStaticCollegesToDBAction, syncNoidaCollegesToDBAction } from './actions'
 import DeleteButton from '@/components/admin/DeleteButton'
 import SyncButton from '@/components/admin/SyncButton'
 import QuickLogoUpload from '@/components/admin/QuickLogoUpload'
 import FeatureToggle from '@/components/admin/FeatureToggle'
-import type { College } from '@/lib/supabase/types'
+import type { College } from '@/lib/db/types'
 
 export const revalidate = 0
 
@@ -69,13 +69,13 @@ export default async function AdminCollegesPage({
             <SyncButton
               action={syncStaticCollegesToDBAction}
               label={`⬆ Sync ${staticCount} to DB`}
-              confirmMsg={`This will import all ${staticCount} static colleges into Supabase so you can edit them. Safe to run multiple times. Continue?`}
+              confirmMsg={`This will import all ${staticCount} static colleges into the database so you can edit them. Safe to run multiple times. Continue?`}
             />
           )}
           <SyncButton
             action={syncNoidaCollegesToDBAction}
             label="🏙 Sync 20 Noida Colleges"
-            confirmMsg="This will upsert all 20 Noida colleges into Supabase (safe to run multiple times). Continue?"
+            confirmMsg="This will upsert all 20 Noida colleges into the database (safe to run multiple times). Continue?"
           />
           <Link href="/admin/colleges/new"
             className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700">

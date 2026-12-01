@@ -1,5 +1,5 @@
-import { createAdminClient } from '@/lib/supabase/admin'
-import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/db/client'
+import { createClient } from '@/lib/db/server'
 import StatsCard from '@/components/admin/StatsCard'
 import Link from 'next/link'
 
@@ -7,8 +7,8 @@ export const revalidate = 60
 
 export default async function AdminDashboard() {
   const admin = createAdminClient()
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const authDb = await createClient()
+  const { data: { user } } = await authDb.auth.getUser()
   const { data: profile } = await admin
     .from('profiles').select('role').eq('id', user!.id).single()
   const isSuperAdmin = profile?.role === 'super_admin'

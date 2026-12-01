@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { ZodError } from 'zod'
 import { enquirySchema } from '@/lib/validations'
-import { createAdminClient } from '@/lib/supabase/admin'
+import { createAdminClient } from '@/lib/db/client'
 import { sendLeadEmail } from '@/lib/mailer'
 import { isAllowedOrigin } from '@/lib/csrf'
 
@@ -13,6 +13,11 @@ export async function POST(req: NextRequest) {
     const body = await req.json()
     const validated = enquirySchema.parse(body)
     const referer = req.headers.get('referer') ?? ''
+    // Honeypot filled → bot. Pretend success; store nothing.
+    if (validated.website && validated.website.trim()) {
+      return NextResponse.json({ success: true, bookingRef: 'ENQ-OK', leadId: null })
+    }
+    const context = [validated.intent && `intent: ${validated.intent}`, validated.study_mode && `mode: ${validated.study_mode}`, validated.preferred_time && `time: ${validated.preferred_time}`, `contact: ${validated.preferred_contact}`].filter(Boolean).join(' | ')
 
     const admin = createAdminClient()
     const { data, error } = await admin.from('leads').insert({
@@ -21,8 +26,8 @@ export async function POST(req: NextRequest) {
       email:           validated.email || null,
       college_interest: validated.college_name,
       course_interest: validated.course ?? null,
-      message:         [validated.message, `[consent: yes v${validated.consent_version ?? "-"} ${new Date().toISOString()}]`].filter(Boolean).join(" "),
-      source:          'enquiry_form',
+      message:         [validated.message, `[${context}]`, `[consent: yes v${validated.consent_version ?? "-"} ${new Date().toISOString()}]`].filter(Boolean).join(" "),
+      source:          validated.intent === 'brochure' ? 'brochure' : 'enquiry_form',
       page_url:        referer || null,
       status:          'new',
     }).select('id').single()

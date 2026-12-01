@@ -56,7 +56,7 @@ ${ul([
 ${ul([
   a("/exams/mah-mba-cet/score-vs-percentile", "How MAH-CET percentiles work"),
   a("/mba-cutoff-mumbai", "MBA cut-offs in Mumbai (sourced)"),
-  a("/mba-cutoff-pune", "MBA cut-offs in Pune"),
+  a("/cutoffs/cat", "MBA cut-offs in Pune"),
   a("/blog/mba-cutoff-vs-percentile-explained", "MBA cut-off vs percentile explained"),
   a("/mba-counselling", "Free MBA counselling: compare your score with real options"),
 ])}

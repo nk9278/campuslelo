@@ -61,7 +61,7 @@ ${ul(links.map(([h, t]) => a(h, t)))}
 <p>Not sure where to start? ${a("/ai-finder", "Use the AI college finder")}, ${a("/compare", "compare two colleges side by side")} or ${a("/counselling", "talk to a free counsellor")}.</p>`
 
 const COMMON_LINKS: [string, string][] = [
-  ["/mba-colleges-in-pune", "MBA colleges in Pune"],
+  ["/colleges/mba-colleges-in-pune", "MBA colleges in Pune"],
   ["/mba-colleges-noida", "MBA colleges in Noida"],
   ["/blog/mba-colleges-delhi-ncr-noida-guide", "MBA colleges in Delhi NCR & Noida"],
   ["/exams", "All MBA entrance exam guides"],
@@ -114,7 +114,7 @@ ${ul([
   "<strong>Corporate and foundation scholarships:</strong> offered by outside bodies; deadlines are usually before the batch starts.",
   "<strong>Education loans:</strong> compare interest rate, moratorium period and processing fee across banks before accepting a college's tie-up.",
 ])}
-<p>Pune and NCR students can see city-specific options on our ${a("/mba-colleges-in-pune-scholarship", "MBA scholarships in Pune")} and ${a("/low-fees-mba-colleges-pune", "low-fee MBA colleges in Pune")} pages.</p>
+<p>Pune and NCR students can see city-specific options on our ${a("/colleges/mba-colleges-in-pune", "MBA scholarships in Pune")} and ${a("/colleges/mba-colleges-in-pune", "low-fee MBA colleges in Pune")} pages.</p>
 
 <h2>Is a costlier MBA always better?</h2>
 <p>No. A higher fee does not guarantee a better outcome, so judge cost against what you get back. Work out the total cost from the worksheet above, then compare it with the placement report the institute publishes, read carefully using our guide to ${a("/blog/mba-placements-and-salary-how-to-read-reports", "reading MBA placement reports")}. A simple check is how many years of the median starting salary it would take to repay the total cost, and any loan, on top of living expenses. Use the median where it is reported, not the highest offer. A lower-cost programme with a clear route to your target role can beat a premium one that does not fit your goal.</p>
@@ -154,7 +154,7 @@ ${ol([
 <p>A claim of "100% placement" is only meaningful with a definition. Ask: 100% of which students? Does it include internships, pre-placement offers or offers that were later declined? Does it count students who did not sit for placements? If the institute cannot answer in writing, treat the number with caution.</p>
 
 <h2>How placements differ by city</h2>
-<p>Recruiters concentrate in certain cities, so internship access and local offers differ. For city-level pages with our verified information, see ${a("/mba-colleges-in-pune", "MBA placements in Pune")}, ${a("/mba-colleges-noida", "MBA colleges in Noida")} and our ${a("/blog/mba-colleges-delhi-ncr-noida-guide", "Delhi NCR guide")}.</p>
+<p>Recruiters concentrate in certain cities, so internship access and local offers differ. For city-level pages with our verified information, see ${a("/colleges/mba-colleges-in-pune", "MBA placements in Pune")}, ${a("/mba-colleges-noida", "MBA colleges in Noida")} and our ${a("/blog/mba-colleges-delhi-ncr-noida-guide", "Delhi NCR guide")}.</p>
 
 <h2>Placement versus cost</h2>
 <p>Put the placement figure next to the total cost from our ${a("/blog/mba-fees-in-india-guide", "MBA fees guide")}. A simple check: how many years of the median salary would it take to repay the total cost (and any loan)? Use the median where it is available, not the highest package.</p>
@@ -196,7 +196,7 @@ ${ol([
 ])}
 
 <h2>Best MBA colleges by city</h2>
-<p>If a city matters to you, start with our city pages: ${a("/mba-colleges-pune", "best MBA colleges in Pune")}, ${a("/top-10-mba-colleges-in-pune", "top 10 MBA colleges in Pune")}, ${a("/mba-colleges-noida", "MBA colleges in Noida")} and the ${a("/blog/mba-colleges-delhi-ncr-noida-guide", "Delhi NCR guide")}. You can also filter all colleges by stream, exam and fees on our ${a("/colleges?stream=MBA", "MBA college list")}.</p>
+<p>If a city matters to you, start with our city pages: ${a("/colleges/mba-colleges-in-pune", "best MBA colleges in Pune")}, ${a("/colleges/mba-colleges-in-pune", "top 10 MBA colleges in Pune")}, ${a("/mba-colleges-noida", "MBA colleges in Noida")} and the ${a("/blog/mba-colleges-delhi-ncr-noida-guide", "Delhi NCR guide")}. You can also filter all colleges by stream, exam and fees on our ${a("/colleges?stream=MBA", "MBA college list")}.</p>
 
 <h2>Is a CMAT or MAT score enough for a good MBA?</h2>
 <p>Many good programmes accept ${examLink("cmat", "CMAT")}, ${examLink("mat", "MAT")}, ${examLink("snap", "SNAP")} or ${examLink("xat", "XAT")} as well as ${examLink("cat", "CAT")}. Acceptance is set by each programme, so confirm it on the institute's page. Do not rule a college out by exam alone; check the exam list for each college you like.</p>
@@ -240,7 +240,7 @@ ${table(
   ["Institute", "How shortlisting works"],
   noPublishedCutoff.map((n) => [`${esc(n.institution)}<br><small>${esc(n.program)}</small>`, esc(n.shortlisting)]),
 )}
-<p>See ${a("/mba-cutoff-delhi-ncr", "MBA cut-off in Delhi NCR")} for sources, categories and caveats, and ${a("/mba-cutoff-pune", "MBA cut-off in Pune")} for Pune.</p>
+<p>See ${a("/mba-cutoff-delhi-ncr", "MBA cut-off in Delhi NCR")} for sources, categories and caveats, and ${a("/cutoffs/cat", "MBA cut-off in Pune")} for Pune.</p>
 
 <h2>What percentile do I need for an MBA?</h2>
 <p>There is no single answer. It depends on the institute, the programme, your category and how strong the rest of your profile is. Use these steps instead of a rule of thumb:</p>
@@ -250,7 +250,7 @@ ${ol([
   "Check whether it accepts more than one exam; a second exam can help.",
   "Treat anything labelled \"expected cut-off\" as an estimate, not a fact.",
 ])}
-${RELATED([["/exams", "MBA entrance exam guides"], ["/mba-cutoff-delhi-ncr", "MBA cut-off in Delhi NCR"], ["/mba-cutoff-pune", "MBA cut-off in Pune"], ["/blog/mba-admission-process-in-india", "MBA admission process in India"], ["/blog/mba-without-cat-india", "MBA without CAT"]])}
+${RELATED([["/exams", "MBA entrance exam guides"], ["/mba-cutoff-delhi-ncr", "MBA cut-off in Delhi NCR"], ["/cutoffs/cat", "MBA cut-off in Pune"], ["/blog/mba-admission-process-in-india", "MBA admission process in India"], ["/blog/mba-without-cat-india", "MBA without CAT"]])}
 <p><small>Cut-off data reviewed ${CUTOFFS_LAST_REVIEWED}.</small></p>
 ${SOURCES}`
 
@@ -280,7 +280,7 @@ ${datesTable()}
 <p>Typical requirements are your graduation mark sheets and degree or provisional certificate, class 10 and 12 mark sheets, a valid entrance-exam score card, category and other certificates if claiming a reservation, work-experience letters where relevant, photographs and identity proof. The institute's admission page has the definitive list.</p>
 
 <h2>MBA admission by city</h2>
-<p>State and city processes differ. For Maharashtra, including the CAP process, see ${a("/mba-admission-process-pune", "MBA admission process in Pune")}; for Delhi NCR and Noida, see our ${a("/blog/mba-colleges-delhi-ncr-noida-guide", "Delhi NCR guide")} and ${a("/mba-colleges-noida", "MBA colleges in Noida")}.</p>
+<p>State and city processes differ. For Maharashtra, including the CAP process, see ${a("/colleges/mba-colleges-in-pune", "MBA admission process in Pune")}; for Delhi NCR and Noida, see our ${a("/blog/mba-colleges-delhi-ncr-noida-guide", "Delhi NCR guide")} and ${a("/mba-colleges-noida", "MBA colleges in Noida")}.</p>
 ${RELATED(COMMON_LINKS)}
 ${SOURCES}`
 
@@ -304,7 +304,7 @@ ${eligibilityTable()}
 <p>Many exams allow final-year students to register, on the condition that they complete the degree within the time the institute allows. Read the exam's notification for the exact rule; it is stated in the eligibility text above where the exam body publishes it.</p>
 
 <h2>Institute-level eligibility</h2>
-<p>Institutes can set additional criteria, such as minimum marks in graduation or school, age or work experience for specific programmes. Check each shortlisted institute's page. For Pune, see ${a("/mba-admission-process-pune", "MBA admission process in Pune")}; for Delhi NCR, see our ${a("/blog/mba-colleges-delhi-ncr-noida-guide", "Delhi NCR guide")}.</p>
+<p>Institutes can set additional criteria, such as minimum marks in graduation or school, age or work experience for specific programmes. Check each shortlisted institute's page. For Pune, see ${a("/colleges/mba-colleges-in-pune", "MBA admission process in Pune")}; for Delhi NCR, see our ${a("/blog/mba-colleges-delhi-ncr-noida-guide", "Delhi NCR guide")}.</p>
 ${RELATED(COMMON_LINKS)}
 ${SOURCES}`
 
@@ -342,7 +342,7 @@ ${ol([
 ])}
 
 <h2>MBA without CAT by city</h2>
-<p>For specific options, see ${a("/mba-admission-pune-without-cat", "MBA admission in Pune without CAT")}, ${a("/mba-colleges-in-pune-without-entrance-exam", "MBA colleges in Pune without an entrance exam")}, ${a("/mba-colleges-in-pune-direct-admission", "direct admission in Pune")} and the ${a("/blog/mba-colleges-delhi-ncr-noida-guide", "Delhi NCR guide")}. For Pune colleges that accept other exams, see ${a("/mba-colleges-in-pune-accepting-cmat", "CMAT")}, ${a("/mba-colleges-in-pune-accepting-mat", "MAT")}, ${a("/mba-colleges-in-pune-accepting-snap", "SNAP")} and ${a("/mba-colleges-in-pune-accepting-xat", "XAT")}.</p>
+<p>For specific options, see ${a("/colleges/mba-colleges-in-pune", "MBA admission in Pune without CAT")}, ${a("/colleges/mba-colleges-in-pune", "MBA colleges in Pune without an entrance exam")}, ${a("/colleges/mba-colleges-in-pune", "direct admission in Pune")} and the ${a("/blog/mba-colleges-delhi-ncr-noida-guide", "Delhi NCR guide")}. For Pune colleges that accept other exams, see ${a("/colleges/mba-colleges-in-pune", "CMAT")}, ${a("/colleges/mba-colleges-in-pune", "MAT")}, ${a("/colleges/mba-colleges-in-pune", "SNAP")} and ${a("/colleges/mba-colleges-in-pune", "XAT")}.</p>
 ${RELATED(COMMON_LINKS)}
 ${SOURCES}`
 
@@ -380,7 +380,7 @@ ${ol([
 ])}
 
 <h2>Executive and part-time MBA by city</h2>
-<p>See ${a("/mba-colleges-in-pune-executive", "executive MBA colleges in Pune")}, ${a("/mba-colleges-in-pune-part-time", "part-time MBA in Pune")}, ${a("/mba-colleges-in-pune-weekend", "weekend MBA in Pune")} and ${a("/mba-colleges-in-pune-online", "online MBA in Pune")}. For Noida and Delhi NCR, see ${a("/mba-colleges-noida", "MBA colleges in Noida")} and our ${a("/blog/mba-colleges-delhi-ncr-noida-guide", "Delhi NCR guide")}.</p>
+<p>See ${a("/colleges/mba-colleges-in-pune", "executive MBA colleges in Pune")}, ${a("/colleges/mba-colleges-in-pune", "part-time MBA in Pune")}, ${a("/colleges/mba-colleges-in-pune", "weekend MBA in Pune")} and ${a("/colleges/mba-colleges-in-pune", "online MBA in Pune")}. For Noida and Delhi NCR, see ${a("/mba-colleges-noida", "MBA colleges in Noida")} and our ${a("/blog/mba-colleges-delhi-ncr-noida-guide", "Delhi NCR guide")}.</p>
 ${RELATED(COMMON_LINKS)}
 ${SOURCES}`
 
@@ -414,7 +414,7 @@ ${ol([
 ])}
 
 <h2>Best colleges for each specialisation</h2>
-<p>Strength in a specialisation depends on the college, so check the programme page. For Pune, we have separate pages: ${a("/mba-colleges-in-pune-for-marketing", "marketing")}, ${a("/mba-colleges-in-pune-for-finance", "finance")}, ${a("/mba-colleges-in-pune-for-hr", "HR")}, ${a("/mba-colleges-in-pune-for-business-analytics", "business analytics")}, ${a("/mba-colleges-in-pune-for-data-science", "data science")}, ${a("/mba-colleges-in-pune-for-operations", "operations")}, ${a("/mba-colleges-in-pune-for-supply-chain", "supply chain")}, ${a("/mba-colleges-in-pune-for-international-business", "international business")} and ${a("/mba-colleges-in-pune-for-entrepreneurship", "entrepreneurship")}. For Noida and Delhi NCR, see ${a("/mba-colleges-noida", "MBA colleges in Noida")} and the ${a("/blog/mba-colleges-delhi-ncr-noida-guide", "Delhi NCR guide")}.</p>
+<p>Strength in a specialisation depends on the college, so check the programme page. For Pune, we have separate pages: ${a("/colleges/mba-colleges-in-pune", "marketing")}, ${a("/colleges/mba-colleges-in-pune", "finance")}, ${a("/colleges/mba-colleges-in-pune", "HR")}, ${a("/colleges/mba-colleges-in-pune", "business analytics")}, ${a("/colleges/mba-colleges-in-pune", "data science")}, ${a("/colleges/mba-colleges-in-pune", "operations")}, ${a("/colleges/mba-colleges-in-pune", "supply chain")}, ${a("/colleges/mba-colleges-in-pune", "international business")} and ${a("/colleges/mba-colleges-in-pune", "entrepreneurship")}. For Noida and Delhi NCR, see ${a("/mba-colleges-noida", "MBA colleges in Noida")} and the ${a("/blog/mba-colleges-delhi-ncr-noida-guide", "Delhi NCR guide")}.</p>
 
 <h2>Is a specialisation different from a PGDM programme name?</h2>
 <p>Yes. A PGDM can carry a specialised title (for example, a PGDM in international business) that works like a dedicated programme. Read ${a("/mba-vs-pgdm", "MBA vs PGDM")} to understand how the two differ.</p>

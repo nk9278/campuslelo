@@ -1,11 +1,11 @@
 'use server'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { upsertCollege, deleteCollege } from '@/lib/supabase/queries-admin'
-import { createAdminClient } from '@/lib/supabase/admin'
+import { upsertCollege, deleteCollege } from '@/lib/db/queries-admin'
+import { createAdminClient } from '@/lib/db/client'
 import { colleges as staticColleges } from '@/data/colleges'
 import { noidaColleges } from '@/data/noidaColleges'
-import type { ContentStatus } from '@/lib/supabase/types'
+import type { ContentStatus } from '@/lib/db/types'
 import { requireAdmin } from '@/lib/server-auth'
 
 /** Parse a textarea (one item per line or comma-separated) into a string array */
@@ -42,6 +42,32 @@ function parseCollegeForm(formData: FormData) {
     facilities_detail: str(formData, 'facilities_detail'),
     alumni:            str(formData, 'alumni'),
     faqs:              str(formData, 'faqs'),
+    // ── Long-form page content ──
+    accreditations:         str(formData, 'accreditations'),
+    brochure_url:           str(formData, 'brochure_url'),
+    apply_url:              str(formData, 'apply_url'),
+    updated_on:             str(formData, 'updated_on'),
+    updated_by:             str(formData, 'updated_by'),
+    reviewed_by:            str(formData, 'reviewed_by'),
+    latest_updates:         str(formData, 'latest_updates'),
+    campus_area:            str(formData, 'campus_area'),
+    student_faculty_ratio:  str(formData, 'student_faculty_ratio'),
+    total_students:         num(formData, 'total_students'),
+    faculty_count:          num(formData, 'faculty_count'),
+    highlights_table:       str(formData, 'highlights_table'),
+    info_content:           str(formData, 'info_content'),
+    courses_fees_table:     str(formData, 'courses_fees_table'),
+    courses_content:        str(formData, 'courses_content'),
+    admission_content:      str(formData, 'admission_content'),
+    cutoff_content:         str(formData, 'cutoff_content'),
+    placement_highlights:   str(formData, 'placement_highlights'),
+    placement_content:      str(formData, 'placement_content'),
+    infrastructure_content: str(formData, 'infrastructure_content'),
+    rankings_content:       str(formData, 'rankings_content'),
+    online_programs:        str(formData, 'online_programs'),
+    online_approvals:       str(formData, 'online_approvals'),
+    online_url:             str(formData, 'online_url'),
+    online_content:         str(formData, 'online_content'),
   }
 
   return {
@@ -97,7 +123,17 @@ export async function createCollegeAction(formData: FormData) {
 export async function updateCollegeAction(id: string, formData: FormData) {
   await requireAdmin()
   const data = parseCollegeForm(formData)
-  await upsertCollege({ id, ...data })
+  // Merge with the stored details so structured data (courses_fees, placements,
+  // synced rankings…) is not wiped when a form field is left empty.
+  const admin = createAdminClient()
+  const { data: existing } = await admin.from('colleges').select('details').eq('id', id).single()
+  const old = ((existing as { details?: Record<string, unknown> } | null)?.details ?? {}) as Record<string, unknown>
+  const merged: Record<string, unknown> = { ...old }
+  for (const [k, v] of Object.entries(data.details)) {
+    if (v === null && old[k] !== undefined && typeof old[k] === 'object') continue
+    merged[k] = v
+  }
+  await upsertCollege({ id, ...data, details: merged })
   revalidatePath('/admin/colleges')
   revalidatePath('/colleges')
   if (data.slug) {
@@ -141,7 +177,7 @@ export async function deleteReviewAction(reviewId: string, collegeId: string) {
 }
 
 /**
- * Sync all 105 static colleges into Supabase.
+ * Sync all 105 static colleges into the database.
  * Uses UPSERT ON CONFLICT slug — safe to run multiple times.
  * Colleges already in DB are updated with latest static data.
  * Returns { success, failed, errors }.
@@ -250,7 +286,7 @@ export async function syncStaticCollegesToDBAction(): Promise<{
 }
 
 /**
- * Sync all 20 Noida colleges from noidaColleges.ts into Supabase.
+ * Sync all 20 Noida colleges from noidaColleges.ts into the database.
  * Uses UPSERT ON CONFLICT slug — safe to run multiple times.
  */
 export async function syncNoidaCollegesToDBAction(): Promise<{

@@ -2,7 +2,7 @@
 
 export default function WhatsAppCTA() {
   const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "917753831118"
-  const message = encodeURIComponent("Hi! I need help with college admissions in Pune. Can you guide me?")
+  const message = encodeURIComponent("Hi! I need help with college admissions in India. Can you guide me?")
   const href = `https://wa.me/${waNumber}?text=${message}`
 
   return (

@@ -5,23 +5,10 @@ import { CheckCircle2, ChevronRight, Calendar, FileText, GraduationCap, Building
 import { safeJsonLd } from "@/lib/jsonld"
 
 export const metadata: Metadata = genMeta({
-  title: "Pune College Admission Guide 2026 | Step-by-Step Process for All Streams",
-  description: "Complete admission guide for Pune colleges 2026. Engineering (MHT-CET/JEE), MBA (CAT/SNAP), Medical (NEET), Law (CLAT). Eligibility, dates, documents & fees. Free counselling.",
+  title: "College Admission Guide 2026 | Step-by-Step Process for All Streams",
+  description: "Complete admission guide for colleges 2026. Engineering (MHT-CET/JEE), MBA (CAT/SNAP), Medical (NEET), Law (CLAT). Eligibility, dates, documents & fees. Free counselling.",
   path: "/admission-guide",
-  keywords: [
-    "pune college admission guide 2026",
-    "how to get admission in pune college",
-    "engineering admission pune 2026",
-    "mba admission pune 2026",
-    "mht-cet admission process pune",
-    "cap round pune 2026",
-    "pune college admission process",
-    "documents required college admission pune",
-    "admission cutoff pune colleges 2026",
-    "direct admission pune engineering college",
-    "management quota pune college admission",
-    "pune university affiliated colleges admission",
-  ],
+  keywords: [],
 })
 
 export const revalidate = 3600
@@ -88,8 +75,8 @@ const streams = [
     topColleges: [
       { name: "SIBM Pune",  href: "/colleges/sibm-symbiosis-institute-business-management-pune", cutoff: "CAT 98%ile / SNAP 98+" },
       { name: "SCMHRD",     href: "/colleges/scmhrd-symbiosis-centre-management-hrd", cutoff: "CAT 95%ile / SNAP 95+" },
-      { name: "PUMBA",      href: "/mba-in-pune", cutoff: "MAH-MBA-CET 95+ %ile" },
-      { name: "MIT-SOM",    href: "/mba-in-pune", cutoff: "CAT 70+ %ile" },
+      { name: "PUMBA",      href: "/colleges/mba-colleges-in-pune", cutoff: "MAH-MBA-CET 95+ %ile" },
+      { name: "MIT-SOM",    href: "/colleges/mba-colleges-in-pune", cutoff: "CAT 70+ %ile" },
     ],
     fees: "SIBM ₹24.5L total. SCMHRD ₹20L total. PUMBA ₹2.5L total (Government). MIT-SOM ₹14L total.",
   },
@@ -134,7 +121,7 @@ const streams = [
     accent: "#8B5CF6",
     exams: ["CLAT", "AILET", "MH-CET Law"],
     eligibility: "5-year BA LLB: 12th pass 45%+. 3-year LLB: Graduation with 45%+.",
-    seats: "National Law Schools via CLAT. State law colleges via MH-CET Law. ILS Pune & SLS Pune are top Pune options.",
+    seats: "National Law Schools via CLAT. State law colleges via MH-CET Law. ILS Pune & SLS Pune are top options.",
     keyDates: [
       { event: "CLAT 2026 Notification",   date: "January 2026" },
       { event: "MH-CET Law Registration",  date: "February 2026" },
@@ -152,10 +139,10 @@ const streams = [
       "Submit documents and complete enrollment",
     ],
     topColleges: [
-      { name: "Symbiosis Law School (SLS)", href: "/law-colleges-pune", cutoff: "SLAT + CLAT" },
-      { name: "ILS Law College",            href: "/law-colleges-pune", cutoff: "MH-CET Law 80%ile" },
-      { name: "DY Patil Law College",       href: "/law-colleges-pune", cutoff: "MH-CET Law 70%ile" },
-      { name: "MAEER MIT Law School",       href: "/law-colleges-pune", cutoff: "MH-CET Law 65%ile" },
+      { name: "Symbiosis Law School (SLS)", href: "/colleges/law-colleges-in-pune", cutoff: "SLAT + CLAT" },
+      { name: "ILS Law College",            href: "/colleges/law-colleges-in-pune", cutoff: "MH-CET Law 80%ile" },
+      { name: "DY Patil Law College",       href: "/colleges/law-colleges-in-pune", cutoff: "MH-CET Law 70%ile" },
+      { name: "MAEER MIT Law School",       href: "/colleges/law-colleges-in-pune", cutoff: "MH-CET Law 65%ile" },
     ],
     fees: "ILS/DY Patil: ₹40K–1.5L/yr. SLS Pune: ₹4L–6L/yr.",
   },
@@ -177,11 +164,11 @@ const documents = [
 ]
 
 const faqs = [
-  { question: "What is the CAP Round process for Pune engineering admissions?", answer: "CAP (Centralized Admission Process) is the official DTE Maharashtra process for engineering admissions. Students register online, fill preferences, get allotted a college based on MHT-CET/JEE percentile and category, verify documents, and pay fees to confirm the seat. There are typically 2 main rounds + 1 mop-up round. Cutoffs vary every year based on state merit." },
-  { question: "Can I get direct admission in Pune engineering colleges without MHT-CET?", answer: "Yes: management quota seats (typically 20% of total intake) allow direct admission without going through CAP rounds. These seats have higher fees but no CET requirement. Some colleges also offer admission through JEE Main score under the institute quota. Call +91 77538 31118 for direct admission assistance." },
-  { question: "What documents are required for college admission in Pune?", answer: "Standard documents: 10th & 12th marksheets, Leaving Certificate, Aadhaar Card, caste/category certificate if applicable, entrance exam scorecard (MHT-CET/NEET/CAT etc.), Domicile Certificate, and passport photographs. Some colleges also require a Medical Fitness Certificate and Migration Certificate for students from other states/boards." },
-  { question: "What is the eligibility for MBA admission in Pune without CAT?", answer: "MBA in Pune without CAT: You can get MBA admission using MAH-MBA-CET (for PUMBA, DY Patil MBA, Indira College etc.) or SNAP (for all Symbiosis institutes). CMAT and MAT scores are also accepted by many private MBA colleges. PUMBA is the most sought-after non-CAT option with government fees (₹1.25L/year)." },
-  { question: "How do I apply for admission to Symbiosis colleges in Pune?", answer: "Symbiosis admissions follow their own process: (1) Register on SET (Symbiosis Entrance Test) portal for UG courses or SNAP for MBA; (2) Appear for the respective entrance test; (3) Clear the Written Ability Test (WAT) + Personal Interview (PI) at your chosen Symbiosis institute; (4) Receive offer letter and pay fees. Each Symbiosis institute (SIBM, SCMHRD, SIC, SLS, SIT) has separate cutoffs." },
+  { question: "What is the CAP Round process across India engineering admissions?", answer: "CAP (Centralized Admission Process) is the official DTE Maharashtra process for engineering admissions. Students register online, fill preferences, get allotted a college based on MHT-CET/JEE percentile and category, verify documents, and pay fees to confirm the seat. There are typically 2 main rounds + 1 mop-up round. Cutoffs vary every year based on state merit." },
+  { question: "Can I get direct admission in India engineering colleges without MHT-CET?", answer: "Yes: management quota seats (typically 20% of total intake) allow direct admission without going through CAP rounds. These seats have higher fees but no CET requirement. Some colleges also offer admission through JEE Main score under the institute quota. Call +91 77538 31118 for direct admission assistance." },
+  { question: "What documents are required for college admission in India?", answer: "Standard documents: 10th & 12th marksheets, Leaving Certificate, Aadhaar Card, caste/category certificate if applicable, entrance exam scorecard (MHT-CET/NEET/CAT etc.), Domicile Certificate, and passport photographs. Some colleges also require a Medical Fitness Certificate and Migration Certificate for students from other states/boards." },
+  { question: "What is the eligibility for MBA admission in India without CAT?", answer: "MBA in Pune without CAT: You can get MBA admission using MAH-MBA-CET (for PUMBA, DY Patil MBA, Indira College etc.) or SNAP (for all Symbiosis institutes). CMAT and MAT scores are also accepted by many private MBA colleges. PUMBA is the most sought-after non-CAT option with government fees (₹1.25L/year)." },
+  { question: "How do I apply for admission to Symbiosis colleges in India?", answer: "Symbiosis admissions follow their own process: (1) Register on SET (Symbiosis Entrance Test) portal for UG courses or SNAP for MBA; (2) Appear for the respective entrance test; (3) Clear the Written Ability Test (WAT) + Personal Interview (PI) at your chosen Symbiosis institute; (4) Receive offer letter and pay fees. Each Symbiosis institute (SIBM, SCMHRD, SIC, SLS, SIT) has separate cutoffs." },
 ]
 
 export default function AdmissionGuidePage() {
@@ -209,10 +196,10 @@ export default function AdmissionGuidePage() {
             <div className="max-w-2xl">
               <p className="text-xs font-bold tracking-widest uppercase mb-2" style={{ color: "#C90D11" }}>— COMPLETE 2026 GUIDE</p>
               <h1 className="text-3xl sm:text-4xl font-bold mb-3" style={{ color: "#011B40" }}>
-                Pune College Admission Guide 2026
+                College Admission Guide 2026
               </h1>
               <p className="text-base text-gray-500 mb-6">
-                Step-by-step admission process for Engineering, MBA, Medical and Law colleges in Pune, eligibility, exam dates, CAP rounds, documents and direct admission options.
+                Step-by-step admission process for Engineering, MBA, Medical and Law colleges in India, eligibility, exam dates, CAP rounds, documents and direct admission options.
               </p>
               <div className="flex flex-wrap gap-3">
                 {streams.map(s => (
@@ -268,7 +255,7 @@ export default function AdmissionGuidePage() {
 
                     {/* Top colleges */}
                     <div className="bg-white rounded-2xl p-5 border border-gray-100">
-                      <h3 className="font-bold mb-3" style={{ color: "#011B40" }}>Top Pune Colleges: Cutoffs 2025</h3>
+                      <h3 className="font-bold mb-3" style={{ color: "#011B40" }}>Top Colleges: Cutoffs 2025</h3>
                       <div className="space-y-2">
                         {stream.topColleges.map((c, i) => (
                           <Link key={i} href={c.href}
@@ -317,7 +304,7 @@ export default function AdmissionGuidePage() {
                 <FileText className="w-5 h-5" style={{ color: "#C90D11" }} />
               </div>
               <div>
-                <h2 className="text-xl font-bold" style={{ color: "#011B40" }}>Documents Checklist: Pune College Admissions</h2>
+                <h2 className="text-xl font-bold" style={{ color: "#011B40" }}>Documents Checklist: College Admissions</h2>
                 <p className="text-sm text-gray-500">Required documents for all streams</p>
               </div>
             </div>
@@ -343,7 +330,7 @@ export default function AdmissionGuidePage() {
             {[
               { title: "College Predictor",      desc: "Find colleges by your MHT-CET / JEE / NEET score",  href: "/predictor",      icon: GraduationCap, bg: "bg-blue-50 text-blue-700" },
               { title: "Compare Colleges",       desc: "Compare fees, cutoffs and placements side-by-side",  href: "/compare",        icon: BarChart3,     bg: "bg-green-50 text-green-700" },
-              { title: "Fees Calculator",        desc: "Estimate total course fees including hostel",         href: "/pune-college-fees-calculator", icon: IndianRupee, bg: "bg-orange-50 text-orange-700" },
+              { title: "Fees Calculator",        desc: "Estimate total course fees including hostel",         href: "/college-fees-calculator", icon: IndianRupee, bg: "bg-orange-50 text-orange-700" },
               { title: "Free Counselling",       desc: "Talk to an expert, free on WhatsApp",               href: "/counselling",    icon: Users,         bg: "bg-purple-50 text-purple-700" },
             ].map(card => {
               const Icon = card.icon

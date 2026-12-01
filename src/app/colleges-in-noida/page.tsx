@@ -267,9 +267,9 @@ export default function CollegesInNoidaPage() {
                 </h3>
                 <ul className="space-y-1 text-sm">
                   {[
-                    { label: "Colleges in Pune 2026", href: "/" },
-                    { label: "Engineering Colleges Pune", href: "/engineering-colleges-pune" },
-                    { label: "MBA Colleges Pune", href: "/mba-colleges-in-pune" },
+                    { label: "Colleges in India 2026", href: "/" },
+                    { label: "Engineering Colleges Pune", href: "/colleges/engineering-colleges-in-pune" },
+                    { label: "MBA Colleges Pune", href: "/colleges/mba-colleges-in-pune" },
                   ].map(l => (
                     <li key={l.href}>
                       <Link href={l.href} className="block py-1.5 px-2 rounded-lg hover:bg-orange-50 transition-colors" style={{ color: "#012858" }}>

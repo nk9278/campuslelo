@@ -18,10 +18,10 @@ const EXAMS = ["MHT-CET", "JEE Main", "CAT", "NEET", "CLAT", "SNAP", "CMAT", "XA
 
 const STREAM_TILES = [
   { label: "Engineering", icon: Cpu, href: "/colleges?stream=Engineering", tint: "bg-blue-50 text-[#024692]" },
-  { label: "MBA", icon: Briefcase, href: "/mba-in-pune", tint: "bg-orange-50 text-orange-700" },
+  { label: "MBA", icon: Briefcase, href: "/colleges/mba-colleges-in-india", tint: "bg-orange-50 text-orange-700" },
   { label: "Medical", icon: Stethoscope, href: "/colleges?stream=Medical", tint: "bg-red-50 text-[#C90D11]" },
   { label: "Law", icon: Scale, href: "/colleges?stream=Law", tint: "bg-violet-50 text-violet-700" },
-  { label: "Design", icon: Palette, href: "/design-colleges-pune", tint: "bg-pink-50 text-pink-700" },
+  { label: "Design", icon: Palette, href: "/colleges/design-colleges-in-india", tint: "bg-pink-50 text-pink-700" },
   { label: "Pharmacy", icon: Pill, href: "/colleges?stream=Pharmacy", tint: "bg-emerald-50 text-emerald-700" },
   { label: "Commerce", icon: TrendingUp, href: "/colleges?stream=Commerce", tint: "bg-amber-50 text-amber-800" },
   { label: "Arts", icon: GraduationCap, href: "/colleges?stream=Arts", tint: "bg-teal-50 text-teal-700" },
@@ -103,7 +103,7 @@ function RotatingWord() {
 
   return (
     // The word is drawn by CSS from data-w, so it is not text in the HTML: the H1 reads
-    // "Find the right college in Pune, Noida or Delhi NCR" to crawlers and screen readers.
+    // "Find the right college anywhere in India" to crawlers and screen readers.
     // Before the widths are measured (server render, first paint) the box falls back to the longest word.
     <span ref={box} aria-hidden="true" className="rot-word" style={widths ? { width: widths[i], minWidth: 0 } : undefined}>
       <span key={ROTATING[i]} data-w={ROTATING[i]} className="hero-word rot-word-inner" />
@@ -143,12 +143,12 @@ export default function HeroSection(_props: { proof?: HeroProof } = {}) {
         {/* Left: headline, one search row, stream shortcuts */}
         <div className="min-w-0">
           <p className="hero-in inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#012858] shadow-sm ring-1 ring-gray-200" style={{ "--i": 0 } as React.CSSProperties}>
-            Admissions 2026–27 · Pune, Noida, Delhi NCR
+            Admissions 2026–27 · Delhi NCR, UP, Uttarakhand, Pune, Bengaluru
           </p>
 
           <h1 id="hero-heading" className="hero-in mt-3 font-[family-name:var(--font-fraunces)] text-[1.7rem] font-bold leading-tight tracking-tight text-[#012858] sm:text-[2.2rem]" style={{ "--i": 1 } as React.CSSProperties}>
-            {/* Accessible name / SEO text is "Find the right college in Pune, Noida or Delhi NCR"; the stream word is decorative */}
-            Find the right <RotatingWord /><TypeTail text="college in Pune, Noida or Delhi NCR" />
+            {/* Accessible name / SEO text is "Find the right college anywhere in India"; the stream word is decorative */}
+            Find the right <RotatingWord /><TypeTail text="college anywhere in India" />
           </h1>
           <p className="hero-in mt-2 text-sm text-gray-600 sm:text-base" style={{ "--i": 2 } as React.CSSProperties}>
             Compare by fees, entrance exams and cut-offs. The first counselling call is free.

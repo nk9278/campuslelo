@@ -19,6 +19,7 @@ export const leadSchema = z.object({
     'predictor', 'shortlist', 'counselling', 'lead_magnet', 'inline_form',
     'news_alert', 'lead_bar', 'scholarship_subscribe', 'qa_question',
     'ai_counselor', 'ai_finder', 'exam_page', 'mba_cluster',
+    'lead_popup', 'mobile_bar', 'brochure', 'online_page',
   ]),
   message: z.string().max(500).optional(),
   page_url: z.string().optional(),
@@ -47,8 +48,23 @@ export const enquirySchema = z.object({
   message: z.string().max(500).optional(),
   preferred_contact: z.enum(['whatsapp', 'call', 'email']).default('whatsapp'),
   preferred_time: z.enum(['morning', 'afternoon', 'evening']).optional(),
+  // Which button opened the form (fees, brochure, apply ...), stored with the lead
+  intent: z.enum(['enquire', 'fees', 'brochure', 'apply', 'counselling', 'shortlist']).optional(),
+  study_mode: z.enum(['Regular', 'Online']).optional(),
   consent: z.literal(true, { error: "Please tick the consent box so we can contact you" }),
   consent_version: z.string().max(20).optional(),
+  website: z.string().max(200).optional(),
+})
+
+/** Optional second step of the lead form: adds detail to a lead that was just saved */
+export const leadEnrichSchema = z.object({
+  id: z.string().min(8).max(64),
+  phone: z.string().regex(phoneRegex),
+  city_preference: z.string().max(40).optional(),
+  budget: z.string().max(60).optional(),
+  preferred_time: z.enum(['morning', 'afternoon', 'evening']).optional(),
+  timeline: z.string().max(40).optional(),
+  exam_score: z.string().max(60).optional(),
 })
 
 export const counsellingSchema = z.object({

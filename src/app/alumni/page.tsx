@@ -7,14 +7,10 @@ export const revalidate = 3600
 
 // noindex until profiles are verified real alumni (with consent) — E-E-A-T risk
 export const metadata: Metadata = { ...genMeta({
-  title: "Pune College Alumni Network 2026 | Ask Graduates Directly | CampusLelo",
+  title: "College Alumni Network 2026 | Ask Graduates Directly | CampusLelo",
   description: "Connect with verified alumni from COEP, SIBM, AFMC, PICT, VIT Pune and 20+ colleges. Get honest answers about placements, hostel, campus life and admission from real graduates.",
   path: "/alumni",
-  keywords: [
-    "pune college alumni", "coep alumni", "sibm pune alumni",
-    "ask alumni pune college", "college alumni network pune",
-    "pune engineering alumni", "mba alumni pune",
-  ],
+  keywords: [ "coep alumni"],
 }), robots: { index: false, follow: true } }
 
 const featuredAlumni = [
@@ -87,7 +83,7 @@ export default function AlumniPage() {
       <section className="bg-surface py-10">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
           <GraduationCap className="w-10 h-10 text-orange-500 mx-auto mb-3" />
-          <h2 className="text-xl font-extrabold text-gray-900 mb-2">Have questions about a Pune college?</h2>
+          <h2 className="text-xl font-extrabold text-gray-900 mb-2">Have questions about a college?</h2>
           <p className="text-gray-500 text-sm mb-5">Browse Q&amp;A from real students or ask your own question.</p>
           <div className="flex flex-col sm:flex-row justify-center gap-3">
             <Link href="/qa" className="bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-2xl text-sm transition-colors">

@@ -82,7 +82,7 @@ export default function CityExamCollegesPage({ examSlug, city, path }: { examSlu
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(webPage) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(generateBreadcrumbSchema([
         { name: "Home", url: "/" },
-        { name: `MBA Colleges in ${city}`, url: city === "Pune" ? "/mba-colleges-in-pune" : "/mba-colleges-noida" },
+        { name: `MBA Colleges in ${city}`, url: city === "Pune" ? "/colleges/mba-colleges-in-india" : "/mba-colleges-noida" },
         { name: `Accepting ${exam.name}`, url: path },
       ])) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(generateFAQSchema(faqs)) }} />
@@ -92,7 +92,7 @@ export default function CityExamCollegesPage({ examSlug, city, path }: { examSlu
           <div className="max-w-5xl mx-auto px-4 py-10 md:py-14">
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-blue-200 mb-6">
               <Link href="/" className="hover:text-white">Home</Link><span>›</span>
-              <Link href={city === "Pune" ? "/mba-colleges-in-pune" : "/mba-colleges-noida"} className="hover:text-white">MBA Colleges in {city}</Link><span>›</span>
+              <Link href={city === "Pune" ? "/colleges/mba-colleges-in-india" : "/mba-colleges-noida"} className="hover:text-white">MBA Colleges in {city}</Link><span>›</span>
               <span className="text-white">Accepting {exam.name}</span>
             </nav>
             <h1 className="text-2xl md:text-4xl font-extrabold mb-3">MBA & PGDM colleges in {city} accepting {exam.name}</h1>

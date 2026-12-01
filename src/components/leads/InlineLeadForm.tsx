@@ -1,4 +1,5 @@
 "use client"
+import { saveLead } from "./leadStore"
 import { useState } from "react"
 import Link from "next/link"
 import { ArrowRight, Check, Loader2, MapPin, ShieldCheck, User, Wallet } from "lucide-react"
@@ -57,6 +58,7 @@ export default function InlineLeadForm({ context, compact = false }: InlineLeadF
       const data = await res.json().catch(() => ({}))
       if (data.success) {
         setSuccess(true)
+        saveLead(form.name.trim(), form.phone)
         window.dataLayer?.push({ event: "generate_lead", lead_source: "inline_form", lead_placement: context ?? "inline", page: window.location.pathname, budget: form.budget || "none", location: form.location || "none" })
       } else {
         setErrors({ form: "Submission failed. Please try again." })

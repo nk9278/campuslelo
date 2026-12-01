@@ -48,8 +48,8 @@ const PILLS = [
   { label: "MBA / PGDM", href: "/mba", on: true },
   { label: "Engineering", href: "/exams/mht-cet" },
   { label: "Medical", href: "/exams/neet" },
-  { label: "Law", href: "/law-colleges-pune" },
-  { label: "Design", href: "/design-colleges-pune" },
+  { label: "Law", href: "/colleges/law-colleges-in-india" },
+  { label: "Design", href: "/colleges/design-colleges-in-india" },
 ]
 
 const SHORTCUTS = [

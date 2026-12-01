@@ -1,4 +1,5 @@
 "use client"
+import { saveLead } from "./leadStore"
 
 import { useState } from "react"
 import Link from "next/link"
@@ -81,6 +82,7 @@ export default function MbaLeadForm({
       const data = await res.json().catch(() => ({}))
       if (res.ok && data.success) {
         setStatus("done")
+        if (form.name && form.phone) saveLead(form.name.trim(), form.phone)
         window.dataLayer?.push({ event: "generate_lead", lead_source: source, lead_placement: placement, exam: form.exam || "none", program_type: form.program, budget: form.budget || "none", location: form.city || "none" })
       } else {
         setStatus("error")

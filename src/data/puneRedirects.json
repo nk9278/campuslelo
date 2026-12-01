@@ -1,0 +1,1247 @@
+[
+  {
+    "source": "/architecture-colleges-pune",
+    "destination": "/colleges/architecture-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/architecture-colleges-pune/:path*",
+    "destination": "/colleges/architecture-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/arts-colleges-pune",
+    "destination": "/colleges/arts-and-science-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/arts-colleges-pune/:path*",
+    "destination": "/colleges/arts-and-science-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/bba-colleges-pune",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/bba-colleges-pune/:path*",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/bca-colleges-pune",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/bca-colleges-pune/:path*",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/bcom-colleges-pune",
+    "destination": "/colleges/commerce-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/bcom-colleges-pune/:path*",
+    "destination": "/colleges/commerce-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/best-btech-colleges-in-pune",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/best-btech-colleges-in-pune/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/best-mba-colleges-pune",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/best-mba-colleges-pune/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/bsc-colleges-pune",
+    "destination": "/colleges/science-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/bsc-colleges-pune/:path*",
+    "destination": "/colleges/science-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/bsc-it-colleges-pune",
+    "destination": "/colleges/science-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/bsc-it-colleges-pune/:path*",
+    "destination": "/colleges/science-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/btech-admission-in-pune",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/btech-admission-in-pune/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/btech-colleges-in-pune",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/btech-colleges-in-pune/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/btech-colleges-in-pune-direct-admission",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/btech-colleges-in-pune-direct-admission/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/btech-colleges-in-pune-through-mht-cet",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/btech-colleges-in-pune-through-mht-cet/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/btech-colleges-in-pune-under-10-lakh",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/btech-colleges-in-pune-under-10-lakh/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/btech-colleges-in-pune-under-5-lakh",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/btech-colleges-in-pune-under-5-lakh/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/btech-colleges-in-pune-with-fees",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/btech-colleges-in-pune-with-fees/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/btech-colleges-in-pune-without-jee",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/btech-colleges-in-pune-without-jee/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/btech-colleges-pune",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/btech-colleges-pune/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/coep-vs-pict-pune",
+    "destination": "/compare",
+    "permanent": true
+  },
+  {
+    "source": "/coep-vs-pict-pune/:path*",
+    "destination": "/compare",
+    "permanent": true
+  },
+  {
+    "source": "/colleges-hadapsar-pune",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/colleges-hadapsar-pune/:path*",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/colleges-hinjewadi-pune",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/colleges-hinjewadi-pune/:path*",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/colleges-in-pune",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/colleges-in-pune/:path*",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/colleges-in-pune-with-hostel",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/colleges-in-pune-with-hostel/:path*",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/colleges-kothrud-pune",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/colleges-kothrud-pune/:path*",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/colleges-pune-fees",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/colleges-pune-fees/:path*",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/colleges-viman-nagar-pune",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/colleges-viman-nagar-pune/:path*",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/colleges-wakad-pune",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/colleges-wakad-pune/:path*",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/commerce-colleges-pune",
+    "destination": "/colleges/commerce-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/commerce-colleges-pune/:path*",
+    "destination": "/colleges/commerce-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/computer-engineering-colleges-pune",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/computer-engineering-colleges-pune/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/data-science-colleges-pune",
+    "destination": "/colleges/science-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/data-science-colleges-pune/:path*",
+    "destination": "/colleges/science-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/design-colleges-pune",
+    "destination": "/colleges/design-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/design-colleges-pune/:path*",
+    "destination": "/colleges/design-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/direct-admission-engineering-colleges-pune",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/direct-admission-engineering-colleges-pune/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/direct-admission-mba-colleges-pune",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/direct-admission-mba-colleges-pune/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/engineering-admission-pune-without-jee",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/engineering-admission-pune-without-jee/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/engineering-colleges-pune",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/engineering-colleges-pune/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/engineering-colleges-pune-scholarship",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/engineering-colleges-pune-scholarship/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/government-colleges-pune",
+    "destination": "/colleges/government-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/government-colleges-pune/:path*",
+    "destination": "/colleges/government-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/jee-colleges-pune",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/jee-colleges-pune/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/jee-main-colleges-pune",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/jee-main-colleges-pune/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/law-colleges-pune",
+    "destination": "/colleges/law-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/law-colleges-pune/:path*",
+    "destination": "/colleges/law-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/low-fee-colleges-pune",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/low-fee-colleges-pune/:path*",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/low-fees-engineering-colleges-pune",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/low-fees-engineering-colleges-pune/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/low-fees-mba-colleges-pune",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/low-fees-mba-colleges-pune/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-admission-process-pune",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-admission-process-pune/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-admission-pune-without-cat",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-admission-pune-without-cat/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-accepting-cat",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-accepting-cat/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-accepting-cmat",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-accepting-cmat/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-accepting-gmat",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-accepting-gmat/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-accepting-mat",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-accepting-mat/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-accepting-mh-cet",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-accepting-mh-cet/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-accepting-snap",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-accepting-snap/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-accepting-xat",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-accepting-xat/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-cutoff-50-percentile",
+    "destination": "/cutoffs/cat",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-cutoff-50-percentile/:path*",
+    "destination": "/cutoffs/cat",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-cutoff-70-percentile",
+    "destination": "/cutoffs/cat",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-cutoff-70-percentile/:path*",
+    "destination": "/cutoffs/cat",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-cutoff-90-percentile",
+    "destination": "/cutoffs/cat",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-cutoff-90-percentile/:path*",
+    "destination": "/cutoffs/cat",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-direct-admission",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-direct-admission/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-executive",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-executive/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-business-analytics",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-business-analytics/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-data-science",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-data-science/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-entrepreneurship",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-entrepreneurship/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-finance",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-finance/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-girls",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-girls/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-hr",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-hr/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-international-business",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-international-business/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-it",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-it/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-marketing",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-marketing/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-operations",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-operations/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-supply-chain",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-for-supply-chain/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-low-fees",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-low-fees/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-online",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-online/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-part-time",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-part-time/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-scholarship",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-scholarship/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-under-10-lakh",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-under-10-lakh/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-under-15-lakh",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-under-15-lakh/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-under-20-lakh",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-under-20-lakh/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-under-5-lakh",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-under-5-lakh/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-weekend",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-weekend/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-with-hostel",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-with-hostel/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-without-entrance-exam",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-in-pune-without-entrance-exam/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-pune",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-pune/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-pune-scholarship",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-colleges-pune-scholarship/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-cutoff-pune",
+    "destination": "/cutoffs/cat",
+    "permanent": true
+  },
+  {
+    "source": "/mba-cutoff-pune/:path*",
+    "destination": "/cutoffs/cat",
+    "permanent": true
+  },
+  {
+    "source": "/mba-in-pune",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mba-in-pune/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mbbs-colleges-pune",
+    "destination": "/colleges/medical-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mbbs-colleges-pune/:path*",
+    "destination": "/colleges/medical-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mca-colleges-pune",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mca-colleges-pune/:path*",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mechanical-engineering-colleges-pune",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mechanical-engineering-colleges-pune/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/medical-colleges-pune",
+    "destination": "/colleges/medical-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/medical-colleges-pune/:path*",
+    "destination": "/colleges/medical-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mht-cet-colleges-pune",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mht-cet-colleges-pune/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mht-cet-counselling-pune-2026",
+    "destination": "/cutoffs/mht-cet",
+    "permanent": true
+  },
+  {
+    "source": "/mht-cet-counselling-pune-2026/:path*",
+    "destination": "/cutoffs/mht-cet",
+    "permanent": true
+  },
+  {
+    "source": "/mtech-colleges-pune",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/mtech-colleges-pune/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/naac-a-plus-colleges-pune",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/naac-a-plus-colleges-pune/:path*",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/neet-colleges-pune",
+    "destination": "/colleges/medical-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/neet-colleges-pune/:path*",
+    "destination": "/colleges/medical-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/neet-cutoff-pune-colleges",
+    "destination": "/cutoffs/neet",
+    "permanent": true
+  },
+  {
+    "source": "/neet-cutoff-pune-colleges/:path*",
+    "destination": "/cutoffs/neet",
+    "permanent": true
+  },
+  {
+    "source": "/pgdm-colleges-pune",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/pgdm-colleges-pune/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/pgdm-in-pune",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/pgdm-in-pune/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/pharmacy-colleges-pune",
+    "destination": "/colleges/pharmacy-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/pharmacy-colleges-pune/:path*",
+    "destination": "/colleges/pharmacy-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/private-engineering-colleges-pune",
+    "destination": "/colleges/private-engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/private-engineering-colleges-pune/:path*",
+    "destination": "/colleges/private-engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/private-mba-colleges-pune",
+    "destination": "/colleges/private-mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/private-mba-colleges-pune/:path*",
+    "destination": "/colleges/private-mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/pune-admission-deadline-tracker-2026",
+    "destination": "/admission-deadline-tracker-2026",
+    "permanent": true
+  },
+  {
+    "source": "/pune-admission-deadline-tracker-2026/:path*",
+    "destination": "/admission-deadline-tracker-2026",
+    "permanent": true
+  },
+  {
+    "source": "/pune-college-fees-calculator",
+    "destination": "/college-fees-calculator",
+    "permanent": true
+  },
+  {
+    "source": "/pune-college-fees-calculator/:path*",
+    "destination": "/college-fees-calculator",
+    "permanent": true
+  },
+  {
+    "source": "/pune-colleges-comparison-engineering-mba",
+    "destination": "/compare",
+    "permanent": true
+  },
+  {
+    "source": "/pune-colleges-comparison-engineering-mba/:path*",
+    "destination": "/compare",
+    "permanent": true
+  },
+  {
+    "source": "/pune-colleges-fees-under-1-lakh",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/pune-colleges-fees-under-1-lakh/:path*",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/science-colleges-pune",
+    "destination": "/colleges/science-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/science-colleges-pune/:path*",
+    "destination": "/colleges/science-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/sibm-vs-scmhrd-pune",
+    "destination": "/compare",
+    "permanent": true
+  },
+  {
+    "source": "/sibm-vs-scmhrd-pune/:path*",
+    "destination": "/compare",
+    "permanent": true
+  },
+  {
+    "source": "/sppu-affiliated-colleges-pune",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/sppu-affiliated-colleges-pune/:path*",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/top-10-engineering-colleges-in-pune",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/top-10-engineering-colleges-in-pune/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/top-10-mba-colleges-in-pune",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/top-10-mba-colleges-in-pune/:path*",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/top-10-medical-colleges-in-pune",
+    "destination": "/colleges/medical-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/top-10-medical-colleges-in-pune/:path*",
+    "destination": "/colleges/medical-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/top-btech-colleges-in-pune",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/top-btech-colleges-in-pune/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/top-engineering-colleges-pune",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/top-engineering-colleges-pune/:path*",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/vit-pune-vs-mit-wpu",
+    "destination": "/compare",
+    "permanent": true
+  },
+  {
+    "source": "/vit-pune-vs-mit-wpu/:path*",
+    "destination": "/compare",
+    "permanent": true
+  },
+  {
+    "source": "/courses/btech-computer-engineering-pune",
+    "destination": "/courses/btech-computer-engineering",
+    "permanent": true
+  },
+  {
+    "source": "/courses/btech-mechanical-engineering-pune",
+    "destination": "/courses/btech-mechanical-engineering",
+    "permanent": true
+  },
+  {
+    "source": "/courses/mba-pune-master-business-administration",
+    "destination": "/courses/mba-master-business-administration",
+    "permanent": true
+  },
+  {
+    "source": "/courses/mbbs-pune-bachelor-medicine-surgery",
+    "destination": "/courses/mbbs-bachelor-medicine-surgery",
+    "permanent": true
+  },
+  {
+    "source": "/courses/bca-bachelor-computer-applications-pune",
+    "destination": "/courses/bca-bachelor-computer-applications",
+    "permanent": true
+  },
+  {
+    "source": "/courses/bba-bachelor-business-administration-pune",
+    "destination": "/courses/bba-bachelor-business-administration",
+    "permanent": true
+  },
+  {
+    "source": "/courses/barch-bachelor-architecture-pune",
+    "destination": "/courses/barch-bachelor-architecture",
+    "permanent": true
+  },
+  {
+    "source": "/courses/mtech-pune-master-technology",
+    "destination": "/courses/mtech-master-technology",
+    "permanent": true
+  },
+  {
+    "source": "/courses/bsc-computer-science-pune",
+    "destination": "/courses/bsc-computer-science",
+    "permanent": true
+  },
+  {
+    "source": "/courses/llb-law-pune-bachelor-legislative-law",
+    "destination": "/courses/llb-law-bachelor-legislative-law",
+    "permanent": true
+  },
+  {
+    "source": "/blog/best-btech-colleges-pune-2026",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/blog/mba-colleges-pune-fees-placements-2026",
+    "destination": "/colleges/mba-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/blog/pune-colleges-hostel-facilities-2026",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/blog/neet-2026-pune-medical-college-cutoff",
+    "destination": "/cutoffs/neet",
+    "permanent": true
+  },
+  {
+    "source": "/blog/government-vs-private-college-fees-pune-2026",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/blog/scholarships-pune-students-2026-complete-guide",
+    "destination": "/scholarships",
+    "permanent": true
+  },
+  {
+    "source": "/blog/placement-records-pune-engineering-2025",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/blog/highest-paying-jobs-after-engineering-pune-2026",
+    "destination": "/career-paths",
+    "permanent": true
+  },
+  {
+    "source": "/blog/top-10-engineering-colleges-pune-2026-nirf-rankings",
+    "destination": "/colleges/engineering-colleges-in-pune",
+    "permanent": true
+  },
+  {
+    "source": "/blog/mht-cet-cutoff-2026-pune-colleges-stream-wise",
+    "destination": "/cutoffs/mht-cet",
+    "permanent": true
+  },
+  {
+    "source": "/blog/coep-pune-complete-guide-2026",
+    "destination": "/colleges/coep-college-of-engineering-pune",
+    "permanent": true
+  },
+  {
+    "source": "/blog/pune-vs-noida-colleges-comparison-2026",
+    "destination": "/colleges/colleges-in-india",
+    "permanent": true
+  },
+  {
+    "source": "/blog/sibm-pune-complete-guide-2026",
+    "destination": "/colleges/sibm-symbiosis-institute-business-management-pune",
+    "permanent": true
+  },
+  {
+    "source": "/blog/mba-after-engineering-pune-noida-2026",
+    "destination": "/colleges/mba-colleges-in-india",
+    "permanent": true
+  },
+  {
+    "source": "/blog/top-recruiters-pune-colleges-2025-2026",
+    "destination": "/colleges/colleges-in-pune",
+    "permanent": true
+  }
+]

@@ -3,7 +3,11 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
-import { colleges as staticColleges } from "@/data/colleges"
+import { colleges as puneColleges } from "@/data/colleges"
+import { noidaColleges } from "@/data/noidaColleges"
+
+// Fallback mixes regions instead of listing one city
+const staticColleges = Array.from({ length: Math.max(noidaColleges.length, puneColleges.length) }, (_, i) => [noidaColleges[i], puneColleges[i]]).flat().filter(Boolean)
 import type { College } from "@/types"
 import SimpleCollegeCard from "./SimpleCollegeCard"
 import FilterTabs from "@/components/ui/FilterTabs"
@@ -31,7 +35,7 @@ function setCache(colleges: College[]) {
   } catch {}
 }
 
-export default function FeaturedPuneColleges() {
+export default function FeaturedColleges() {
   const [activeTab, setActiveTab] = useState("All")
   const [allColleges, setAllColleges] = useState<College[]>([])
   const [featuredSet, setFeaturedSet] = useState<Set<string>>(new Set())

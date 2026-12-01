@@ -1,57 +1,39 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createAdminClient } from '@/lib/supabase/admin'
-import { createClient } from '@/lib/supabase/server'
+import { mkdir, writeFile } from 'fs/promises'
+import path from 'path'
+import { randomBytes } from 'crypto'
+import { createClient } from '@/lib/db/server'
+import { UPLOAD_FOLDERS, resolveUpload, uploadUrl } from '@/lib/uploads'
+
+const ALLOWED: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/svg+xml': 'svg', 'image/gif': 'gif' }
 
 export async function POST(request: NextRequest) {
   // Auth guard — must be a logged-in, active admin/agent
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const db = await createClient()
+  const { data: { user } } = await db.auth.getUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  const { data: profile } = await supabase.from('profiles').select('is_active').eq('id', user.id).single()
+  const { data: profile } = await db.from('profiles').select('is_active').eq('id', user.id).single()
   if (!profile?.is_active) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
 
   try {
     const formData = await request.formData()
     const file = formData.get('file') as File | null
-    // Sanitize folder — only allow known values to prevent path traversal
+    // Only known folders, so the path cannot be steered elsewhere
     const rawFolder = (formData.get('folder') as string) || 'misc'
-    const folder = ['logos', 'covers', 'misc', 'blogs'].includes(rawFolder) ? rawFolder : 'misc'
+    const folder = (UPLOAD_FOLDERS as readonly string[]).includes(rawFolder) ? rawFolder : 'misc'
 
-    if (!file) {
-      return NextResponse.json({ error: 'No file provided' }, { status: 400 })
-    }
+    if (!file) return NextResponse.json({ error: 'No file provided' }, { status: 400 })
+    if (file.size > 5 * 1024 * 1024) return NextResponse.json({ error: 'File too large (max 5 MB)' }, { status: 400 })
+    const ext = ALLOWED[file.type]
+    if (!ext) return NextResponse.json({ error: 'Only JPG, PNG, WebP, SVG and GIF allowed' }, { status: 400 })
 
-    // Validate size (5 MB max)
-    if (file.size > 5 * 1024 * 1024) {
-      return NextResponse.json({ error: 'File too large (max 5 MB)' }, { status: 400 })
-    }
+    const rel = path.join(folder, `${Date.now()}-${randomBytes(6).toString('hex')}.${ext}`)
+    const full = resolveUpload(rel)
+    if (!full) return NextResponse.json({ error: 'Invalid path' }, { status: 400 })
+    await mkdir(path.dirname(full), { recursive: true })
+    await writeFile(full, Buffer.from(await file.arrayBuffer()))
 
-    // Validate type
-    const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml', 'image/gif']
-    if (!allowed.includes(file.type)) {
-      return NextResponse.json({ error: 'Only JPG, PNG, WebP, SVG and GIF allowed' }, { status: 400 })
-    }
-
-    const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg'
-    const fileName = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`
-
-    const admin = createAdminClient()
-    const { error } = await admin.storage
-      .from('college-images')
-      .upload(fileName, file, {
-        contentType: file.type,
-        upsert: false,
-      })
-
-    if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 })
-    }
-
-    const { data: { publicUrl } } = admin.storage
-      .from('college-images')
-      .getPublicUrl(fileName)
-
-    return NextResponse.json({ url: publicUrl })
+    return NextResponse.json({ url: uploadUrl(rel) })
   } catch (err) {
     console.error('[POST /api/admin/upload]', err)
     return NextResponse.json({ error: 'Upload failed' }, { status: 500 })

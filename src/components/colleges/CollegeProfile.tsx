@@ -6,12 +6,18 @@ import {
   MapPin, Phone, Mail, Globe, Award, TrendingUp, Users, BookOpen,
   Star, ChevronRight, MessageSquare, Building2, CheckCircle2,
   GraduationCap, Landmark, Wifi, Home, Trophy, ChevronDown, ChevronUp,
-  IndianRupee, Percent, Calendar, BarChart2, Layers
+  IndianRupee, Percent, Calendar, BarChart2, Layers, FileText, Bell, ListTree, ShieldCheck
 } from "lucide-react"
 import { College } from "@/types"
 import type { CollegeDetails } from "@/lib/db"
 import { formatCurrency, formatFeesRange, getNaacColor, getTypeColor, cn } from "@/lib/utils"
 import CompareButton from "@/components/ui/CompareButton"
+import RichContent from "@/components/colleges/RichContent"
+import OnlinePrograms from "@/components/colleges/OnlinePrograms"
+import { getSavedLead, type LeadIntent } from "@/components/leads/leadStore"
+import { splitSections } from "@/lib/collegeContent"
+import { facetValues } from "@/lib/collegeFacets"
+import { slugValue } from "@/lib/filterContent"
 
 // Heavy below-fold components — loaded only when needed
 const EnquiryForm = dynamic(() => import("@/components/leads/EnquiryForm"), { ssr: false })
@@ -37,24 +43,25 @@ interface CollegeProfileProps {
 
 // Stream → standalone landing page (so related-search links never point at a guessed URL)
 const STREAM_HUBS: Record<string, string> = {
-  Engineering: "/engineering-colleges-pune",
-  MBA: "/mba-colleges-pune",
-  Management: "/mba-colleges-pune",
-  Medical: "/medical-colleges-pune",
-  Law: "/law-colleges-pune",
-  Architecture: "/architecture-colleges-pune",
-  "Arts & Science": "/arts-colleges-pune",
+  Engineering: "/colleges/engineering-colleges-in-india",
+  MBA: "/colleges/mba-colleges-in-india",
+  Management: "/colleges/mba-colleges-in-india",
+  Medical: "/colleges/medical-colleges-in-india",
+  Law: "/colleges/law-colleges-in-india",
+  Architecture: "/colleges/architecture-colleges-in-india",
+  "Arts & Science": "/colleges/arts-and-science-colleges-in-india",
 }
 
 const TABS = [
-  { id: "overview",    label: "Overview" },
+  { id: "overview",    label: "University Info" },
   { id: "courses",     label: "Courses & Fees" },
+  { id: "online",      label: "Online Degrees" },
   { id: "admissions",  label: "Admissions" },
   { id: "placements",  label: "Placements" },
-  { id: "cutoffs",     label: "Cutoffs" },
+  { id: "cutoffs",     label: "Cutoff" },
   { id: "rankings",    label: "Rankings" },
   { id: "scholarships",label: "Scholarships" },
-  { id: "facilities",  label: "Facilities" },
+  { id: "facilities",  label: "Infrastructure" },
   { id: "alumni",      label: "Alumni" },
   { id: "reviews",     label: "Reviews" },
   { id: "faqs",        label: "FAQs" },
@@ -62,13 +69,47 @@ const TABS = [
 
 function SectionCard({ title, icon: Icon, children }: { title: string; icon?: React.ElementType; children: React.ReactNode }) {
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-      <div className="flex items-center gap-2 px-4 sm:px-6 py-3 sm:py-4 border-b border-gray-50">
-        {Icon && <Icon className="w-4 h-4 text-orange-500 flex-shrink-0" />}
-        <h2 className="font-bold text-gray-900 text-sm sm:text-base">{title}</h2>
+    <div className="bg-white rounded-2xl ring-1 ring-gray-200 shadow-sm overflow-hidden">
+      <div className="flex items-center gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-gray-100 bg-gradient-to-r from-gray-50/80 to-white">
+        {Icon && <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-rose-50 text-[#E0170F] ring-1 ring-rose-100"><Icon className="w-4 h-4" aria-hidden="true" /></span>}
+        <h2 className="font-extrabold text-[#012858] text-base sm:text-lg">{title}</h2>
       </div>
       <div className="p-4 sm:p-6">{children}</div>
     </div>
+  )
+}
+
+function Section({ id, children }: { id: string; children: React.ReactNode }) {
+  return <section id={id} data-spy-section className="scroll-mt-32 space-y-6">{children}</section>
+}
+
+function ArticleCard({ title, icon, text }: { title: string; icon?: React.ElementType; text: string }) {
+  return (
+    <SectionCard title={title} icon={icon}>
+      <RichContent text={text} />
+    </SectionCard>
+  )
+}
+
+function KeyValueTable({ title, icon, rows }: { title: string; icon?: React.ElementType; rows: { label: string; value: string }[] }) {
+  const clean = rows.filter(r => r.label && r.value)
+  if (clean.length === 0) return null
+  return (
+    <SectionCard title={title} icon={icon}>
+      <div className="overflow-hidden rounded-xl border border-gray-100">
+        <table className="w-full text-sm">
+          <thead><tr className="bg-gray-50"><th className="text-left py-2.5 px-3 text-xs font-semibold text-gray-600 uppercase tracking-wide w-2/5">Particulars</th><th className="text-left py-2.5 px-3 text-xs font-semibold text-gray-600 uppercase tracking-wide">Details</th></tr></thead>
+          <tbody>
+            {clean.map((r, i) => (
+              <tr key={i} className="border-t border-gray-100 even:bg-gray-50/50">
+                <td className="py-2.5 px-3 font-medium text-gray-900 align-top">{r.label}</td>
+                <td className="py-2.5 px-3 text-gray-600">{r.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </SectionCard>
   )
 }
 
@@ -275,14 +316,17 @@ function buildFaqFallback(college: College): { q: string; a: string }[] {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export default function CollegeProfile({ college, details }: CollegeProfileProps) {
-  const [activeTab, setActiveTab] = useState("overview")
+  const [activeSection, setActiveSection] = useState("overview")
   const [enquiryOpen, setEnquiryOpen] = useState(false)
+  const [enquiryIntent, setEnquiryIntent] = useState<LeadIntent>("enquire")
+  const openEnquiry = (intent: LeadIntent = "enquire") => { setEnquiryIntent(intent); setEnquiryOpen(true) }
   const [logoError, setLogoError] = useState(false)
 
   // Deep links from the colleges list: /colleges/<slug>?tab=placements
   useEffect(() => {
     const t = new URLSearchParams(window.location.search).get("tab")
-    if (t && TABS.some((x) => x.id === t)) setActiveTab(t)
+    const target = t && TABS.some((x) => x.id === t) ? t : window.location.hash.slice(1)
+    if (target) setTimeout(() => document.getElementById(target)?.scrollIntoView(), 400)
   }, [])
 
 
@@ -294,9 +338,29 @@ export default function CollegeProfile({ college, details }: CollegeProfileProps
 
   // Dynamic tabs — hide Alumni when no data (never fabricate real people)
   const visibleTabs = TABS.filter(tab => {
+    if (tab.id === "online") return Array.isArray(details?.online_programs) && details.online_programs.length > 0
     if (tab.id === "alumni") return Array.isArray(details?.alumni) && details.alumni.length > 0
+    if (tab.id === "placements") return Boolean(details?.placements || details?.placement_content || details?.placement_highlights?.length)
     return true
   })
+
+  // Highlight the nav item for the section currently in view
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-spy-section]"))
+    if (!els.length || typeof IntersectionObserver === "undefined") return
+    const io = new IntersectionObserver(
+      (entries) => {
+        const vis = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+        if (vis[0]) setActiveSection(vis[0].target.id)
+      },
+      { rootMargin: "-120px 0px -60% 0px", threshold: 0 },
+    )
+    els.forEach(el => io.observe(el))
+    return () => io.disconnect()
+  }, [])
+
+  const info = details?.info_content ? splitSections(details.info_content) : null
+  const cityName = (facetValues(college, "cities")[0] ?? "").replace(/\(.*?\)/g, "").replace(/\s+/g, " ").replace(/[,\s]+$/, "").trim()
 
   return (
     <div>
@@ -306,150 +370,155 @@ export default function CollegeProfile({ college, details }: CollegeProfileProps
           collegeName={college.name}
           collegeSlug={college.slug}
           courses={college.courses}
+          intent={enquiryIntent}
+          brochureUrl={details?.brochure_url}
           isOpen={enquiryOpen}
           onClose={() => setEnquiryOpen(false)}
         />
       )}
 
       {/* ── Hero Header ─────────────────────────────────────────── */}
-      <div
-        className="text-white relative"
-        style={{
-          backgroundImage: `url('/college-default-banner.webp')`,
-          backgroundSize: "cover",
-          backgroundPosition: "center top",
-        }}
-      >
-        {/* Dark overlay so text stays readable */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#011B40]/90 to-[#024692]/85" />
-        <div className="relative z-10 max-w-[calc(var(--container-7xl)+3rem)] mx-auto px-4 sm:px-6 pt-6 pb-0">
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-2 text-xs text-blue-300 mb-5">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <ChevronRight className="w-3 h-3" />
-            <Link href="/colleges" className="hover:text-white transition-colors">Colleges</Link>
-            <ChevronRight className="w-3 h-3" />
-            <span className="text-white">{college.shortName}</span>
-          </nav>
+      <div className="bg-surface pt-4 sm:pt-6">
+        <div className="mx-auto max-w-[calc(var(--container-7xl)+3rem)] px-4 sm:px-6">
+          <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-rose-50 via-white to-blue-50 shadow-sm ring-1 ring-gray-200">
+            <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-[#E0170F]/10 blur-3xl" />
+            <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 right-10 h-72 w-72 rounded-full bg-[#024692]/10 blur-3xl" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(#01285812_1px,transparent_1px)] [background-size:18px_18px] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
 
-          <div className="flex items-start gap-5 mb-5">
-            {/* Logo */}
-            <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-white/20 backdrop-blur flex-shrink-0 flex items-center justify-center shadow-lg overflow-hidden">
-              {college.logo && !logoError ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={college.logo}
-                  alt={`${college.shortName} logo`}
-                  className="w-full h-full object-contain p-1"
-                  onError={() => setLogoError(true)}
-                />
-              ) : college.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={college.image}
-                  alt={`${college.shortName} campus`}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <span className="text-white font-extrabold text-xs sm:text-sm leading-tight text-center px-1">
-                  {college.shortName}
-                </span>
+            <div className="relative px-5 pb-5 pt-5 sm:px-8 sm:pb-7 sm:pt-6">
+              {/* Breadcrumb */}
+              <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-xs text-gray-500">
+                <Link href="/" className="transition-colors hover:text-[#C90D11]">Home</Link>
+                <ChevronRight className="h-3 w-3" aria-hidden="true" />
+                <Link href="/colleges" className="transition-colors hover:text-[#C90D11]">Colleges</Link>
+                <ChevronRight className="h-3 w-3" aria-hidden="true" />
+                <span className="font-medium text-gray-800">{college.shortName}</span>
+              </nav>
+
+              <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+                {/* Identity */}
+                <div className="flex min-w-0 items-start gap-4 sm:gap-6">
+                  <div className="relative shrink-0">
+                    <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl bg-white p-2 shadow-lg shadow-blue-950/10 ring-1 ring-gray-200 sm:h-28 sm:w-28">
+                      {college.logo && !logoError ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={college.logo} alt={`${college.shortName} logo`} className="h-full w-full object-contain" onError={() => setLogoError(true)} />
+                      ) : (
+                        <span className="bg-gradient-to-br from-[#E0170F] to-[#024692] bg-clip-text px-1 text-center text-base font-black leading-tight text-transparent sm:text-xl">
+                          {college.shortName.split(/[\s\-]/)[0].slice(0, 5).toUpperCase()}
+                        </span>
+                      )}
+                    </div>
+                    {college.naac && (
+                      <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#012858] px-2.5 py-0.5 text-[10px] font-bold text-white shadow-md ring-2 ring-white">NAAC {college.naac}</span>
+                    )}
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <div className="mb-2.5 flex flex-wrap items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-[#012858] shadow-sm ring-1 ring-blue-100"><Building2 className="h-3.5 w-3.5" aria-hidden="true" />{college.type}</span>
+                      {college.nirfRank && <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700 ring-1 ring-amber-200"><Trophy className="h-3.5 w-3.5" aria-hidden="true" />NIRF #{college.nirfRank}</span>}
+                      {college.hostel && <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200"><Home className="h-3.5 w-3.5" aria-hidden="true" />Hostel available</span>}
+                      {college.affiliation && <span className="hidden rounded-full bg-white px-2.5 py-1 text-xs font-medium text-gray-600 shadow-sm ring-1 ring-gray-200 sm:inline-flex">{college.affiliation}</span>}
+                    </div>
+                    <h1 data-lead-college={college.name} data-lead-slug={college.slug} data-lead-courses={college.courses.join("|")} className="text-2xl font-extrabold leading-tight tracking-tight text-[#012858] sm:text-[2.5rem]">{college.name}</h1>
+                    <p className="mt-2 flex items-start gap-1.5 text-sm text-gray-600">
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E0170F]" aria-hidden="true" />
+                      <span>{college.address}</span>
+                    </p>
+                    {details?.accreditations?.length ? (
+                      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                        <span className="mr-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-gray-500"><ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />Approved by</span>
+                        {details.accreditations.map((acc) => (
+                          <span key={acc} className="rounded-md bg-white px-2 py-0.5 text-[11px] font-semibold text-gray-700 ring-1 ring-gray-200">{acc}</span>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                </div>
+
+                {/* Actions */}
+                <div className="flex flex-wrap gap-2.5 lg:w-64 lg:flex-col">
+                  <button
+                    onClick={() => setEnquiryOpen(true)}
+                    className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E0170F] to-[#C90D11] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-red-600/25 transition-transform hover:-translate-y-0.5 lg:flex-none"
+                  >
+                    <MessageSquare className="h-4 w-4" aria-hidden="true" /> Enquire Now: Free
+                  </button>
+                  <div className="flex flex-1 gap-2.5 lg:flex-none">
+                    {college.website && (
+                      <a href={college.website} target="_blank" rel="noopener noreferrer"
+                        className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-[#012858] shadow-sm ring-1 ring-gray-200 transition-colors hover:ring-[#012858]/40">
+                        <Globe className="h-4 w-4" aria-hidden="true" /> Website
+                      </a>
+                    )}
+                    {/* Brochure is shared after a quick request (or straight away for someone who already sent one); without a brochure the button asks for fees */}
+                    <button type="button"
+                      onClick={() => { if (details?.brochure_url && getSavedLead()) window.open(details.brochure_url, "_blank", "noopener"); else openEnquiry(details?.brochure_url ? "brochure" : "fees") }}
+                      className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-[#012858] shadow-sm ring-1 ring-gray-200 transition-colors hover:ring-[#012858]/40">
+                      {details?.brochure_url ? <><FileText className="h-4 w-4" aria-hidden="true" /> Brochure</> : <><IndianRupee className="h-4 w-4" aria-hidden="true" /> Get fees</>}
+                    </button>
+                  </div>
+                  <p className="hidden items-center justify-center gap-1.5 text-[11px] text-gray-500 lg:flex"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />Free guidance · no spam calls</p>
+                </div>
+              </div>
+
+              {/* Key facts — data-speakable enables AI Overview to extract fee facts */}
+              <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-gray-200 shadow-sm ring-1 ring-gray-200 lg:grid-cols-5" data-speakable="true">
+                {[
+                  { label: "Annual fees", value: formatFeesRange(college.feesRange.min, college.feesRange.max), icon: IndianRupee, tone: "bg-rose-50 text-[#E0170F] ring-rose-100" },
+                  { label: "NAAC grade", value: college.naac ? `NAAC ${college.naac}` : "—", icon: Award, tone: "bg-blue-50 text-[#024692] ring-blue-100" },
+                  { label: "Established", value: college.established ? String(college.established) : "—", icon: Calendar, tone: "bg-amber-50 text-amber-600 ring-amber-100" },
+                  { label: "Courses", value: college.courses.length > 0 ? `${college.courses.length} courses` : "—", icon: BookOpen, tone: "bg-emerald-50 text-emerald-600 ring-emerald-100" },
+                  college.nirfRank
+                    ? { label: "NIRF rank", value: `#${college.nirfRank}`, icon: Trophy, tone: "bg-violet-50 text-violet-600 ring-violet-100" }
+                    : { label: "Rating", value: college.reviewCount > 0 ? `${college.rating}/5` : "Not yet rated", icon: Star, tone: "bg-violet-50 text-violet-600 ring-violet-100" },
+                ].map(({ label, value, icon: Icon, tone }, i) => (
+                  <div key={label} className="flex items-center gap-3 bg-white p-4 last:col-span-2 lg:last:col-span-1">
+                    <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1", tone)}><Icon className="h-5 w-5" aria-hidden="true" /></span>
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">{label}</p>
+                      <p className="text-sm font-extrabold leading-snug text-[#012858]">{value}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {(details?.updated_on || details?.updated_by || details?.reviewed_by) && (
+                <p className="mt-4 text-xs text-gray-500">
+                  {details.updated_on && <>Updated on: <strong className="text-gray-800">{new Date(details.updated_on).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</strong></>}
+                  {details.updated_by && <> · by <strong className="text-gray-800">{details.updated_by}</strong></>}
+                  {details.reviewed_by && <> · Reviewed by <strong className="text-gray-800">{details.reviewed_by}</strong></>}
+                </p>
               )}
             </div>
-
-            <div className="flex-1 min-w-0">
-              <h1 className="text-xl sm:text-3xl font-extrabold mb-1 leading-tight">{college.name}</h1>
-              <div className="flex items-center gap-1.5 text-blue-300 text-sm mb-3">
-                <MapPin className="w-3.5 h-3.5" />
-                <span>{college.address}</span>
-              </div>
-              {/* Badges */}
-              <div className="flex flex-wrap gap-2">
-                {college.naac && (
-                  <span className={cn("text-xs px-2.5 py-1 rounded-full font-bold", getNaacColor(college.naac))}>
-                    NAAC {college.naac}
-                  </span>
-                )}
-                <span className={cn("text-xs px-2.5 py-1 rounded-full", getTypeColor(college.type))}>
-                  {college.type}
-                </span>
-                {college.established && (
-                  <span className="text-xs px-2.5 py-1 rounded-full bg-white/10 text-blue-200">
-                    Estd. {college.established}
-                  </span>
-                )}
-                {college.nirfRank && (
-                  <span className="text-xs px-2.5 py-1 rounded-full bg-orange-500 text-white font-bold">
-                    NIRF #{college.nirfRank}
-                  </span>
-                )}
-                {college.courses.length > 0 && (
-                  <span className="text-xs px-2.5 py-1 rounded-full bg-white/10 text-blue-200">
-                    {college.courses.length} Courses
-                  </span>
-                )}
-                {college.hostel && (
-                  <span className="text-xs px-2.5 py-1 rounded-full bg-green-500/20 text-green-300">
-                    Hostel Available
-                  </span>
-                )}
-              </div>
-            </div>
-
-            {/* CTA buttons */}
-            <div className="flex flex-col gap-2 flex-shrink-0">
-              <button
-                onClick={() => setEnquiryOpen(true)}
-                className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-xs sm:text-sm px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl transition-colors whitespace-nowrap"
-              >
-                Enquire Now
-              </button>
-              {college.website && (
-                <a
-                  href={college.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl transition-colors text-center hidden sm:block"
-                >
-                  Official Website
-                </a>
-              )}
-            </div>
-          </div>
-
-          {/* Quick Stats Bar — data-speakable enables AI Overview to extract fee/placement facts */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5" data-speakable="true">
-            {[
-              { label: "Annual Fees", value: formatFeesRange(college.feesRange.min, college.feesRange.max), icon: IndianRupee },
-              { label: "Rating", value: college.reviewCount > 0 ? `${college.rating}/5 ⭐` : "Not yet rated", icon: Star },
-            ].map(({ label, value, icon: Icon }) => (
-              <div key={label} className="bg-white/10 rounded-xl p-3">
-                <p className="text-xs text-blue-300 mb-0.5">{label}</p>
-                <p className="text-sm font-bold text-white">{value}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Tab Bar */}
-          <div role="tablist" aria-label="College sections" className="flex gap-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-4 px-4 sm:mx-0 sm:px-0 border-t border-white/10 mt-2 max-sm:[mask-image:linear-gradient(to_right,black_88%,transparent)]">
-            {visibleTabs.map(tab => (
-              <button
-                key={tab.id}
-                role="tab"
-                aria-selected={activeTab === tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={cn(
-                  "flex-shrink-0 min-h-11 px-4 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap",
-                  activeTab === tab.id
-                    ? "border-orange-400 text-orange-400"
-                    : "border-transparent text-blue-200 hover:text-white"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+          </section>
         </div>
+      </div>
+
+      {/* ── Sticky section nav (anchor links — all content is on one page) ── */}
+      <div className="sticky z-40 mt-4 border-y border-gray-200 bg-white/95 backdrop-blur" style={{ top: "calc(3.5rem + var(--leadbar-h, 0px))" }}>
+        <nav aria-label="College sections" className="mx-auto flex max-w-[calc(var(--container-7xl)+3rem)] gap-1 overflow-x-auto px-4 py-2 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden">
+          {visibleTabs.map(tab => (
+            <a
+              key={tab.id}
+              href={`#${tab.id}`}
+              aria-current={activeSection === tab.id ? "true" : undefined}
+              onClick={(e) => {
+                e.preventDefault()
+                document.getElementById(tab.id)?.scrollIntoView({ behavior: "smooth" })
+                history.replaceState(null, "", `#${tab.id}`)
+                setActiveSection(tab.id)
+              }}
+              className={cn(
+                "flex min-h-9 flex-shrink-0 items-center whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors",
+                activeSection === tab.id ? "bg-[#012858] text-white shadow-sm" : "text-gray-600 hover:bg-gray-100 hover:text-[#012858]"
+              )}
+            >
+              {tab.label}
+            </a>
+          ))}
+        </nav>
       </div>
 
       {/* ── Tab Content ─────────────────────────────────────────── */}
@@ -459,18 +528,55 @@ export default function CollegeProfile({ college, details }: CollegeProfileProps
           <div className="lg:col-span-2 space-y-6">
 
             {/* ── OVERVIEW TAB ── */}
-            {activeTab === "overview" && (
+            <Section id="overview">{(
               <>
+                {details?.latest_updates?.length ? (
+                  <SectionCard title={`Latest Updates of ${college.shortName}`} icon={Bell}>
+                    <ul className="space-y-3">
+                      {details.latest_updates.filter(u => u.text).map((u, i) => (
+                        <li key={i} className="flex gap-3 text-sm">
+                          {u.date && <span className="flex-shrink-0 font-bold text-orange-600 w-24">{u.date}</span>}
+                          <span className="text-gray-700 leading-relaxed">{u.text}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </SectionCard>
+                ) : null}
+
+                {info && (
+                  <>
+                    {info.sections.length > 1 && (
+                      <SectionCard title="Table of Contents" icon={ListTree}>
+                        <ol className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 list-decimal pl-5 text-sm marker:text-orange-400">
+                          {info.sections.map(sec => (
+                            <li key={sec.id}><a href={`#info-${sec.id}`} className="text-gray-700 hover:text-orange-600 hover:underline">{sec.title}</a></li>
+                          ))}
+                        </ol>
+                      </SectionCard>
+                    )}
+                    {(info.intro || info.sections.length === 0) && (
+                      <SectionCard title={`${college.shortName} Info`} icon={BookOpen}>
+                        <RichContent text={info.intro || details!.info_content!} />
+                      </SectionCard>
+                    )}
+                    {info.sections.map(sec => (
+                      <div key={sec.id} id={`info-${sec.id}`} className="scroll-mt-32">
+                        <ArticleCard title={sec.title} text={sec.body} />
+                      </div>
+                    ))}
+                  </>
+                )}
+
                 {/* About — data-speakable enables Google AI Overview extraction */}
                 <SectionCard title={`About ${college.name}`} icon={BookOpen}>
-                  <p className="text-gray-600 leading-relaxed text-sm mb-4" data-speakable="true">{college.description}</p>
+                  {!info && <p className="text-gray-600 leading-relaxed text-sm mb-4" data-speakable="true">{college.description}</p>}
                   {college.highlights.length > 0 && (
-                    <div className="bg-orange-50 rounded-xl p-4">
-                      <h3 className="font-semibold text-gray-900 text-sm mb-3">Key Highlights</h3>
-                      <ul className="space-y-2">
+                    <div>
+                      <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-gray-500">Key highlights</h3>
+                      <ul className="grid gap-2.5 sm:grid-cols-2">
                         {college.highlights.map((h, i) => (
-                          <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
-                            <CheckCircle2 className="w-4 h-4 text-orange-500 flex-shrink-0 mt-0.5" />
+                          <li key={i} className="flex items-start gap-2.5 rounded-xl bg-gradient-to-br from-rose-50/70 to-blue-50/60 p-3 text-sm font-medium text-gray-800 ring-1 ring-gray-100">
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-600" aria-hidden="true" />
                             {h}
                           </li>
                         ))}
@@ -496,6 +602,7 @@ export default function CollegeProfile({ college, details }: CollegeProfileProps
                       <TableRow label="Courses Offered" value={college.courses.join(", ")} />
                       <TableRow label="Entrance Exams" value={college.entranceExams.join(", ")} />
                       <TableRow label="Hostel" value={college.hostel ? "Available" : "Not Available"} />
+                      {details?.highlights_table?.filter(r => r.label && r.value).map((r, i) => <TableRow key={i} label={r.label} value={r.value} />)}
                       {college.website && <TableRow label="Official Website" value={<a href={college.website} target="_blank" rel="noopener noreferrer" className="text-orange-500 hover:underline text-xs">{college.website}</a>} />}
                     </tbody>
                   </table>
@@ -573,10 +680,10 @@ export default function CollegeProfile({ college, details }: CollegeProfileProps
                   </p>
                 </section>
               </>
-            )}
+            )}</Section>
 
             {/* ── COURSES & FEES TAB ── */}
-            {activeTab === "courses" && (
+            <Section id="courses">{(
               <>
                 {Array.isArray(details?.courses_fees) && details.courses_fees.length > 0 ? (
                   <SectionCard title="Courses & Fees 2026" icon={IndianRupee}>
@@ -623,12 +730,35 @@ export default function CollegeProfile({ college, details }: CollegeProfileProps
                     </div>
                   </SectionCard>
                 )}
+                {details?.courses_content && <ArticleCard title={`${college.shortName} Fee Structure: Details`} icon={IndianRupee} text={details.courses_content} />}
               </>
+            )}</Section>
+
+            {/* ── ONLINE DEGREES TAB (only when the admin added programs) ── */}
+            {Array.isArray(details?.online_programs) && details.online_programs.length > 0 && (
+              <Section id="online">
+                <OnlinePrograms
+                  shortName={college.shortName}
+                  programs={details.online_programs}
+                  approvals={details.online_approvals}
+                  url={details.online_url}
+                  pageHref={details.online_page}
+                  content={details.online_content}
+                  onEnquire={() => setEnquiryOpen(true)}
+                />
+              </Section>
             )}
 
             {/* ── ADMISSIONS TAB ── */}
-            {activeTab === "admissions" && (
+            <Section id="admissions">{(
               <>
+                {details?.admission_content && <ArticleCard title={`${college.shortName} Admission 2026`} icon={CheckCircle2} text={details.admission_content} />}
+                {details?.apply_url && (
+                  <a href={details.apply_url} target="_blank" rel="noopener noreferrer nofollow" className="flex items-center justify-between gap-3 bg-orange-50 border border-orange-100 rounded-2xl px-5 py-4 hover:bg-orange-100 transition-colors">
+                    <span className="text-sm font-semibold text-orange-800">Apply on the official admission page</span>
+                    <ChevronRight className="w-4 h-4 text-orange-600 flex-shrink-0" />
+                  </a>
+                )}
                 {Array.isArray(details?.admission_process) && details.admission_process.length > 0 ? (
                   <SectionCard title="Admission Process 2026" icon={CheckCircle2}>
                     <div className="space-y-4">
@@ -727,11 +857,13 @@ export default function CollegeProfile({ college, details }: CollegeProfileProps
                   </div>
                 </SectionCard>
               </>
-            )}
+            )}</Section>
 
             {/* ── PLACEMENTS TAB ── */}
-            {activeTab === "placements" && (
+            <Section id="placements">{(
               <>
+                {details?.placement_highlights?.length ? <KeyValueTable title={`${college.shortName} Placement Highlights`} icon={TrendingUp} rows={details.placement_highlights} /> : null}
+                {details?.placement_content && <ArticleCard title="Placement Overview" icon={TrendingUp} text={details.placement_content} />}
                 {details?.placements ? (
                   <>
                     <SectionCard title={`Placement Statistics ${details.placements.year}`} icon={TrendingUp}>
@@ -781,10 +913,10 @@ export default function CollegeProfile({ college, details }: CollegeProfileProps
                   </>
                 ) : null}
               </>
-            )}
+            )}</Section>
 
             {/* ── CUTOFFS TAB ── */}
-            {activeTab === "cutoffs" && (
+            <Section id="cutoffs">{(
               <>
                 {(() => {
                   // Normalise: accept both typed CollegeDetails.cutoffs and raw JSONB arrays
@@ -870,12 +1002,14 @@ export default function CollegeProfile({ college, details }: CollegeProfileProps
                   </SectionCard>
                   )
                 })()}
+                {details?.cutoff_content && <ArticleCard title={`${college.shortName} Cutoff: Details`} icon={Percent} text={details.cutoff_content} />}
               </>
-            )}
+            )}</Section>
 
             {/* ── RANKINGS TAB ── */}
-            {activeTab === "rankings" && (
+            <Section id="rankings">{(
               <>
+                {details?.rankings_content && <ArticleCard title="Rankings: Details" icon={Trophy} text={details.rankings_content} />}
                 {Array.isArray(details?.rankings) && details.rankings.length > 0 ? (
                   <SectionCard title="Rankings & Accreditations 2025" icon={Trophy}>
                     <div className="overflow-x-auto">
@@ -945,10 +1079,10 @@ export default function CollegeProfile({ college, details }: CollegeProfileProps
                   </SectionCard>
                 )}
               </>
-            )}
+            )}</Section>
 
             {/* ── SCHOLARSHIPS TAB ── */}
-            {activeTab === "scholarships" && (
+            <Section id="scholarships">{(
               <>
                 {Array.isArray(details?.scholarships) && details.scholarships.length > 0 ? (
                   <SectionCard title="Scholarships Available" icon={Award}>
@@ -1006,11 +1140,12 @@ export default function CollegeProfile({ college, details }: CollegeProfileProps
                   </SectionCard>
                 )}
               </>
-            )}
+            )}</Section>
 
             {/* ── FACILITIES TAB ── */}
-            {activeTab === "facilities" && (
+            <Section id="facilities">{(
               <>
+                {details?.infrastructure_content && <ArticleCard title={`${college.shortName} Infrastructure & Campus Life`} icon={Building2} text={details.infrastructure_content} />}
                 {Array.isArray(details?.facilities) && details.facilities.length > 0 ? (
                   <SectionCard title="Campus Facilities" icon={Building2}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1056,10 +1191,10 @@ export default function CollegeProfile({ college, details }: CollegeProfileProps
                   </SectionCard>
                 )}
               </>
-            )}
+            )}</Section>
 
             {/* ── ALUMNI TAB ── */}
-            {activeTab === "alumni" && (
+            <Section id="alumni">{(
               <>
                 {Array.isArray(details?.alumni) && details.alumni.length > 0 ? (
                   <SectionCard title="Notable Alumni" icon={Users}>
@@ -1084,10 +1219,10 @@ export default function CollegeProfile({ college, details }: CollegeProfileProps
                   </SectionCard>
                 )}
               </>
-            )}
+            )}</Section>
 
             {/* ── REVIEWS TAB ── */}
-            {activeTab === "reviews" && (
+            <Section id="reviews">{(
               <ReviewSection
                 collegeSlug={college.slug}
                 collegeName={college.name}
@@ -1096,10 +1231,10 @@ export default function CollegeProfile({ college, details }: CollegeProfileProps
                 }
                 staticRating={college.reviewCount > 0 ? college.rating : 0}
               />
-            )}
+            )}</Section>
 
             {/* ── FAQs TAB ── */}
-            {activeTab === "faqs" && (
+            <Section id="faqs">{(
               <SectionCard title={`${college.shortName}: Frequently Asked Questions`} icon={MessageSquare}>
                 <div>
                   {faqs.map((faq, i) => (
@@ -1107,14 +1242,14 @@ export default function CollegeProfile({ college, details }: CollegeProfileProps
                   ))}
                 </div>
               </SectionCard>
-            )}
+            )}</Section>
 
           </div>
 
           {/* ── Sticky Sidebar ─────────────────────────────────── */}
           <div className="space-y-5">
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 lg:sticky lg:top-6">
-              <h3 className="font-bold text-gray-900 mb-4">Quick Info</h3>
+            <div className="bg-white rounded-2xl ring-1 ring-gray-200 shadow-sm p-5 lg:sticky lg:top-[calc(var(--leadbar-h,0px)+7.5rem)]">
+              <h3 className="mb-4 flex items-center gap-2 font-extrabold text-[#012858]"><span className="h-5 w-1 rounded-full bg-gradient-to-b from-[#E0170F] to-[#024692]" aria-hidden="true" />Quick info</h3>
               <table className="w-full">
                 <tbody>
                   <TableRow label="NAAC Grade" value={<span className="font-bold text-blue-700">NAAC {college.naac}</span>} />
@@ -1129,7 +1264,7 @@ export default function CollegeProfile({ college, details }: CollegeProfileProps
               <div className="mt-5 space-y-2.5">
                 <button
                   onClick={() => setEnquiryOpen(true)}
-                  className="flex items-center justify-center gap-2 w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-xl transition-colors text-sm"
+                  className="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-[#E0170F] to-[#C90D11] text-white font-bold py-3 rounded-xl shadow-md shadow-red-600/20 transition-transform hover:-translate-y-0.5 text-sm"
                 >
                   <MessageSquare className="w-4 h-4" />
                   Enquire Now: Free
@@ -1198,15 +1333,16 @@ export default function CollegeProfile({ college, details }: CollegeProfileProps
           <h2 className="text-base font-semibold text-gray-700 mb-4">Related Searches</h2>
           <div className="flex flex-wrap gap-2">
             {[
-              { label: `Best ${college.stream} Colleges in Pune`, href: STREAM_HUBS[college.stream] ?? `/colleges?stream=${encodeURIComponent(college.stream)}` },
-              { label: `${college.type} Colleges in Pune`, href: college.type === "Government" ? "/government-colleges-pune" : `/colleges?type=${encodeURIComponent(college.type)}` },
-              { label: "Colleges with Best Placements Pune", href: "/colleges" },
-              { label: "NAAC A+ Colleges Pune", href: "/naac-a-plus-colleges-pune" },
+              { label: `Best ${college.stream} Colleges in India`, href: STREAM_HUBS[college.stream] ?? `/colleges?stream=${encodeURIComponent(college.stream)}` },
+              { label: `${college.type} Colleges in India`, href: college.type === "Government" ? "/colleges/government-colleges-in-india" : `/colleges?type=${encodeURIComponent(college.type)}` },
+              ...(cityName ? [
+                { label: `Colleges in ${cityName}`, href: `/colleges/colleges-in-${slugValue(cityName)}` },
+                { label: `${college.stream} Colleges in ${cityName}`, href: `/colleges/${slugValue(college.stream)}-colleges-in-${slugValue(cityName)}` },
+              ] : []),
               { label: `Compare ${college.shortName}`, href: "/compare" },
               { label: "Free Admission Counselling", href: "/counselling" },
-              ...(college.entranceExams[0] ? [{ label: `${college.entranceExams[0]} Colleges Pune`, href: `/colleges?exam=${encodeURIComponent(college.entranceExams[0].replace(/\(.*?\)/g, '').replace(/\b20\d\d\b/g, '').trim())}` }] : []),
-              { label: "Low Fee Colleges Pune", href: "/low-fee-colleges-pune" },
-            ].map(link => (
+              ...(college.entranceExams[0] ? [{ label: `Colleges Accepting ${college.entranceExams[0].replace(/\(.*?\)/g, '').trim()}`, href: `/colleges?exam=${encodeURIComponent(college.entranceExams[0].replace(/\(.*?\)/g, '').replace(/\b20\d\d\b/g, '').trim())}` }] : []),
+            ].filter((l, i, a) => a.findIndex(x => x.href === l.href) === i).map(link => (
               <Link
                 key={link.href}
                 href={link.href}

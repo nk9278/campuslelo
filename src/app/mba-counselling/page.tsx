@@ -23,7 +23,6 @@ export const metadata: Metadata = genMeta({
     "mba career guidance",
     "management career counselling",
     "pgdm counselling",
-    "mba counselling pune",
     "mba counselling delhi ncr",
     "which mba exam to take",
   ],
@@ -35,7 +34,7 @@ const STEP_ICONS = [MessageCircle, Phone, CalendarCheck]
 const EXPLORE = [
   { href: "/mba", label: "MBA & PGDM hub: exams, colleges, cut-offs" },
   { href: "/mba-exam-calendar", label: "MBA exam calendar 2026–27" },
-  { href: "/mba-colleges-in-pune", label: "MBA colleges in Pune" },
+  { href: "/colleges/mba-colleges-in-pune", label: "MBA colleges in India" },
   { href: "/mba-colleges-in-delhi-ncr", label: "MBA colleges in Delhi NCR" },
   { href: "/mba-colleges-noida", label: "MBA colleges in Noida" },
   { href: "/mba-colleges-in-greater-noida", label: "MBA colleges in Greater Noida" },

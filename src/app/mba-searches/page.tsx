@@ -17,7 +17,7 @@ export const revalidate = 3600
 
 const REGION_CUTOFF: Record<string, string> = {
   Delhi: "/mba-cutoff-delhi-ncr", Gurugram: "/mba-cutoff-delhi-ncr", Ghaziabad: "/mba-cutoff-delhi-ncr", Noida: "/mba-cutoff-delhi-ncr", "Greater Noida": "/mba-cutoff-delhi-ncr",
-  Lucknow: "/mba-cutoff-uttar-pradesh", Kashipur: "/mba-cutoff-uttarakhand", Dehradun: "/mba-cutoff-uttarakhand", Pune: "/mba-cutoff-pune",
+  Lucknow: "/mba-cutoff-uttar-pradesh", Kashipur: "/mba-cutoff-uttarakhand", Dehradun: "/mba-cutoff-uttarakhand", Pune: "/cutoffs/cat",
 }
 const CITY_ORDER = ["Delhi", "Gurugram", "Ghaziabad", "Noida", "Greater Noida", "Dehradun", "Kashipur", "Lucknow", "Pune"]
 

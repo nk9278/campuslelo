@@ -86,7 +86,7 @@ export function examLabel(raw: string): string {
 /** Key used to compare labels regardless of case, spacing and hyphens */
 export const keyOf = (facet: FacetKey, v: string) => (facet === "exams" || facet === "courses" ? slim(v) : v.toLowerCase().trim())
 
-const STREAM_EXTRAS = ["Design", "Commerce"] as const
+const STREAM_EXTRAS = ["Design", "Commerce", "Pharmacy", "Science", "Agriculture", "Hospitality"] as const
 export const STREAM_FACET_VALUES = ["Engineering", "MBA", "Medical", "Arts & Science", "Management", "Law", "Architecture", ...STREAM_EXTRAS]
 const streamTagCache = new WeakMap<College, string[]>()
 function streamTags(c: College): string[] {
@@ -98,8 +98,12 @@ function streamTags(c: College): string[] {
   return tags
 }
 
+const INDIAN_STATES = new Set(["andhra pradesh","arunachal pradesh","assam","bihar","chhattisgarh","goa","gujarat","haryana","himachal pradesh","jharkhand","karnataka","kerala","madhya pradesh","maharashtra","manipur","meghalaya","mizoram","nagaland","odisha","punjab","rajasthan","sikkim","tamil nadu","telangana","tripura","uttar pradesh","uttarakhand","west bengal","delhi","jammu and kashmir","chandigarh","puducherry","ladakh"])
+
 function parseLocation(c: College): { area?: string; city?: string } {
   const parts = (c.location || "").split(",").map((s) => s.trim()).filter(Boolean)
+  // "Sector 125, Noida, Uttar Pradesh": a trailing state is not the city
+  if (parts.length > 1 && INDIAN_STATES.has(parts[parts.length - 1].toLowerCase())) parts.pop()
   if (parts.length === 0) return {}
   if (parts.length === 1) return { city: parts[0] }
   return { area: parts[0], city: parts[parts.length - 1] }
@@ -114,9 +118,9 @@ export function facetValues(c: College, key: FacetKey): string[] {
   switch (key) {
     case "streams": return streamTags(c)
     case "courses": return Array.from(new Set(c.courses.map(courseGroup)))
-    case "states": { const s = parseState(c); return s ? [s] : [] }
-    case "cities": { const v = parseLocation(c).city; return v ? [v] : [] }
-    case "areas": { const v = parseLocation(c).area; return v ? [v] : [] }
+    case "states": { const s = c.state || parseState(c); return s ? [s] : [] }
+    case "cities": { const v = c.city || parseLocation(c).city; return v ? [v] : [] }
+    case "areas": { const v = c.city ? undefined : parseLocation(c).area; return v ? [v] : [] }
     case "exams": return Array.from(new Set(c.entranceExams.map(examLabel).filter(Boolean)))
     case "types": return [c.type]
     case "fees": { const b = feeBucket(c); return b ? [b] : [] }

@@ -1,5 +1,5 @@
 'use server'
-import { createAdminClient } from '@/lib/supabase/admin'
+import { createAdminClient } from '@/lib/db/client'
 import { revalidatePath } from 'next/cache'
 import { requireAdmin } from '@/lib/server-auth'
 

@@ -2,74 +2,40 @@ import { Metadata } from "next"
 import { generateMetadata as genMeta } from "@/lib/seo"
 import AICounselorClient from "@/components/ai/AICounselorClient"
 import Link from "next/link"
+import { ToolHeader, MoreTools, TOOL_CONTAINER } from "@/components/tools/ToolLayout"
 
 export const metadata: Metadata = genMeta({
-  title: "AI Career Counselor for Pune Colleges 2026: Free Instant Advice",
-  description: "Chat with Aarav, our AI career counselor, for free instant advice on Pune colleges, courses, entrance exams, career paths, and scholarships. Powered by Claude AI.",
+  title: "AI Career Counselor for Colleges 2026: Free Instant Advice",
+  description: "Chat with Aarav, our AI career counselor, for free instant advice on colleges, courses, entrance exams, career paths, and scholarships. Powered by Claude AI.",
   path: "/ai-counselor",
-  keywords: [
-    "ai career counselor pune",
-    "free college counselling pune 2026",
-    "which college should i join pune",
-    "career guidance pune students",
-    "pune college admission help 2026",
-    "best college for engineering pune",
-    "mba college pune counselling",
-  ],
+  keywords: [],
 })
 
 export const revalidate = 3600
 
 const STARTER_QUESTIONS = [
-  "I scored 85 percentile in MHT-CET. Which engineering colleges in Pune can I get?",
-  "Should I choose COEP or MIT-WPU for Computer Engineering?",
+  "I scored 92 percentile in CAT. Which IIMs and B-schools should I target?",
+  "I got 95 percentile in JEE Main. Which NITs or private colleges can I get?",
+  "Which are good MBA colleges in Delhi NCR under 10 lakh?",
   "I want to become a product manager. Which course should I do?",
-  "Compare VIT Pune vs PICT for CSE placements",
-  "Which Pune college has best placements for mechanical engineering?",
+  "Engineering colleges in Noida or Greater Noida with a hostel?",
+  "NEET 550 marks: which medical colleges should I look at?",
 ]
 
 export default function AICounselorPage() {
   return (
     <div className="bg-surface min-h-screen">
-      {/* Hero */}
-      <div className="bg-gradient-to-r from-[#011B40] to-[#024692] py-10">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-12">
-          <nav className="text-xs text-blue-300 mb-4 flex gap-1 items-center">
-            <Link href="/" className="hover:text-white">Home</Link>
-            <span>›</span>
-            <span className="text-white">AI Career Counselor</span>
-          </nav>
-          <div className="flex items-start gap-4">
-            <div className="w-14 h-14 bg-gradient-to-br from-orange-400 to-orange-600 rounded-2xl flex items-center justify-center text-2xl shrink-0">
-              🤖
-            </div>
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
-                Meet Aarav: Your AI Career Counselor
-              </h1>
-              <p className="text-gray-300 text-sm max-w-2xl">
-                Ask anything about Pune colleges, entrance exams, career paths, fees, and placements. Aarav gives you instant, honest answers, free, anytime.
-              </p>
-              <div className="flex flex-wrap gap-2 mt-3">
-                {["100% Free", "Instant Replies", "Pune Specialist", "Powered by Claude AI"].map(tag => (
-                  <span key={tag} className="text-xs bg-white/10 text-white px-3 py-1 rounded-full">{tag}</span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-12 py-8 space-y-6">
+      <div className={`${TOOL_CONTAINER} py-8 space-y-6`}>
+        <ToolHeader title={"Meet Aarav: your AI career counsellor"} intro={"Ask anything about colleges, entrance exams, career paths, fees and placements, and get instant answers, free, anytime."} crumbs={[{ label: "Tools", href: "/tools" }, { label: "AI career counsellor" }]} badge={"Powered by Claude AI"} />
         {/* Starter questions */}
         <div>
           <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Popular questions to start with</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {STARTER_QUESTIONS.map((q) => (
               <button key={q}
-                className="starter-q text-left text-xs text-gray-700 bg-white border border-gray-100 hover:border-orange-200 hover:bg-orange-50 rounded-xl px-4 py-3 transition-colors font-medium"
+                className="starter-q flex items-start gap-2 rounded-xl bg-white px-4 py-3 text-left text-sm font-medium text-gray-700 shadow-sm ring-1 ring-gray-200 transition-all hover:-translate-y-0.5 hover:text-[#012858] hover:ring-[#012858]/30"
                 data-question={q}>
-                💬 {q}
+                <span className="mt-0.5 text-[#C90D11]" aria-hidden="true">→</span>{q}
               </button>
             ))}
           </div>
@@ -84,7 +50,7 @@ export default function AICounselorPage() {
             { icon: "🎓", label: "109+ colleges", sub: "in our database" },
             { icon: "💬", label: "Free chat", sub: "no sign-up needed" },
             { icon: "⚡", label: "Instant replies", sub: "powered by Claude AI" },
-            { icon: "📍", label: "Pune specialist", sub: "hyper-local data" },
+            { icon: "📍", label: "India-wide guide", sub: "hyper-local data" },
           ].map(item => (
             <div key={item.label} className="bg-white rounded-2xl border border-gray-100 p-4 text-center">
               <div className="text-2xl mb-1">{item.icon}</div>
@@ -115,6 +81,7 @@ export default function AICounselorPage() {
           </div>
         </div>
       </div>
+      <div className={`${TOOL_CONTAINER} pb-10`}><MoreTools current="/ai-counselor" /></div>
     </div>
   )
 }

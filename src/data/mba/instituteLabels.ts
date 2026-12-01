@@ -50,7 +50,7 @@ export const CUTOFF_MATCH: Record<string, string> = {
 
 /** City hub each institute belongs to */
 export const CITY_HUB: Record<string, { href: string; label: string }> = {
-  Pune: { href: "/mba-colleges-in-pune", label: "MBA colleges in Pune" },
+  Pune: { href: "/colleges/mba-colleges-in-pune", label: "MBA colleges in Pune" },
   Noida: { href: "/mba-colleges-noida", label: "MBA colleges in Noida" },
   "Greater Noida": { href: "/mba-colleges-in-greater-noida", label: "MBA colleges in Greater Noida" },
   Delhi: { href: "/mba-colleges-in-delhi", label: "MBA colleges in Delhi" },

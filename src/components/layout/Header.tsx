@@ -8,23 +8,24 @@ import {
   Menu, X, ChevronDown, Sparkles, PhoneCall,
   Search, Calculator, BarChart3, BookOpen, Award, Compass,
   Building2, TrendingUp, Star, MessageCircle, LineChart, Gift,
-  GraduationCap, Newspaper, MapPin, Headphones,
+  GraduationCap, Newspaper, MapPin, Headphones, Laptop, ShieldCheck,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { ONLINE_PROGRAMS } from "@/data/onlinePrograms"
 
 // ── Mega-menu data ────────────────────────────────────────────
 const streams = [
   {
     label: "Engineering", href: "/colleges?stream=Engineering", apiStream: "Engineering",
     staticLinks: [
-      { name: "Engineering Colleges Guide 2026 →", href: "/engineering-colleges-pune" },
-      { name: "Top 10 Engineering Colleges →",     href: "/top-10-engineering-colleges-in-pune" },
-      { name: "Low Fees Colleges →",               href: "/low-fees-engineering-colleges-pune" },
+      { name: "Engineering Colleges in India →",   href: "/colleges/engineering-colleges-in-india" },
+      { name: "Government Engineering Colleges →", href: "/colleges/government-engineering-colleges-in-india" },
+      { name: "JEE Main Cutoffs 2026 →",           href: "/cutoffs/jee" },
       { name: "All Engineering Colleges →",         href: "/colleges?stream=Engineering" },
     ],
     courses: [
-      { name: "B.Tech Computer Engineering", href: "/courses/btech-computer-engineering-pune" },
-      { name: "B.Tech Mechanical",           href: "/courses/btech-mechanical-engineering-pune" },
+      { name: "B.Tech Computer Engineering", href: "/courses/btech-computer-engineering" },
+      { name: "B.Tech Mechanical",           href: "/courses/btech-mechanical-engineering" },
       { name: "All Engineering Courses →",   href: "/courses" },
     ],
     exams: [
@@ -34,14 +35,13 @@ const streams = [
     ],
   },
   {
-    label: "MBA", href: "/mba-in-pune", apiStream: "MBA",
+    label: "MBA", href: "/colleges/mba-colleges-in-india", apiStream: "MBA",
     staticLinks: [
-      { name: "MBA in Pune 2026 →",         href: "/mba-in-pune" },
-      { name: "PGDM in Pune →",             href: "/pgdm-in-pune" },
-      { name: "Top 10 MBA Colleges →",      href: "/top-10-mba-colleges-in-pune" },
-      { name: "MBA Finance →",              href: "/mba-colleges-in-pune-for-finance" },
-      { name: "MBA HR →",                   href: "/mba-colleges-in-pune-for-hr" },
-      { name: "MBA Colleges Accepting CAT →", href: "/mba-colleges-in-pune-accepting-cat" },
+      { name: "MBA Colleges in India →",      href: "/colleges/mba-colleges-in-india" },
+      { name: "IIM CAT Cutoffs 2026 →",       href: "/cutoffs/cat" },
+      { name: "MBA Colleges Accepting CAT →", href: "/colleges/mba-colleges-accepting-cat" },
+      { name: "MBA Colleges in India →",       href: "/colleges/mba-colleges-in-pune" },
+      { name: "MBA Colleges Bangalore →",     href: "/colleges?stream=MBA&search=Bangalore" },
       { name: "All MBA guides →",             href: "/mba" },
       { name: "MBA Counselling (free) →",      href: "/mba-counselling" },
       { name: "MBA Colleges Delhi NCR →",     href: "/mba-colleges-in-delhi-ncr" },
@@ -59,7 +59,7 @@ const streams = [
       { name: "All MBA Colleges →",         href: "/colleges?stream=MBA" },
     ],
     courses: [
-      { name: "MBA: Master of Business Administration", href: "/courses/mba-pune-master-business-administration" },
+      { name: "MBA: Master of Business Administration", href: "/courses/mba-master-business-administration" },
       { name: "All Management Courses →",               href: "/courses" },
     ],
     exams: [
@@ -75,11 +75,11 @@ const streams = [
   {
     label: "Medical", href: "/colleges?stream=Medical", apiStream: "Medical",
     staticLinks: [
-      { name: "Medical Colleges Guide →", href: "/medical-colleges-pune" },
+      { name: "Medical Colleges Guide →", href: "/colleges/medical-colleges-in-india" },
       { name: "All Medical Colleges →",   href: "/colleges?stream=Medical" },
     ],
     courses: [
-      { name: "MBBS",                  href: "/courses/mbbs-pune-bachelor-medicine-surgery" },
+      { name: "MBBS",                  href: "/courses/mbbs-bachelor-medicine-surgery" },
       { name: "All Medical Courses →", href: "/courses" },
     ],
     exams: [{ name: "NEET", href: "/exams/neet" }],
@@ -87,11 +87,11 @@ const streams = [
   {
     label: "Arts & Science", href: "/colleges?stream=Arts+%26+Science", apiStream: "Arts & Science",
     staticLinks: [
-      { name: "Arts & Science Colleges →",     href: "/arts-colleges-pune" },
+      { name: "Arts & Science Colleges →",     href: "/colleges/arts-and-science-colleges-in-india" },
       { name: "All Arts & Science Colleges →", href: "/colleges?stream=Arts+%26+Science" },
     ],
     courses: [
-      { name: "BCA",                    href: "/courses/bca-bachelor-computer-applications-pune" },
+      { name: "BCA",                    href: "/courses/bca-bachelor-computer-applications" },
       { name: "All Science Courses →",  href: "/courses" },
     ],
     exams: [
@@ -100,9 +100,9 @@ const streams = [
     ],
   },
   {
-    label: "Law", href: "/law-colleges-pune", apiStream: "Law",
+    label: "Law", href: "/colleges/law-colleges-in-india", apiStream: "Law",
     staticLinks: [
-      { name: "Law Colleges Guide →", href: "/law-colleges-pune" },
+      { name: "Law Colleges Guide →", href: "/colleges/law-colleges-in-india" },
       { name: "All Law Colleges →",   href: "/colleges?stream=Law" },
     ],
     courses: [
@@ -115,10 +115,10 @@ const streams = [
     ],
   },
   {
-    label: "Design", href: "/design-colleges-pune", apiStream: "Design",
+    label: "Design", href: "/colleges/design-colleges-in-india", apiStream: "Design",
     staticLinks: [
-      { name: "Design Colleges Guide →", href: "/design-colleges-pune" },
-      { name: "All Design Colleges →",   href: "/design-colleges-pune" },
+      { name: "Design Colleges Guide →", href: "/colleges/design-colleges-in-india" },
+      { name: "All Design Colleges →",   href: "/colleges?stream=Design" },
     ],
     courses: [
       { name: "B.Des: Bachelor of Design", href: "/courses" },
@@ -141,9 +141,9 @@ const tools = [
   { label: "College Predictor",    href: "/predictor",                              icon: GraduationCap, desc: "Find colleges by your score",   color: "text-orange-600 bg-orange-50" },
   { label: "Compare Colleges",     href: "/compare",                                icon: BarChart3,     desc: "Side-by-side comparison",        color: "text-blue-600 bg-blue-50" },
   { label: "ROI Calculator",       href: "/roi-calculator",                         icon: Calculator,    desc: "Calculate education returns",     color: "text-green-600 bg-green-50" },
-  { label: "Fees Calculator",      href: "/pune-college-fees-calculator",           icon: Calculator,    desc: "Total course fee estimator",      color: "text-yellow-600 bg-yellow-50" },
+  { label: "Fees Calculator",      href: "/college-fees-calculator",           icon: Calculator,    desc: "Total course fee estimator",      color: "text-yellow-600 bg-yellow-50" },
   { label: "Placement Comparator", href: "/colleges",      icon: TrendingUp,    desc: "Compare placement data",          color: "text-indigo-600 bg-indigo-50" },
-  { label: "Admission Deadlines",  href: "/pune-admission-deadline-tracker-2026",   icon: Star,          desc: "2026 deadline tracker",           color: "text-red-600 bg-red-50" },
+  { label: "Admission Deadlines",  href: "/admission-deadline-tracker-2026",   icon: Star,          desc: "2026 deadline tracker",           color: "text-red-600 bg-red-50" },
   { label: "AI College Finder",    href: "/ai-finder",                              icon: Sparkles,      desc: "AI-powered matching",             color: "text-pink-600 bg-pink-50" },
   { label: "AI Career Counselor",  href: "/ai-counselor",                           icon: Sparkles,      desc: "Chat with Aarav AI",              color: "text-orange-600 bg-orange-50" },
   { label: "Free Counselling",     href: "/counselling",                            icon: PhoneCall,     desc: "Talk to an expert",               color: "text-teal-600 bg-teal-50" },
@@ -307,6 +307,53 @@ export default function Header() {
               </div>
             ))}
 
+            {/* Online degrees */}
+            <div onMouseEnter={() => open("online")} onMouseLeave={close} className="relative flex h-full items-center">
+              {/* Clicking the tab opens the online university listing; hovering still shows the menu */}
+              <Link href="/online-universities" className={navTabCls("online")} aria-haspopup="true" aria-expanded={activeDropdown === "online"} onFocus={() => open("online")}>
+                Online <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", activeDropdown === "online" && "rotate-180")} />
+              </Link>
+              {activeDropdown === "online" && (
+                <div onMouseEnter={keep} onMouseLeave={close}
+                  className="nav-drop absolute left-0 top-full z-50 mt-0 w-[min(560px,calc(100vw-2rem))] rounded-b-2xl bg-white p-5 shadow-2xl"
+                  style={{ border: "1px solid #E5E9F0", borderTop: "2px solid #E0170F" }}>
+                  <div className="grid grid-cols-[1.4fr_1fr] gap-5">
+                    <div>
+                      <p className="mb-3 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider" style={{ color: "#64748B" }}>
+                        <Laptop className="h-3 w-3" /> Online degree programs
+                      </p>
+                      <div className="grid grid-cols-2 gap-1">
+                        {ONLINE_PROGRAMS.map(p => (
+                          <Link key={p.slug} href={`/online-degrees/${p.slug}`} className="group flex items-center justify-between rounded-lg px-2.5 py-2 text-sm font-medium transition-colors hover:bg-gray-50" style={{ color: "#012858" }}>
+                            <span className="group-hover:text-orange-500">{p.label}</span>
+                            <span className={cn("rounded px-1.5 py-0.5 text-[9px] font-bold", p.level === "PG" ? "bg-rose-50 text-[#C90D11]" : "bg-blue-50 text-[#024692]")}>{p.level}</span>
+                          </Link>
+                        ))}
+                      </div>
+                      <Link href="/online-degrees" className="mt-2 block px-2.5 text-xs font-semibold text-[#C90D11] hover:underline">All online degrees →</Link>
+                    </div>
+                    <div className="space-y-2.5">
+                      <Link href="/online-universities" className="block rounded-xl p-3 transition-colors hover:bg-gray-50" style={{ background: "#F5F8FC" }}>
+                        <p className="flex items-center gap-1.5 text-sm font-bold" style={{ color: "#012858" }}><Building2 className="h-4 w-4 text-[#024692]" />Online universities</p>
+                        <p className="mt-0.5 text-xs" style={{ color: "#64748B" }}>Filter by program, fees and approvals</p>
+                      </Link>
+                      <Link href="/online-universities/compare" className="block rounded-xl p-3 transition-colors hover:bg-gray-50" style={{ background: "#FFF7F5" }}>
+                        <p className="flex items-center gap-1.5 text-sm font-bold" style={{ color: "#012858" }}><BarChart3 className="h-4 w-4 text-[#E0170F]" />Compare universities</p>
+                        <p className="mt-0.5 text-xs" style={{ color: "#64748B" }}>Fees, EMI and approvals side by side</p>
+                      </Link>
+                      <Link href="/online-degrees#check-ugc" className="block rounded-xl p-3 transition-colors hover:bg-gray-50" style={{ background: "#F2FBF6" }}>
+                        <p className="flex items-center gap-1.5 text-sm font-bold" style={{ color: "#012858" }}><ShieldCheck className="h-4 w-4 text-emerald-600" />Is it UGC-approved?</p>
+                        <p className="mt-0.5 text-xs" style={{ color: "#64748B" }}>How to check on the UGC-DEB portal</p>
+                      </Link>
+                      <Link href="/counselling" className="block rounded-lg px-3 py-2 text-xs font-semibold transition-colors hover:bg-orange-100" style={{ background: "#FFF4F2", color: "#C90D11" }}>
+                        Free online degree counselling →
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
             {/* Tools: the three signature tools get a badge */}
             <div onMouseEnter={() => open("tools")} onMouseLeave={close} className="relative flex h-full items-center">
               <button className={navTabCls("tools")} aria-expanded={activeDropdown === "tools"}>
@@ -451,6 +498,29 @@ export default function Header() {
                   )}
                 </div>
               ))}
+
+              {/* Online degrees accordion */}
+              <div className="border-b border-gray-100">
+                <button onClick={() => setMobileExpanded(mobileExpanded === "online" ? null : "online")}
+                  className="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold hover:bg-gray-50" style={{ color: "#012858" }}>
+                  Online Degrees
+                  <ChevronDown className={cn("w-4 h-4 transition-transform", mobileExpanded === "online" && "rotate-180")} style={{ color: "#94A3B8" }} />
+                </button>
+                {mobileExpanded === "online" && (
+                  <div className="bg-gray-50 px-4 pb-3 grid grid-cols-2 gap-x-3">
+                    <Link href="/online-universities" onClick={() => setMobileOpen(false)}
+                      className="col-span-2 mb-1 mt-1 rounded-lg bg-[#012858] px-3 py-2 text-center text-sm font-bold text-white">All online universities</Link>
+                    {ONLINE_PROGRAMS.map(p => (
+                      <Link key={p.slug} href={`/online-degrees/${p.slug}`} onClick={() => setMobileOpen(false)}
+                        className="py-1.5 text-sm font-medium hover:text-orange-500" style={{ color: "#012858" }}>{p.label}</Link>
+                    ))}
+                    <Link href="/online-universities/compare" onClick={() => setMobileOpen(false)}
+                      className="col-span-2 py-1.5 text-sm font-semibold" style={{ color: "#012858" }}>Compare universities →</Link>
+                    <Link href="/online-degrees" onClick={() => setMobileOpen(false)}
+                      className="col-span-2 py-1.5 text-xs font-semibold text-[#C90D11]">All online degrees →</Link>
+                  </div>
+                )}
+              </div>
 
               {/* Tools accordion */}
               <div className="border-b border-gray-100">

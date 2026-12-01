@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { ZodError } from 'zod'
 import { leadSchema } from '@/lib/validations'
-import { createAdminClient } from '@/lib/supabase/admin'
+import { createAdminClient } from '@/lib/db/client'
 import { sendLeadEmail } from '@/lib/mailer'
 import { isAllowedOrigin } from '@/lib/csrf'
 import { timingSafeEqual, createHash } from 'crypto'
@@ -38,11 +38,12 @@ export async function POST(req: NextRequest) {
 
     const record = buildLeadRecord(validated, referer)
     let saved = false
+    let leadId: string | null = null
     try {
       const admin = createAdminClient()
-      const { error } = await admin.from('leads').insert(record)
+      const { data, error } = await admin.from('leads').insert(record).select('id').single()
       if (error) console.error('[leads] Supabase insert error:', error.message)
-      else saved = true
+      else { saved = true; leadId = (data as { id?: string } | null)?.id ?? null }
     } catch (dbErr) {
       console.error('[leads] Supabase unavailable:', dbErr)
     }
@@ -64,6 +65,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
+      leadId,
       message: 'Thank you! Our counsellor will contact you within 2 hours.',
     })
   } catch (error) {
