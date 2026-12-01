@@ -27,6 +27,20 @@ export function isAllowedOrigin(req: NextRequest): boolean {
   if (/^https?:\/\/localhost(:\d+)?$/.test(origin)) return true
 
   const allowed = [base, sibling]
+  if (allowed.includes(origin)) return true
 
-  return allowed.some((a) => origin === a || origin.startsWith(a))
+  // Same-origin request on whatever domain the site is served from (e.g. the hosting
+  // preview domain before the real domain is connected): Origin host equals the request host.
+  let originHost = ""
+  try {
+    originHost = new URL(origin).host.toLowerCase()
+  } catch {
+    return false
+  }
+  const requestHosts = [req.headers.get("x-forwarded-host"), req.headers.get("host")]
+    .flatMap((h) => (h ? h.split(",") : []))
+    .map((h) => h.trim().toLowerCase())
+    .filter(Boolean)
+
+  return requestHosts.includes(originHost)
 }

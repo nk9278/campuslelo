@@ -10,14 +10,14 @@ export async function inviteAgentAction(formData: FormData) {
   const email     = formData.get('email') as string
   const full_name = formData.get('full_name') as string
 
-  if (!email) throw new Error('Email is required')
+  const password  = (formData.get('password') as string) || ''
 
-  // Generate temp password
-  const tempPassword = `Cp${Math.random().toString(36).slice(-8)}1!`
+  if (!email) throw new Error('Email is required')
+  if (password.length < 10) throw new Error('Password must be at least 10 characters')
 
   const { data, error } = await admin.auth.admin.createUser({
     email,
-    password: tempPassword,
+    password,
     email_confirm: true,
     user_metadata: { full_name },
   })

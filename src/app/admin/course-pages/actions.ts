@@ -76,7 +76,8 @@ export async function updateCoursePageAction(id: string, formData: FormData) {
 
 export async function deleteCoursePageAction(id: string) {
   await requireAdmin()
-  await createAdminClient().from('course_pages').delete().eq('id', id)
+  const { error } = await createAdminClient().from('course_pages').delete().eq('id', id)
+  if (error) throw new Error(error.message)
   bust()
 }
 

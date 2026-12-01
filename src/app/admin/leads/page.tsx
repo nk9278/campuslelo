@@ -5,20 +5,28 @@ import { createClient } from '@/lib/db/server'
 import { createAdminClient } from '@/lib/db/client'
 import { getAllLeadsAdmin } from '@/lib/db/queries-admin'
 import type { Lead } from '@/lib/db/types'
+import { revalidatePath } from 'next/cache'
+import { requireAdmin } from '@/lib/server-auth'
 
 export const revalidate = 0
 
 async function updateLeadStatusAction(id: string, nextStatus: string) {
   'use server'
+  await requireAdmin()
   const admin = createAdminClient()
-  await admin.from('leads').update({ status: nextStatus }).eq('id', id)
+  const { error } = await admin.from('leads').update({ status: nextStatus }).eq('id', id)
+  if (error) throw new Error(error.message)
+  revalidatePath('/admin/leads')
 }
 
 async function saveLeadNotesAction(id: string, formData: FormData) {
   'use server'
+  await requireAdmin()
   const notes = formData.get('notes') as string
   const admin = createAdminClient()
-  await admin.from('leads').update({ notes }).eq('id', id)
+  const { error } = await admin.from('leads').update({ notes }).eq('id', id)
+  if (error) throw new Error(error.message)
+  revalidatePath('/admin/leads')
 }
 
 const STATUS_TABS = [

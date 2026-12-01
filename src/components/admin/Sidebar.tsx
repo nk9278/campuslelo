@@ -20,6 +20,7 @@ const superAdminLinks = [
   { href: '/admin/hero', label: 'Hero & Banners', icon: '🖼️' },
   { href: '/admin/import', label: 'JSON Import', icon: '📥' },
   { href: '/admin/agents', label: 'Agents', icon: '👤' },
+  { href: '/admin/account', label: 'My Account', icon: '🔑' },
 ]
 
 const agentLinks = [
@@ -32,6 +33,7 @@ const agentLinks = [
   { href: '/admin/cutoffs', label: 'Cutoffs', icon: '🎯' },
   { href: '/admin/blogs', label: 'Blogs', icon: '📝' },
   { href: '/admin/approvals', label: 'My Submissions', icon: '✅' },
+  { href: '/admin/account', label: 'My Account', icon: '🔑' },
 ]
 
 interface SidebarProps {

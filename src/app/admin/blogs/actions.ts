@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/db/server'
 import { upsertBlog, deleteBlog, approveContent, rejectContent } from '@/lib/db/queries-admin'
 import type { ContentStatus } from '@/lib/db/types'
+import { requireAdmin } from '@/lib/server-auth'
 
 function parseBlogForm(formData: FormData) {
   const tagsRaw = formData.get('tags') as string
@@ -38,6 +39,7 @@ export async function createBlogAction(formData: FormData) {
 }
 
 export async function updateBlogAction(id: string, formData: FormData) {
+  await requireAdmin()
   const data = parseBlogForm(formData)
   await upsertBlog({ id, ...data })
   revalidatePath('/admin/blogs')
@@ -46,11 +48,13 @@ export async function updateBlogAction(id: string, formData: FormData) {
 }
 
 export async function deleteBlogAction(id: string) {
+  await requireAdmin()
   await deleteBlog(id)
   revalidatePath('/admin/blogs')
 }
 
 export async function approveBlogAction(id: string) {
+  await requireAdmin()
   await approveContent('blogs', id)
   revalidatePath('/admin/blogs')
   revalidatePath('/admin/approvals')
@@ -58,6 +62,7 @@ export async function approveBlogAction(id: string) {
 }
 
 export async function rejectBlogAction(id: string) {
+  await requireAdmin()
   await rejectContent('blogs', id)
   revalidatePath('/admin/blogs')
   revalidatePath('/admin/approvals')

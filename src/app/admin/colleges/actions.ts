@@ -7,6 +7,16 @@ import { colleges as staticColleges } from '@/data/colleges'
 import { noidaColleges } from '@/data/noidaColleges'
 import type { ContentStatus } from '@/lib/db/types'
 import { requireAdmin } from '@/lib/server-auth'
+import { clearCollegesCache } from '@/lib/collegesData'
+
+/** Refresh every page that lists or shows colleges after an admin change. */
+function refreshCollegePages(...slugs: (string | null | undefined)[]) {
+  clearCollegesCache()
+  revalidatePath('/admin/colleges')
+  revalidatePath('/colleges')
+  revalidatePath('/')
+  for (const slug of slugs) if (slug) revalidatePath(`/colleges/${slug}`)
+}
 
 /** Parse a textarea (one item per line or comma-separated) into a string array */
 function parseLines(raw: string | null): string[] | null {
@@ -116,7 +126,7 @@ export async function createCollegeAction(formData: FormData) {
   const data = parseCollegeForm(formData)
   if (!data.name || !data.slug) throw new Error('Name and slug are required')
   await upsertCollege(data)
-  revalidatePath('/admin/colleges')
+  refreshCollegePages(data.slug)
   redirect('/admin/colleges')
 }
 
@@ -133,27 +143,25 @@ export async function updateCollegeAction(id: string, formData: FormData) {
     if (v === null && old[k] !== undefined && typeof old[k] === 'object') continue
     merged[k] = v
   }
+  const { data: before } = await admin.from('colleges').select('slug').eq('id', id).maybeSingle()
   await upsertCollege({ id, ...data, details: merged })
-  revalidatePath('/admin/colleges')
-  revalidatePath('/colleges')
-  if (data.slug) {
-    revalidatePath(`/colleges/${data.slug}`)
-    // Also bust stream-specific listing pages
-    revalidatePath(`/colleges`)
-  }
+  // Refresh the new slug and, if the slug was changed, the old one
+  refreshCollegePages(data.slug, (before as { slug?: string } | null)?.slug)
   redirect(`/admin/colleges/${id}`)
 }
 
 export async function deleteCollegeAction(id: string) {
   await requireAdmin()
+  const { data: row } = await createAdminClient().from('colleges').select('slug').eq('id', id).maybeSingle()
   await deleteCollege(id)
-  revalidatePath('/admin/colleges')
+  refreshCollegePages((row as { slug?: string } | null)?.slug)
 }
 
 export async function approveReviewAction(reviewId: string, collegeId: string) {
   await requireAdmin()
   const admin = createAdminClient()
-  await admin.from('reviews').update({ status: 'published' }).eq('id', reviewId)
+  const { error } = await admin.from('reviews').update({ status: 'published' }).eq('id', reviewId)
+  if (error) throw new Error(error.message)
   revalidatePath(`/admin/colleges/${collegeId}`)
   revalidatePath('/admin/reviews')
   revalidatePath('/admin/approvals')
@@ -162,7 +170,8 @@ export async function approveReviewAction(reviewId: string, collegeId: string) {
 export async function rejectReviewAction(reviewId: string, collegeId: string) {
   await requireAdmin()
   const admin = createAdminClient()
-  await admin.from('reviews').update({ status: 'rejected' }).eq('id', reviewId)
+  const { error } = await admin.from('reviews').update({ status: 'rejected' }).eq('id', reviewId)
+  if (error) throw new Error(error.message)
   revalidatePath(`/admin/colleges/${collegeId}`)
   revalidatePath('/admin/reviews')
   revalidatePath('/admin/approvals')
@@ -171,7 +180,8 @@ export async function rejectReviewAction(reviewId: string, collegeId: string) {
 export async function deleteReviewAction(reviewId: string, collegeId: string) {
   await requireAdmin()
   const admin = createAdminClient()
-  await admin.from('reviews').delete().eq('id', reviewId)
+  const { error } = await admin.from('reviews').delete().eq('id', reviewId)
+  if (error) throw new Error(error.message)
   revalidatePath(`/admin/colleges/${collegeId}`)
   revalidatePath('/admin/reviews')
 }
@@ -187,6 +197,7 @@ export async function syncStaticCollegesToDBAction(): Promise<{
   failed: number
   errors: string[]
 }> {
+  await requireAdmin()
   const admin = createAdminClient()
   let success = 0
   let failed = 0
@@ -280,8 +291,7 @@ export async function syncStaticCollegesToDBAction(): Promise<{
     }
   }
 
-  revalidatePath('/admin/colleges')
-  revalidatePath('/colleges')
+  refreshCollegePages()
   return { success, failed, errors }
 }
 
@@ -371,8 +381,7 @@ export async function syncNoidaCollegesToDBAction(): Promise<{
     }
   }
 
-  revalidatePath('/admin/colleges')
-  revalidatePath('/colleges')
+  refreshCollegePages()
   revalidatePath('/colleges-in-noida')
   return { success, failed, errors }
 }

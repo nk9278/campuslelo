@@ -70,7 +70,8 @@ export async function updateCutoffAction(id: string, formData: FormData) {
 
 export async function deleteCutoffAction(id: string) {
   await requireAdmin()
-  await createAdminClient().from('cutoffs').delete().eq('id', id)
+  const { error } = await createAdminClient().from('cutoffs').delete().eq('id', id)
+  if (error) throw new Error(error.message)
   bust()
 }
 
