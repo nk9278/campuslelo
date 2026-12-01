@@ -79,14 +79,8 @@ export function generateMetadata({
     title: { absolute: fitTitle(cleanTitle(title)) },
     description: fitDescription(description),
     keywords: [
-      "colleges in pune",
-      "colleges in pune 2026",
-      "best college in pune",
-      "best college in pune 2026",
-      "top colleges in pune 2026",
-      "college admission pune 2026",
-      "pune university colleges",
-      "sppu affiliated colleges 2026",
+      "colleges in india",
+      "college admission 2026",
       ...keywords,
       // Real queries from our MBA keyword clusters (src/data/mba/keywordClusters.ts)
       ...keywordsForPath(path),
@@ -153,7 +147,7 @@ export function generateOrganizationSchema() {
       height: 60,
     },
     image: `${BASE_URL}/og-image.png`,
-    description: "India's leading AI-powered college discovery portal for Pune. Find and compare 108+ engineering, MBA, medical, and arts colleges in Pune with verified fees, NIRF rankings, NAAC grades, cutoffs, and placement data.",
+    description: "College discovery across India, with a focus on Delhi NCR, Uttar Pradesh, Uttarakhand, Pune and Bengaluru. Compare colleges, courses, entrance exams and cutoffs, each figure with its source.",
     foundingDate: "2024",
     address: {
       "@type": "PostalAddress",
@@ -163,35 +157,30 @@ export function generateOrganizationSchema() {
       postalCode: "411060",
       addressCountry: "IN",
     },
-    areaServed: {
-      "@type": "City",
-      name: "Pune",
-      sameAs: "https://en.wikipedia.org/wiki/Pune",
-    },
+    areaServed: [
+      { "@type": "Country", name: "India" },
+      { "@type": "AdministrativeArea", name: "Delhi NCR" },
+      { "@type": "State", name: "Uttar Pradesh", sameAs: "https://en.wikipedia.org/wiki/Uttar_Pradesh" },
+      { "@type": "State", name: "Uttarakhand", sameAs: "https://en.wikipedia.org/wiki/Uttarakhand" },
+      { "@type": "State", name: "Maharashtra", sameAs: "https://en.wikipedia.org/wiki/Maharashtra" },
+      { "@type": "State", name: "Karnataka", sameAs: "https://en.wikipedia.org/wiki/Karnataka" },
+    ],
     telephone: "+917753831118",
     email: "support@campuslelo.com",
     // knowsAbout — signals topical authority to AI models + knowledge graphs
     knowsAbout: [
-      "College admissions in Pune 2026",
-      "Engineering colleges in Pune",
-      "MBA colleges in Pune",
-      "Medical colleges in Pune",
-      "MHT-CET exam and cutoffs",
-      "JEE Main colleges in Maharashtra",
-      "NEET medical admissions Pune",
-      "SNAP exam Symbiosis colleges",
-      "CAT exam MBA admissions Pune",
-      "NIRF rankings Pune colleges",
-      "NAAC accreditation grades",
-      "College fees and scholarships in Maharashtra",
-      "SPPU affiliated colleges",
-      "Government colleges in Pune",
-      "B.Tech admission Pune 2026",
-      "MBA admission Pune 2026",
-      "MBBS admission Pune 2026",
-      "MahaDBT scholarship",
-      "College placement records Pune",
-      "DTE Maharashtra CAP admission process",
+      "College admissions in India 2026",
+      "Colleges in Delhi NCR, Noida and Greater Noida",
+      "Colleges in Uttar Pradesh and Uttarakhand",
+      "Colleges in India and Bengaluru",
+      "Engineering, MBA, medical, law and design colleges",
+      "CAT, XAT, CMAT, SNAP and MAT cutoffs",
+      "IIM admission criteria",
+      "JEE Main, MHT-CET and NEET cutoffs",
+      "Entrance exam dates and eligibility",
+      "NAAC accreditation and NIRF rankings",
+      "College fees and scholarships",
+      "Courses after 12th",
     ],
     sameAs: [
       "https://twitter.com/campuslelo",
@@ -223,22 +212,18 @@ export function generateWebSiteSchema() {
     "@id": `${BASE_URL}/#website`,
     name: "CampusLelo",
     url: BASE_URL,
-    description: "Compare colleges in Pune, Noida, Greater Noida and Delhi NCR by fees, entrance exams and NAAC grade. MBA and PGDM exam dates, eligibility and cut-offs link to their official sources and show the date we checked them.",
+    description: "Compare colleges, courses, entrance exams and cutoffs across India by fees, exams and NAAC grade. Exam dates, eligibility and cutoffs link to their sources and show the date we checked them.",
     inLanguage: "en-IN",
     publisher: { "@id": `${BASE_URL}/#organization` },
     about: {
       "@type": "Thing",
-      name: "College admissions in Pune, Noida, Delhi NCR, Uttar Pradesh and Dehradun",
+      name: "College admissions across India",
       description: "Colleges, entrance exams, MBA and PGDM cut-offs and admission routes for students, with sources and check dates.",
     },
     audience: {
       "@type": "Audience",
-      audienceType: "Students and parents seeking college admission in Pune, Noida and Delhi NCR",
-      geographicArea: {
-        "@type": "City",
-        name: "Pune",
-        sameAs: "https://en.wikipedia.org/wiki/Pune",
-      },
+      audienceType: "Students and parents seeking college admission in India",
+      geographicArea: { "@type": "Country", name: "India" },
     },
     // AI context endpoint — structured data for AI models and agents
     subjectOf: {
@@ -296,6 +281,9 @@ export function generateCollegeSchema(college: {
   website: string
   established: number
   postalCode?: string
+  city?: string
+  state?: string
+  location?: string
   naac?: string
   nirfRank?: number | null
   courses?: string[]
@@ -325,9 +313,9 @@ export function generateCollegeSchema(college: {
     address: {
       "@type": "PostalAddress",
       streetAddress: college.address,
-      addressLocality: "Pune",
-      addressRegion: "Maharashtra",
-      postalCode: college.postalCode ?? "411001",
+      addressLocality: college.city ?? college.location?.split(",").map((x: string) => x.trim()).filter(Boolean).slice(-1)[0] ?? undefined,
+      ...(college.state ? { addressRegion: college.state } : {}),
+      ...(college.postalCode ? { postalCode: college.postalCode } : {}),
       addressCountry: "IN",
     },
     telephone: college.phone,
@@ -336,7 +324,7 @@ export function generateCollegeSchema(college: {
     sameAs: [college.website, `https://en.wikipedia.org/wiki/${encodeURIComponent(college.name)}`].filter(Boolean),
     foundingDate: college.established.toString(),
     ...(college.updatedAt ? { dateModified: college.updatedAt } : {}),
-    areaServed: { "@type": "City", name: "Pune", sameAs: "https://en.wikipedia.org/wiki/Pune" },
+    areaServed: { "@type": "Country", name: "India" },
     // Accreditation signals — key for Google AI Overview on education queries
     ...(college.naac ? {
       accreditedBy: {
@@ -370,7 +358,6 @@ export function generateCollegeSchema(college: {
           courseMode: "on-site",
           inLanguage: "en-IN",
           educationalCredentialAwarded: c,
-          locationCreated: { "@type": "City", name: "Pune" },
         },
       })),
     } : undefined,
@@ -423,6 +410,7 @@ export function generateCollegeWebPageSchema(college: {
   type?: string
   feesMin?: number
   feesMax?: number
+  location?: string
   avgPlacement?: number
   entranceExams?: string[]
   updatedAt?: string
@@ -439,7 +427,7 @@ export function generateCollegeWebPageSchema(college: {
     "@id": pageUrl,
     url: pageUrl,
     name: `${college.name} 2026: Admission, Fees, Cutoff & Placement`,
-    description: `${college.name} (${college.shortName}) is a ${college.type ?? ''} college in Pune. ${naacText}${nirfText}. Fees ${feesText}${placText}. Admission via ${college.entranceExams?.slice(0, 2).join(' / ') ?? 'entrance exam'}.`,
+    description: `${college.name} (${college.shortName}) is a ${college.type ?? ''} college in ${college.location ?? "India"}. ${naacText}${nirfText}. Fees ${feesText}${placText}. Admission via ${college.entranceExams?.slice(0, 2).join(' / ') ?? 'entrance exam'}.`,
     inLanguage: "en-IN",
     isPartOf: { "@id": `${BASE_URL}/#website` },
     about: { "@type": "CollegeOrUniversity", "@id": `${pageUrl}#college`, name: college.name },
@@ -462,7 +450,7 @@ export function generateCollegeListSchema(colleges: { name: string; slug: string
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: heading,
-    description: `Complete list of ${heading.toLowerCase()} in Pune 2026 with fees, NAAC grades, NIRF ranks, placements and admission details.`,
+    description: `Complete list of ${heading.toLowerCase()} 2026 with fees, NAAC grades, NIRF ranks, placements and admission details.`,
     numberOfItems: colleges.length,
     itemListElement: colleges.map((c, i) => ({
       "@type": "ListItem",
@@ -510,7 +498,7 @@ export function generateLocalBusinessSchema() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: "CampusLelo",
-    description: "AI-powered college discovery portal for Pune. Compare engineering, MBA, medical and law colleges by fees, placements, and NAAC rankings.",
+    description: "College discovery and free admission counselling for students across India. Compare colleges, courses, exams and cutoffs, each with its source.",
     url: BASE_URL,
     telephone: "+917753831118",
     email: "support@campuslelo.com",
@@ -536,28 +524,26 @@ export function generateLocalBusinessSchema() {
     },
     priceRange: "Free",
     areaServed: [
-      { "@type": "City", name: "Pune", sameAs: "https://en.wikipedia.org/wiki/Pune" },
-      { "@type": "City", name: "Noida", sameAs: "https://en.wikipedia.org/wiki/Noida" },
-      { "@type": "State", name: "Maharashtra", sameAs: "https://en.wikipedia.org/wiki/Maharashtra" },
+      { "@type": "Country", name: "India" },
+      { "@type": "AdministrativeArea", name: "Delhi NCR" },
       { "@type": "State", name: "Uttar Pradesh", sameAs: "https://en.wikipedia.org/wiki/Uttar_Pradesh" },
+      { "@type": "State", name: "Uttarakhand", sameAs: "https://en.wikipedia.org/wiki/Uttarakhand" },
+      { "@type": "State", name: "Maharashtra", sameAs: "https://en.wikipedia.org/wiki/Maharashtra" },
+      { "@type": "State", name: "Karnataka", sameAs: "https://en.wikipedia.org/wiki/Karnataka" },
     ],
-    serviceArea: {
-      "@type": "GeoCircle",
-      geoMidpoint: { "@type": "GeoCoordinates", latitude: 18.5204, longitude: 73.8567 },
-      geoRadius: "1500000",
-    },
     knowsAbout: [
-      "Colleges in Pune 2026",
-      "Engineering colleges in Pune",
-      "MBA colleges in Pune",
-      "Medical colleges in Pune",
-      "Colleges in Noida 2026",
-      "AKTU affiliated colleges",
-      "Amity University Noida",
-      "JIIT Noida",
-      "MHT-CET 2026",
-      "NEET 2026 colleges",
-      "CAT MBA admissions",
+      "College admissions in India 2026",
+      "Colleges in Delhi NCR, Noida and Greater Noida",
+      "Colleges in Uttar Pradesh and Uttarakhand",
+      "Colleges in India and Bengaluru",
+      "Engineering, MBA, medical, law and design colleges",
+      "CAT, XAT, CMAT, SNAP and MAT cutoffs",
+      "IIM admission criteria",
+      "JEE Main, MHT-CET and NEET cutoffs",
+      "Entrance exam dates and eligibility",
+      "NAAC accreditation and NIRF rankings",
+      "College fees and scholarships",
+      "Courses after 12th",
     ],
   }
 }

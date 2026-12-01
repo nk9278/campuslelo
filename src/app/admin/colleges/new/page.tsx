@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { InputField, SelectField, TextareaField } from '@/components/admin/FormField'
 import ImageUpload from '@/components/admin/ImageUpload'
+import CollegeContentFields from '@/components/admin/CollegeContentFields'
 import { createCollegeAction } from '../actions'
 
 export default function NewCollegePage() {
@@ -194,6 +195,8 @@ export default function NewCollegePage() {
             placeholder="Sundar Pichai | CEO, Google | Batch 1993&#10;Narayan Murthy | Founder, Infosys | Batch 1978&#10;Ratan Tata | Chairman Emeritus, Tata Group"
             hint="Format: Name | Designation | Batch (one per line). Batch is optional." />
         </section>
+
+        <CollegeContentFields />
 
         {/* ── FAQs ────────────────────────────────────────────── */}
         <section className="bg-white border border-gray-200 rounded-xl p-6 space-y-4">

@@ -1,13 +1,13 @@
 'use server'
-import { createAdminClient } from '@/lib/supabase/admin'
-import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/db/client'
+import { createClient } from '@/lib/db/server'
 import { revalidatePath } from 'next/cache'
 
 async function requireAdmin() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const authDb = await createClient()
+  const { data: { user } } = await authDb.auth.getUser()
   if (!user) return false
-  const { data: profile } = await supabase.from('profiles').select('is_active').eq('id', user.id).single()
+  const { data: profile } = await authDb.from('profiles').select('is_active').eq('id', user.id).single()
   return Boolean(profile?.is_active)
 }
 

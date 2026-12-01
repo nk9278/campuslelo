@@ -1,15 +1,15 @@
 import { redirect } from 'next/navigation'
-import { createClient } from '@/lib/supabase/server'
-import { getAgentProfiles } from '@/lib/supabase/queries-admin'
+import { createClient } from '@/lib/db/server'
+import { getAgentProfiles } from '@/lib/db/queries-admin'
 import { inviteAgentAction, toggleAgentActiveAction } from './actions'
-import type { Profile } from '@/lib/supabase/types'
+import type { Profile } from '@/lib/db/types'
 
 export const revalidate = 0
 
 export default async function AdminAgentsPage() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  const { data: profile } = await supabase
+  const client = await createClient()
+  const { data: { user } } = await client.auth.getUser()
+  const { data: profile } = await client
     .from('profiles').select('role').eq('id', user!.id).single()
   if (profile?.role !== 'super_admin') redirect('/admin')
 

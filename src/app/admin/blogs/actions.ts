@@ -1,9 +1,9 @@
 'use server'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { createClient } from '@/lib/supabase/server'
-import { upsertBlog, deleteBlog, approveContent, rejectContent } from '@/lib/supabase/queries-admin'
-import type { ContentStatus } from '@/lib/supabase/types'
+import { createClient } from '@/lib/db/server'
+import { upsertBlog, deleteBlog, approveContent, rejectContent } from '@/lib/db/queries-admin'
+import type { ContentStatus } from '@/lib/db/types'
 
 function parseBlogForm(formData: FormData) {
   const tagsRaw = formData.get('tags') as string
@@ -25,8 +25,8 @@ function parseBlogForm(formData: FormData) {
 }
 
 export async function createBlogAction(formData: FormData) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const client = await createClient()
+  const { data: { user } } = await client.auth.getUser()
   if (!user) throw new Error('Unauthorized')
 
   const data = parseBlogForm(formData)

@@ -12,16 +12,16 @@ export const revalidate = 3600
 
 export const metadata: Metadata = genMeta({
   title: "MBA & PGDM Guide 2027: Exams, Colleges & Cut-offs",
-  description: "Everything about MBA and PGDM admissions in India: entrance exams and dates, colleges in Pune, Noida and Delhi NCR, cut-offs, fees, placements and how to choose, sourced, not guessed.",
+  description: "Everything about MBA and PGDM admissions in India: entrance exams and dates, colleges across India, cut-offs, fees, placements and how to choose, sourced, not guessed.",
   path: "/mba",
   keywords: ["mba", "mba admission 2027", "pgdm admission", "mba entrance exams", "mba colleges in india", "mba guide"],
 })
 
 const SPEC_PAGES = [
-  ["Marketing", "/mba-colleges-in-pune-for-marketing"], ["Finance", "/mba-colleges-in-pune-for-finance"], ["HR", "/mba-colleges-in-pune-for-hr"],
-  ["Business analytics", "/mba-colleges-in-pune-for-business-analytics"], ["Data science", "/mba-colleges-in-pune-for-data-science"],
-  ["Operations", "/mba-colleges-in-pune-for-operations"], ["Supply chain", "/mba-colleges-in-pune-for-supply-chain"],
-  ["International business", "/mba-colleges-in-pune-for-international-business"], ["Entrepreneurship", "/mba-colleges-in-pune-for-entrepreneurship"],
+  ["Marketing", "/colleges/mba-colleges-in-pune"], ["Finance", "/colleges/mba-colleges-in-pune"], ["HR", "/colleges/mba-colleges-in-pune"],
+  ["Business analytics", "/colleges/mba-colleges-in-pune"], ["Data science", "/colleges/mba-colleges-in-pune"],
+  ["Operations", "/colleges/mba-colleges-in-pune"], ["Supply chain", "/colleges/mba-colleges-in-pune"],
+  ["International business", "/colleges/mba-colleges-in-pune"], ["Entrepreneurship", "/colleges/mba-colleges-in-pune"],
 ] as const
 
 const titleOf = (path: string) => blogs.find((b) => `/blog/${b.slug}` === path)?.title
@@ -127,7 +127,7 @@ export default function MbaHubPage() {
             {[
               ["Best MBA colleges in India", "/best-mba-colleges-in-india"], ["Best MBA colleges in Delhi", "/best-mba-colleges-in-delhi"], ["Best MBA colleges in Noida", "/best-mba-colleges-in-noida"], ["Best MBA colleges in Greater Noida", "/best-mba-colleges-in-greater-noida"], ["Best MBA colleges in Uttar Pradesh", "/best-mba-colleges-in-uttar-pradesh"], ["Best MBA colleges in Uttarakhand", "/best-mba-colleges-in-uttarakhand"], ["Best MBA colleges in Haryana", "/best-mba-colleges-in-haryana"], ["Best MBA colleges in Maharashtra", "/best-mba-colleges-in-maharashtra"], ["Best MBA colleges in Karnataka", "/best-mba-colleges-in-karnataka"], ["Best MBA colleges in Tamil Nadu", "/best-mba-colleges-in-tamil-nadu"], ["Best MBA colleges in Gujarat", "/best-mba-colleges-in-gujarat"], ["Best MBA colleges in West Bengal", "/best-mba-colleges-in-west-bengal"], ["MBA in Delhi NCR 2027: fees, cut-offs, admission", "/blog/mba-in-delhi-ncr-2027-colleges-fees-cutoffs-admission"], ["MDI Gurgaon fees 2027-29", "/blog/mdi-gurgaon-fees-2027-29-pgdm-fee-structure-explained"], ["IMT Ghaziabad fees 2027-29", "/blog/imt-ghaziabad-fees-2027-29-pgdm-fee-structure-explained"], ["MBA admission in Delhi", "/mba-admission-in-delhi"], ["PGDM admission in Delhi", "/pgdm-admission-in-delhi"], ["MBA in Delhi without CAT", "/mba-colleges-in-delhi-without-cat"], ["Delhi colleges accepting XAT", "/mba-colleges-in-delhi-accepting-xat"], ["Delhi colleges accepting GMAT", "/mba-colleges-in-delhi-accepting-gmat"], ["MBA and PGDM topic index: fees, cut-offs, deadlines", "/mba-searches"], ["MBA kya hai (Hindi)", "/mba-kya-hai"], ["PGDM colleges in India", "/pgdm-colleges-in-india"], ["PGDM colleges in Delhi", "/pgdm-colleges-in-delhi"], ["PGDM colleges in Uttar Pradesh", "/pgdm-colleges-in-uttar-pradesh"], ["MBA colleges in Delhi", "/mba-colleges-in-delhi"], ["MBA colleges in Delhi NCR", "/mba-colleges-in-delhi-ncr"], ["PGDM colleges in Delhi NCR", "/pgdm-colleges-in-delhi-ncr"],
               ["MBA colleges in Greater Noida", "/mba-colleges-in-greater-noida"], ["MBA colleges in Noida", "/mba-colleges-noida"], ["MBA without CAT in Delhi NCR", "/mba-colleges-in-delhi-ncr-without-cat"],
-              ["MBA colleges in Pune", "/mba-colleges-in-pune"], ["MBA cut-offs in Mumbai", "/mba-cutoff-mumbai"], ["MBA colleges in Uttar Pradesh", "/mba-colleges-in-uttar-pradesh"], ["MBA colleges in Lucknow", "/mba-colleges-in-lucknow"], ["MBA colleges in Dehradun", "/mba-colleges-in-dehradun"], ["MBA colleges in Uttarakhand", "/mba-colleges-in-uttarakhand"], ["MBA cut-offs in Noida & UP", "/mba-cutoff-uttar-pradesh"], ["IIM Kashipur cut-off", "/mba-cutoff-uttarakhand"], ["MBA admission in UP", "/blog/mba-admission-in-uttar-pradesh"], ["MBA cut-offs in Pune", "/mba-cutoff-pune"], ["CUET PG for MBA", "/blog/cuet-pg-mba-colleges-and-cutoff-explained"],
+              ["MBA colleges in India", "/colleges/mba-colleges-in-pune"], ["MBA cut-offs in Mumbai", "/mba-cutoff-mumbai"], ["MBA colleges in Uttar Pradesh", "/mba-colleges-in-uttar-pradesh"], ["MBA colleges in Lucknow", "/mba-colleges-in-lucknow"], ["MBA colleges in Dehradun", "/mba-colleges-in-dehradun"], ["MBA colleges in Uttarakhand", "/mba-colleges-in-uttarakhand"], ["MBA cut-offs in Noida & UP", "/mba-cutoff-uttar-pradesh"], ["IIM Kashipur cut-off", "/mba-cutoff-uttarakhand"], ["MBA admission in UP", "/blog/mba-admission-in-uttar-pradesh"], ["MBA cut-offs in Pune", "/cutoffs/cat"], ["CUET PG for MBA", "/blog/cuet-pg-mba-colleges-and-cutoff-explained"],
             ].map(([label, href]) => (
               <li key={href}><Link href={href} className="inline-block rounded-full bg-white px-4 py-2 text-sm font-semibold text-gray-800 ring-1 ring-gray-200 transition-all hover:-translate-y-0.5 hover:text-[#012858] hover:ring-[#012858]">{label}</Link></li>
             ))}
@@ -166,7 +166,7 @@ export default function MbaHubPage() {
         {/* Specialisations */}
         <section aria-labelledby="spec-h">
           <h2 id="spec-h" className="flex items-center gap-2 text-2xl font-extrabold text-[#012858]"><Briefcase className="h-6 w-6 text-[#C90D11]" aria-hidden="true" /> MBA specialisations</h2>
-          <p className="mt-1 text-sm text-gray-600">New to specialisations? Start with <Link href="/blog/mba-specialisations-explained" className="font-bold text-[#C90D11] hover:underline">MBA specialisations explained</Link>, then see colleges in Pune.</p>
+          <p className="mt-1 text-sm text-gray-600">New to specialisations? Start with <Link href="/blog/mba-specialisations-explained" className="font-bold text-[#C90D11] hover:underline">MBA specialisations explained</Link>, then see colleges in India.</p>
           <ul className="mt-5 flex flex-wrap gap-2">
             {SPEC_PAGES.map(([label, href]) => (
               <li key={href}><Link href={href} className="inline-block rounded-full bg-white px-4 py-2 text-sm font-semibold text-gray-800 ring-1 ring-gray-200 transition-all hover:-translate-y-0.5 hover:text-[#012858] hover:ring-[#012858]">MBA in {label}</Link></li>

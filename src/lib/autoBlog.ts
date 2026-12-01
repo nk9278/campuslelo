@@ -1,5 +1,5 @@
 import { revalidatePath } from "next/cache"
-import { createAdminClient } from "@/lib/supabase/admin"
+import { createAdminClient } from "@/lib/db/client"
 import { blogs as staticBlogs } from "@/data/blogs"
 import { buildComparisonBody } from "@/data/blog-posts/delhi-lead-guides"
 import { programAdmissions } from "@/data/mba/programAdmissions"

@@ -7,6 +7,7 @@ import { QuickAnswer } from "@/components/exams/MbaExamPage"
 import AdmissionPlanner, { type PlanExam, type PlanProgramme } from "@/components/plan/AdmissionPlanner"
 import RelatedMbaSearches from "@/components/mba/RelatedMbaSearches"
 import { programAdmissions } from "@/data/mba/programAdmissions"
+import { ToolHeader, MoreTools, TOOL_CONTAINER } from "@/components/tools/ToolLayout"
 import { mbaExams } from "@/data/mba/exams"
 
 export const revalidate = 3600
@@ -63,19 +64,14 @@ export default function MyAdmissionPlanPage() {
       }) }} />
 
       <div className="min-h-screen bg-[#F6F8FB]">
-        <div className="bg-[#012858] text-white print:hidden">
-          <div className="mx-auto max-w-4xl px-4 py-10 md:py-14">
-            <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-blue-200">
-              <Link href="/" className="hover:text-white">Home</Link><span>›</span>
-              <Link href="/mba" className="hover:text-white">MBA & PGDM</Link><span>›</span><span className="text-white">My admission plan</span>
-            </nav>
-            <h1 className="mb-3 text-3xl font-bold md:text-4xl">My MBA admission plan, with receipts</h1>
-            <p className="max-w-2xl text-blue-100">Pick your exams and city. Get your dates, the colleges that list them and the rules to check, every line with its source and the day we checked it.</p>
-            <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs text-blue-50 ring-1 ring-white/20"><ShieldCheck className="h-4 w-4" aria-hidden="true" /> Saved only in your browser. We warn you when our sources change.</p>
-          </div>
-        </div>
 
-        <div className="mx-auto max-w-4xl space-y-6 px-4 py-8">
+        <div className={`${TOOL_CONTAINER} space-y-6 py-8`}>
+          <ToolHeader
+            title={"My MBA admission plan, with receipts"}
+            intro={"Pick your exams and city. Get your dates, the colleges that list them and the rules to check, every line with its source and the day we checked it."}
+            crumbs={[{"label":"MBA & PGDM","href":"/mba"},{"label":"My admission plan"}]}
+            badge={<>Saved only in your browser. We warn you when our sources change.</>}
+          />
           <div className="print:hidden"><QuickAnswer text={QUICK} /></div>
           <AdmissionPlanner exams={exams} programmes={programmes} cities={cities} dataChecked={dataChecked} />
 
@@ -95,6 +91,7 @@ export default function MyAdmissionPlanPage() {
               <Link href="/counselling" className="text-[#C90D11] hover:underline">Talk to a counsellor →</Link>
             </div>
           </section>
+          <MoreTools current={PATH} />
         </div>
       </div>
       <RelatedMbaSearches path={PATH} />

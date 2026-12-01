@@ -250,7 +250,7 @@ export default function CollegesInGreaterNoidaPage() {
                     { label: "MBA Colleges Noida", href: "/mba-colleges-noida" },
                     { label: "PGDM Colleges Noida", href: "/pgdm-colleges-noida" },
                     { label: "All Colleges in Noida", href: "/colleges-in-noida" },
-                    { label: "MBA Colleges in Pune", href: "/mba-colleges-in-pune" },
+                    { label: "MBA Colleges in India", href: "/colleges/mba-colleges-in-pune" },
                   ].map(l => (
                     <li key={l.href}>
                       <Link href={l.href} className="block py-1.5 px-2 rounded-lg hover:bg-orange-50 transition-colors" style={{ color: "#012858" }}>{l.label}</Link>

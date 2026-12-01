@@ -4,18 +4,12 @@ import { generateMetadata as genMeta, generateBreadcrumbSchema, generateFAQSchem
 import { safeJsonLd } from "@/lib/jsonld"
 
 export const metadata: Metadata = genMeta({
-  title: "Pune College Q&A 2026: Ask a Counsellor",
-  description: "Ask your question about Pune college admissions and get answers from CampusLelo counsellors and alumni. Browse questions other students have asked.",
+  title: "College Q&A 2026: Ask a Counsellor",
+  description: "Ask your question about college admissions and get answers from CampusLelo counsellors and alumni. Browse questions other students have asked.",
   path: "/qa",
   keywords: [
-    "pune college questions and answers",
     "coep admission question 2026",
-    "sibm pune mba questions",
-    "mht-cet cutoff questions pune",
-    "pune college hostel questions",
-    "afmc admission questions",
-    "pune engineering college faq",
-  ],
+    "afmc admission questions"],
 })
 
 const qaData = [
@@ -135,8 +129,8 @@ export default function QAPage() {
               <span>›</span>
               <span className="text-white">Q&A</span>
             </nav>
-            <h1 className="text-3xl font-extrabold text-white mb-2">Pune College Q&A</h1>
-            <p className="text-gray-300 max-w-xl mb-5">Real questions answered by CampusLelo counsellors and Pune college alumni. Ask yours for free.</p>
+            <h1 className="text-3xl font-extrabold text-white mb-2">College Q&A</h1>
+            <p className="text-gray-300 max-w-xl mb-5">Real questions answered by CampusLelo counsellors and college alumni. Ask yours for free.</p>
             <Link
               href="/ask"
               className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-xl text-sm transition-colors"
@@ -231,10 +225,10 @@ export default function QAPage() {
                   {[
                     { label: "MHT-CET Cutoffs", href: "/cutoffs" },
                     { label: "College Predictor", href: "/predictor" },
-                    { label: "Engineering Colleges", href: "/engineering-colleges-pune" },
-                    { label: "MBA Colleges", href: "/mba-colleges-pune" },
+                    { label: "Engineering Colleges", href: "/colleges/engineering-colleges-in-pune" },
+                    { label: "MBA Colleges", href: "/colleges/mba-colleges-in-pune" },
                     { label: "Scholarships", href: "/scholarships" },
-                    { label: "Admission Deadlines", href: "/pune-admission-deadline-tracker-2026" },
+                    { label: "Admission Deadlines", href: "/admission-deadline-tracker-2026" },
                   ].map((link) => (
                     <Link key={link.href} href={link.href} className="flex justify-between text-gray-700 hover:text-orange-600 py-1 border-b border-gray-50 last:border-0">
                       <span>{link.label}</span>

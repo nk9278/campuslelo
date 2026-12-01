@@ -7,6 +7,7 @@ import { CONSENT_VERSION, ChipGroup, ConsentCheckbox, Field, Honeypot, MultiChip
 import { BUDGET_YEARLY, LOCATIONS } from "./leadOptions"
 import { HELP_TOPICS, PLANS, VIDEO_PRICE_INR, type PlanId } from "@/data/counselling"
 import { PLAN_EVENT } from "@/components/counselling/PlanCta"
+import { saveLead } from "./leadStore"
 
 declare global {
   interface Window { dataLayer?: Record<string, unknown>[] }
@@ -90,6 +91,7 @@ export default function CounsellingBooking({ defaultPlan = "free_phone", default
       const data = await res.json().catch(() => ({}))
       if (data.success) {
         setSuccess({ ref: data.bookingRef, plan })
+        saveLead(form.name.trim(), form.phone)
         window.dataLayer?.push({ event: "generate_lead", lead_source: "counselling", counselling_plan: plan, budget: form.budget || "none", location: form.location || "none" })
       } else {
         setErrors({ form: data.message || "Submission failed. Please try again." })
@@ -102,26 +104,28 @@ export default function CounsellingBooking({ defaultPlan = "free_phone", default
   }
 
   return (
-    <section id="book" aria-labelledby="book-h" className="bg-rich-navy relative scroll-mt-32 overflow-hidden px-4 py-14 sm:px-6 sm:py-20">
-      <div aria-hidden="true" className="tracker-grid pointer-events-none absolute inset-0 opacity-[0.1]" />
+    <section id="book" aria-labelledby="book-h" className="relative scroll-mt-32 overflow-hidden bg-gradient-to-b from-[#F6F8FB] via-white to-[#F6F8FB] px-4 py-14 sm:px-6 sm:py-20">
+      <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-[#E0170F]/10 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 bottom-10 h-72 w-72 rounded-full bg-[#024692]/10 blur-3xl" />
       <div className="relative mx-auto grid max-w-5xl items-start gap-8 md:grid-cols-[0.9fr_1.1fr] md:gap-12">
         {/* Left: what you get */}
-        <div className="text-white">
-          <h2 id="book-h" className="text-3xl font-extrabold leading-tight sm:text-4xl">{heading}</h2>
-          <p className="mt-3 text-base leading-relaxed text-blue-100">{intro}</p>
-          <ul className="mt-6 space-y-3 text-sm text-blue-50">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-wider text-[#C90D11]">Book counselling</p>
+          <h2 id="book-h" className="mt-1 text-3xl font-extrabold leading-tight text-[#012858] sm:text-4xl">{heading}</h2>
+          <p className="mt-3 text-base leading-relaxed text-gray-600">{intro}</p>
+          <ul className="mt-6 space-y-2.5 text-sm text-gray-700">
             {(isVideo ? PLANS[1] : PLANS[0]).includes.map((p) => (
-              <li key={p} className="flex items-start gap-2.5">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/90 text-[#011B40]"><Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" /></span>
+              <li key={p} className="flex items-start gap-2.5 rounded-xl bg-white p-3 shadow-sm ring-1 ring-gray-200">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white"><Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" /></span>
                 {p}
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-xs text-blue-200">Free, no spam. We contact you only about your request.</p>
+          <p className="mt-6 flex items-center gap-1.5 text-xs text-gray-500"><ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />Free, no spam. We contact you only about your request.</p>
         </div>
 
         {/* Right: form */}
-        <div className="rounded-3xl bg-white p-5 shadow-2xl sm:p-7">
+        <div className="rounded-3xl bg-white p-5 shadow-xl shadow-blue-950/5 ring-1 ring-gray-200 sm:p-7">
           {success ? (
             <div className="py-6 text-center" role="status">
               <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-8 ring-emerald-50/60"><Check className="h-8 w-8" strokeWidth={3} aria-hidden="true" /></span>

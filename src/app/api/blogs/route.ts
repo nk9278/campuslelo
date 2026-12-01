@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createAdminClient } from '@/lib/supabase/admin'
+import { createAdminClient } from '@/lib/db/client'
 import { blogs as staticBlogs } from '@/data/blogs'
 
 // GET /api/blogs — public published blogs
@@ -41,7 +41,7 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json({
       blogs: data, total: count ?? 0,
-      page, totalPages: Math.ceil((count ?? 0) / limit), source: 'supabase',
+      page, totalPages: Math.ceil((count ?? 0) / limit), source: 'authDb',
     }, { headers: { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=120' } })
   } catch (err) {
     console.error('[GET /api/blogs]', err)

@@ -11,7 +11,14 @@ import StreamCourseFinder from "@/components/home/StreamCourseFinder"
 import ExamGuidesBand from "@/components/home/ExamGuidesBand"
 import ExploreCards from "@/components/home/ExploreCards"
 import FindNearYou from "@/components/home/FindNearYou"
-import FeaturedPuneColleges from "@/components/home/FeaturedPuneColleges"
+import Testimonials from "@/components/home/Testimonials"
+import { ToolPromo, CounsellingPromo } from "@/components/promo/PromoBanner"
+import { TOOLS } from "@/data/tools"
+
+// The homepage tool banner rotates once a day across the free tools (not counselling, which has its own banner)
+const HOME_TOOLS = TOOLS.filter((t) => t.href !== "/counselling")
+const homeTool = () => HOME_TOOLS[Math.floor(Date.now() / 86400000) % HOME_TOOLS.length]
+import FeaturedColleges from "@/components/home/FeaturedPuneColleges"
 import FeaturedCourses from "@/components/home/FeaturedCourses"
 
 // ── Below-fold sections (lazy load — don't block initial paint) ───────────────
@@ -23,15 +30,15 @@ import { generateMetadata as genMeta, generateOrganizationSchema, generateWebSit
 import { safeJsonLd } from "@/lib/jsonld"
 
 export const metadata: Metadata = genMeta({
-  title: "Colleges & MBA in Pune, Noida, Delhi NCR | CampusLelo",
-  description: "Compare colleges in Pune, Noida, Greater Noida and Delhi NCR by fees and entrance exams. Check MBA exam dates and cut-offs, then talk to a counsellor free.",
+  title: "Colleges, Courses & Cutoffs Across India 2026 | CampusLelo",
+  description: "Compare colleges across India by fees, entrance exams and cutoffs, with a focus on Delhi NCR, Uttar Pradesh, Uttarakhand, Pune and Bengaluru. Check exam dates and IIM cutoffs, then talk to a counsellor free.",
   path: "/",
   keywords: [
-    "colleges in pune",
+    "colleges in india",
     "colleges in noida",
     "colleges in greater noida",
     "colleges in delhi ncr",
-    "mba colleges in pune",
+    "mba colleges in india",
     "mba colleges in noida",
     "mba colleges in delhi ncr",
     "mba colleges in greater noida",
@@ -42,9 +49,9 @@ export const metadata: Metadata = genMeta({
     "cat 2026 exam date",
     "mba vs pgdm",
     "mba without cat",
-    "engineering colleges in pune",
-    "college admission pune 2026",
-    "mht-cet colleges pune",
+    "engineering colleges in india",
+    "college admission 2026",
+    "colleges in delhi ncr",
     "free college counselling",
     "mba counselling",
     "scholarships for students in india",
@@ -85,8 +92,8 @@ export default function HomePage() {
           "@type": "WebPage",
           "@id": `${BASE_URL}/#webpage`,
           url: BASE_URL,
-          name: "Colleges and MBA in Pune, Noida and Delhi NCR | CampusLelo",
-          description: "Compare colleges in Pune, Noida, Greater Noida and Delhi NCR by fees and entrance exams. MBA exam dates and cut-offs link to official sources.",
+          name: "Colleges, courses and cutoffs across India | CampusLelo",
+          description: "Compare colleges across India by fees, entrance exams and cutoffs. Exam dates and cutoffs link to their sources.",
           inLanguage: "en-IN",
           dateModified: latestCheck,
           isPartOf: { "@id": `${BASE_URL}/#website` },
@@ -108,12 +115,12 @@ export default function HomePage() {
         id="top-colleges-list"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(generateItemListSchema([
-          { name: "COEP Pune (College of Engineering Pune)", url: "/colleges/coep-college-of-engineering-pune" },
-          { name: "SIBM Pune (Symbiosis Institute of Business Management)", url: "/colleges/sibm-symbiosis-institute-business-management-pune" },
-          { name: "PICT Pune (Pune Institute of Computer Technology)", url: "/colleges/pict-pune-institute-of-computer-technology" },
-          { name: "VIT Pune (Vishwakarma Institute of Technology)", url: "/colleges/vit-pune-vishwakarma-institute-of-technology" },
-          { name: "SCMHRD Pune (Symbiosis Centre for Management and HRD)", url: "/colleges/scmhrd-symbiosis-centre-management-hrd" },
-          { name: "MIT-WPU Pune (MIT World Peace University)", url: "/colleges/mit-wpu-mit-world-peace-university" },
+          { name: "Amity University, Noida", url: "/colleges/amity-university-noida" },
+          { name: "Bennett University, Greater Noida", url: "/colleges/bennett-university-noida" },
+          { name: "COEP Technological University, Pune", url: "/colleges/coep-college-of-engineering-pune" },
+          { name: "Sharda University, Greater Noida", url: "/colleges/sharda-university-noida" },
+          { name: "SIBM, Pune", url: "/colleges/sibm-symbiosis-institute-business-management-pune" },
+          { name: "KIET Group of Institutions, Ghaziabad", url: "/colleges/kiet-ghaziabad" },
         ])) }}
       />
 
@@ -125,10 +132,15 @@ export default function HomePage() {
         <ExploreCards />
 
         {/* 3. Featured colleges */}
-        <FeaturedPuneColleges />
+        <FeaturedColleges />
 
         {/* 4. Find colleges by city */}
         <FindNearYou />
+
+        {/* Tool banner (rotates daily) */}
+        <div className="mx-auto max-w-[calc(var(--container-7xl)+6rem)] px-5 py-6 sm:px-8 lg:px-12">
+          <ToolPromo tool={homeTool()} />
+        </div>
 
         {/* 5. Courses and exams, then the stream and course finder */}
         <FeaturedCourses />
@@ -138,6 +150,14 @@ export default function HomePage() {
         {/* 5. Latest guides and the admission calendar */}
         <HomepageNewsSection />
 
+        {/* Testimonials: real, moderated stories only */}
+        <Testimonials />
+
+        {/* Counselling banner */}
+        <div className="mx-auto max-w-[calc(var(--container-7xl)+6rem)] px-5 py-6 sm:px-8 lg:px-12">
+          <CounsellingPromo />
+        </div>
+
         {/* 6. FAQ + Final CTA */}
         <FAQSection />
 
@@ -145,7 +165,7 @@ export default function HomePage() {
         <NextSteps
           title="Explore CampusLelo"
           steps={[
-            { href: "/colleges-in-pune", label: "Colleges in Pune" },
+            { href: "/colleges/colleges-in-india", label: "Colleges in India" },
             { href: "/colleges-in-noida", label: "Colleges in Noida" },
             { href: "/colleges-in-greater-noida", label: "Colleges in Greater Noida" },
             { href: "/career-paths", label: "Career paths" },
@@ -183,34 +203,34 @@ export default function HomePage() {
               { href: "/fms-delhi-cat-cutoff", label: "FMS Delhi CAT cutoff" },
               { href: "/iift-cat-cutoff", label: "IIFT CAT cutoff" },
               { href: "/mdi-gurgaon-pgdm-admission", label: "MDI Gurgaon PGDM admission" },
-              { href: "/admission-guide", label: "Pune admission guide" },
-              { href: "/engineering-colleges-pune", label: "Engineering colleges in Pune" },
-              { href: "/mba-colleges-in-pune", label: "MBA colleges in Pune" },
-              { href: "/medical-colleges-pune", label: "Medical colleges in Pune" },
-              { href: "/law-colleges-pune", label: "Law colleges in Pune" },
-              { href: "/design-colleges-pune", label: "Design colleges in Pune" },
-              { href: "/bba-colleges-pune", label: "BBA colleges in Pune" },
-              { href: "/bca-colleges-pune", label: "BCA colleges in Pune" },
-              { href: "/arts-colleges-pune", label: "Arts colleges in Pune" },
-              { href: "/government-colleges-pune", label: "Government colleges in Pune" },
-              { href: "/naac-a-plus-colleges-pune", label: "NAAC A+ colleges in Pune" },
-              { href: "/colleges-in-pune-with-hostel", label: "Colleges with hostel in Pune" },
-              { href: "/mht-cet-colleges-pune", label: "MHT-CET colleges" },
-              { href: "/jee-main-colleges-pune", label: "JEE Main colleges" },
-              { href: "/neet-colleges-pune", label: "NEET colleges" },
-              { href: "/mba-colleges-in-pune-accepting-cat", label: "MBA colleges accepting CAT" },
-              { href: "/mba-colleges-in-pune-accepting-snap", label: "MBA colleges accepting SNAP" },
-              { href: "/mba-colleges-in-pune-accepting-mh-cet", label: "MBA colleges accepting MAH-CET" },
+              { href: "/admission-guide", label: "Admission guide 2026" },
+              { href: "/colleges/engineering-colleges-in-india", label: "Engineering colleges in India" },
+              { href: "/colleges/mba-colleges-in-india", label: "MBA colleges in India" },
+              { href: "/colleges/medical-colleges-in-india", label: "Medical colleges in India" },
+              { href: "/colleges/law-colleges-in-india", label: "Law colleges in India" },
+              { href: "/colleges/design-colleges-in-india", label: "Design colleges in India" },
+              { href: "/colleges/colleges-in-noida", label: "Colleges in Noida" },
+              { href: "/colleges/colleges-in-greater-noida", label: "Colleges in Greater Noida" },
+              { href: "/colleges/arts-and-science-colleges-in-india", label: "Arts & science colleges in India" },
+              { href: "/colleges/government-colleges-in-india", label: "Government colleges in India" },
               { href: "/mba-colleges-in-delhi-ncr", label: "MBA colleges in Delhi NCR" },
+              { href: "/colleges/colleges-in-pune", label: "Colleges in India" },
+              { href: "/cutoffs/mht-cet", label: "MHT-CET cutoffs" },
+              { href: "/cutoffs/jee", label: "JEE Main cutoffs" },
+              { href: "/cutoffs/neet", label: "NEET cutoffs" },
+              { href: "/colleges/mba-colleges-accepting-cat", label: "MBA colleges accepting CAT" },
+              { href: "/cutoffs/cat", label: "IIM CAT cutoffs 2026" },
+              { href: "/mba-colleges-in-uttar-pradesh", label: "MBA colleges in Uttar Pradesh" },
+              { href: "/mba-colleges-in-lucknow", label: "MBA colleges in Lucknow" },
               { href: "/mba-colleges-noida", label: "MBA colleges in Noida" },
               { href: "/mba-colleges-in-greater-noida", label: "MBA colleges in Greater Noida" },
               { href: "/pgdm-colleges-noida", label: "PGDM colleges in Noida" },
               { href: "/engineering-colleges-noida", label: "Engineering colleges in Noida" },
-              { href: "/mba-colleges-in-uttar-pradesh", label: "MBA colleges in Uttar Pradesh" },
+              { href: "/mba-colleges-in-uttarakhand", label: "MBA colleges in Uttarakhand" },
               { href: "/mba-colleges-in-dehradun", label: "MBA colleges in Dehradun" },
               { href: "/scholarships", label: "Scholarships" },
-              { href: "/pune-college-fees-calculator", label: "Fees calculator" },
-              { href: "/pune-admission-deadline-tracker-2026", label: "Admission deadline tracker" },
+              { href: "/college-fees-calculator", label: "Fees calculator" },
+              { href: "/admission-deadline-tracker-2026", label: "Admission deadline tracker" },
             ]}
           />
         </details>

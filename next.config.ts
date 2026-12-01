@@ -1,3 +1,4 @@
+import puneRedirects from "./src/data/puneRedirects.json"
 import type { NextConfig } from "next";
 import { collegeRedirects } from "./src/data/collegeRedirects"
 import { retiredPages } from "./src/data/retiredPages"
@@ -16,7 +17,23 @@ const withPWA = withPWAInit({
 });
 
 const nextConfig: NextConfig = {
-  turbopack: {},
+  // Shared modules imported by client components contain lazy, server-only database calls:
+  // give browser bundles an empty stand-in for the Node-only MySQL driver
+  turbopack: {
+    resolveAlias: {
+      mysql2: { browser: "./src/lib/db/browser-stub.js" },
+      "mysql2/promise": { browser: "./src/lib/db/browser-stub.js" },
+    },
+  },
+  webpack: (config, { isServer }) => {
+    if (!isServer) {
+      config.resolve = config.resolve ?? {}
+      config.resolve.alias = { ...(config.resolve.alias ?? {}), mysql2: false, "mysql2/promise": false }
+    }
+    return config
+  },
+  // MySQL driver and bcrypt run on the server only; keep them out of the bundle
+  serverExternalPackages: ["mysql2", "bcryptjs"],
   images: {
     formats: ["image/webp", "image/avif"],
     qualities: [75, 85, 90],
@@ -48,56 +65,58 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Pune-only landing pages folded into the pan-India listing pages (src/data/puneRedirects.json)
+      ...puneRedirects,
       // ─── SEO keyword slug aliases → canonical pages ───────────────────────
-      { source: "/engineering-colleges-in-pune", destination: "/engineering-colleges-pune", permanent: true },
+      { source: "/engineering-colleges-in-pune", destination: "/colleges/engineering-colleges-in-pune", permanent: true },
       // NOTE: /mba-colleges-in-pune now has its own page — removed redirect
       // Old BTech slug → new canonical keyword slug
-      { source: "/btech-colleges-pune", destination: "/btech-colleges-in-pune", permanent: true },
-      { source: "/best-btech-colleges-pune", destination: "/best-btech-colleges-in-pune", permanent: true },
-      { source: "/top-btech-colleges-pune", destination: "/top-btech-colleges-in-pune", permanent: true },
-      { source: "/top-engineering-colleges-pune", destination: "/top-btech-colleges-in-pune", permanent: true },
-      { source: "/btech-admission-pune", destination: "/btech-admission-in-pune", permanent: true },
-      { source: "/engineering-admission-pune", destination: "/btech-admission-in-pune", permanent: true },
-      { source: "/btech-fees-pune", destination: "/btech-colleges-in-pune-with-fees", permanent: true },
-      { source: "/engineering-colleges-pune-fees", destination: "/btech-colleges-in-pune-with-fees", permanent: true },
-      { source: "/best-engineering-colleges-pune", destination: "/engineering-colleges-pune", permanent: true },
-      { source: "/best-mba-colleges-pune", destination: "/mba-colleges-pune", permanent: true },
-      { source: "/arts-and-science-colleges-pune", destination: "/arts-colleges-pune", permanent: true },
+      { source: "/btech-colleges-pune", destination: "/colleges/engineering-colleges-in-pune", permanent: true },
+      { source: "/best-btech-colleges-pune", destination: "/colleges/engineering-colleges-in-pune", permanent: true },
+      { source: "/top-btech-colleges-pune", destination: "/colleges/engineering-colleges-in-pune", permanent: true },
+      { source: "/top-engineering-colleges-pune", destination: "/colleges/engineering-colleges-in-pune", permanent: true },
+      { source: "/btech-admission-pune", destination: "/colleges/engineering-colleges-in-pune", permanent: true },
+      { source: "/engineering-admission-pune", destination: "/colleges/engineering-colleges-in-pune", permanent: true },
+      { source: "/btech-fees-pune", destination: "/colleges/engineering-colleges-in-pune", permanent: true },
+      { source: "/engineering-colleges-pune-fees", destination: "/colleges/engineering-colleges-in-pune", permanent: true },
+      { source: "/best-engineering-colleges-pune", destination: "/colleges/engineering-colleges-in-pune", permanent: true },
+      { source: "/best-mba-colleges-pune", destination: "/colleges/mba-colleges-in-pune", permanent: true },
+      { source: "/arts-and-science-colleges-pune", destination: "/colleges/arts-and-science-colleges-in-pune", permanent: true },
       // NOTE: /science-colleges-pune, /commerce-colleges-pune, /bcom-colleges-pune, /bsc-colleges-pune have standalone pages — do NOT redirect
-      { source: "/ba-colleges-pune", destination: "/arts-colleges-pune", permanent: true },
-      { source: "/bsc-computer-science-colleges-pune", destination: "/bsc-it-colleges-pune", permanent: true },
-      { source: "/computer-science-colleges-pune", destination: "/bsc-it-colleges-pune", permanent: true },
+      { source: "/ba-colleges-pune", destination: "/colleges/arts-and-science-colleges-in-pune", permanent: true },
+      { source: "/bsc-computer-science-colleges-pune", destination: "/colleges/science-colleges-in-pune", permanent: true },
+      { source: "/computer-science-colleges-pune", destination: "/colleges/science-colleges-in-pune", permanent: true },
       // CAT city page consolidated (duplicate intent) — 2026-10-04
-      { source: "/cat-colleges-pune", destination: "/mba-colleges-in-pune-accepting-cat", permanent: true },
+      { source: "/cat-colleges-pune", destination: "/colleges/mba-colleges-in-pune", permanent: true },
       // Architecture aliases
-      { source: "/architecture-college-pune", destination: "/architecture-colleges-pune", permanent: true },
-      { source: "/b-arch-colleges-pune", destination: "/architecture-colleges-pune", permanent: true },
-      { source: "/arch-colleges-pune", destination: "/architecture-colleges-pune", permanent: true },
+      { source: "/architecture-college-pune", destination: "/colleges/architecture-colleges-in-pune", permanent: true },
+      { source: "/b-arch-colleges-pune", destination: "/colleges/architecture-colleges-in-pune", permanent: true },
+      { source: "/arch-colleges-pune", destination: "/colleges/architecture-colleges-in-pune", permanent: true },
       // BBA aliases
-      { source: "/bba-college-pune", destination: "/bba-colleges-pune", permanent: true },
-      { source: "/bachelor-business-administration-pune", destination: "/bba-colleges-pune", permanent: true },
+      { source: "/bba-college-pune", destination: "/colleges/colleges-in-pune", permanent: true },
+      { source: "/bachelor-business-administration-pune", destination: "/colleges/colleges-in-pune", permanent: true },
       // Hostel aliases
-      { source: "/pune-colleges-with-hostel", destination: "/colleges-in-pune-with-hostel", permanent: true },
-      { source: "/engineering-colleges-pune-hostel", destination: "/colleges-in-pune-with-hostel", permanent: true },
-      { source: "/pharmacy-colleges-in-pune", destination: "/pharmacy-colleges-pune", permanent: true },
-      { source: "/bpharm-colleges-pune", destination: "/pharmacy-colleges-pune", permanent: true },
-      { source: "/government-college-pune", destination: "/government-colleges-pune", permanent: true },
-      { source: "/govt-colleges-pune", destination: "/government-colleges-pune", permanent: true },
+      { source: "/pune-colleges-with-hostel", destination: "/colleges/colleges-in-pune", permanent: true },
+      { source: "/engineering-colleges-pune-hostel", destination: "/colleges/colleges-in-pune", permanent: true },
+      { source: "/pharmacy-colleges-in-pune", destination: "/colleges/pharmacy-colleges-in-pune", permanent: true },
+      { source: "/bpharm-colleges-pune", destination: "/colleges/pharmacy-colleges-in-pune", permanent: true },
+      { source: "/government-college-pune", destination: "/colleges/government-colleges-in-pune", permanent: true },
+      { source: "/govt-colleges-pune", destination: "/colleges/government-colleges-in-pune", permanent: true },
       { source: "/admissions", destination: "/counselling", permanent: true },
       { source: "/admission", destination: "/counselling", permanent: true },
       { source: "/contact", destination: "/counselling", permanent: true },
 
       // ─── /colleges-in-pune/[slug] virtual pages → correct destinations ────
       { source: "/colleges-in-pune/deemed-colleges-pune", destination: "/colleges?type=Deemed", permanent: true },
-      { source: "/colleges-in-pune/snap-colleges-pune", destination: "/mba-colleges-pune", permanent: true },
-      { source: "/colleges-in-pune/cat-colleges-pune", destination: "/mba-colleges-pune", permanent: true },
-      { source: "/colleges-in-pune/set-colleges-pune", destination: "/mba-colleges-pune", permanent: true },
-      { source: "/colleges-in-pune/mat-colleges-pune", destination: "/mba-colleges-pune", permanent: true },
-      { source: "/colleges-in-pune/cmat-colleges-pune", destination: "/mba-colleges-pune", permanent: true },
-      { source: "/colleges-in-pune/neet-ug-colleges-pune", destination: "/medical-colleges-pune", permanent: true },
-      { source: "/colleges-in-pune/neet-pg-colleges-pune", destination: "/medical-colleges-pune", permanent: true },
-      { source: "/colleges-in-pune/jee-main-colleges-pune", destination: "/engineering-colleges-pune", permanent: true },
-      { source: "/colleges-in-pune/mht-cet-colleges-pune", destination: "/engineering-colleges-pune", permanent: true },
+      { source: "/colleges-in-pune/snap-colleges-pune", destination: "/colleges/mba-colleges-in-pune", permanent: true },
+      { source: "/colleges-in-pune/cat-colleges-pune", destination: "/colleges/mba-colleges-in-pune", permanent: true },
+      { source: "/colleges-in-pune/set-colleges-pune", destination: "/colleges/mba-colleges-in-pune", permanent: true },
+      { source: "/colleges-in-pune/mat-colleges-pune", destination: "/colleges/mba-colleges-in-pune", permanent: true },
+      { source: "/colleges-in-pune/cmat-colleges-pune", destination: "/colleges/mba-colleges-in-pune", permanent: true },
+      { source: "/colleges-in-pune/neet-ug-colleges-pune", destination: "/colleges/medical-colleges-in-pune", permanent: true },
+      { source: "/colleges-in-pune/neet-pg-colleges-pune", destination: "/colleges/medical-colleges-in-pune", permanent: true },
+      { source: "/colleges-in-pune/jee-main-colleges-pune", destination: "/colleges/engineering-colleges-in-pune", permanent: true },
+      { source: "/colleges-in-pune/mht-cet-colleges-pune", destination: "/colleges/engineering-colleges-in-pune", permanent: true },
       { source: "/colleges-in-pune/arts---science-colleges-pune", destination: "/colleges?stream=Arts+%26+Science", permanent: true },
       { source: "/colleges-in-pune/arts-and-science-colleges-pune", destination: "/colleges?stream=Arts+%26+Science", permanent: true },
       { source: "/colleges-in-pune/class----merit-colleges-pune", destination: "/colleges", permanent: true },
@@ -138,8 +157,8 @@ const nextConfig: NextConfig = {
       // IIMM (no page exists → fallback)
       { source: "/colleges/iimm-pune-indian-institute-materials-management", destination: "/colleges/pumba-pune-university-mba", permanent: true },
       { source: "/colleges/iimm-pune-indian-institute-management-commerce", destination: "/colleges/pumba-pune-university-mba", permanent: true },
-      { source: "/colleges/iimm-pune", destination: "/mba-colleges-pune", permanent: true },
-      { source: "/colleges/iimc-pune-indian-institute", destination: "/mba-colleges-pune", permanent: true },
+      { source: "/colleges/iimm-pune", destination: "/colleges/mba-colleges-in-pune", permanent: true },
+      { source: "/colleges/iimc-pune-indian-institute", destination: "/colleges/mba-colleges-in-pune", permanent: true },
       // SCIT
       { source: "/colleges/scit-symbiosis-centre-information-technology-pune", destination: "/colleges/siib-symbiosis-institute-of-international-business-pune", permanent: true },
       { source: "/colleges/scit-pune", destination: "/colleges/siib-symbiosis-institute-of-international-business-pune", permanent: true },
@@ -147,14 +166,14 @@ const nextConfig: NextConfig = {
       { source: "/colleges/bharati-vidyapeeth-institute-pune", destination: "/colleges/bharati-vidyapeeth-college-engineering-pune", permanent: true },
       // BATU School
       // /colleges-in-pune/* topic pages that duplicate a standalone page
-      { source: "/colleges-in-pune/cat-mba-colleges-pune", destination: "/mba-colleges-in-pune-accepting-cat", permanent: true },
-      { source: "/colleges-in-pune/colleges-in-kothrud-pune", destination: "/colleges-kothrud-pune", permanent: true },
-      { source: "/colleges-in-pune/colleges-in-hinjewadi-pune", destination: "/colleges-hinjewadi-pune", permanent: true },
-      { source: "/colleges-in-pune/colleges-in-hadapsar-pune", destination: "/colleges-hadapsar-pune", permanent: true },
-      { source: "/colleges-in-pune/hostel-facility-colleges-pune", destination: "/colleges-in-pune-with-hostel", permanent: true },
-      { source: "/colleges-in-pune/mba-finance-colleges-pune", destination: "/mba-colleges-in-pune-for-finance", permanent: true },
-      { source: "/colleges-in-pune/mba-marketing-colleges-pune", destination: "/mba-colleges-in-pune-for-marketing", permanent: true },
-      { source: "/colleges-in-pune/btech-computer-science-colleges-pune", destination: "/computer-engineering-colleges-pune", permanent: true },
+      { source: "/colleges-in-pune/cat-mba-colleges-pune", destination: "/colleges/mba-colleges-in-pune", permanent: true },
+      { source: "/colleges-in-pune/colleges-in-kothrud-pune", destination: "/colleges/colleges-in-pune", permanent: true },
+      { source: "/colleges-in-pune/colleges-in-hinjewadi-pune", destination: "/colleges/colleges-in-pune", permanent: true },
+      { source: "/colleges-in-pune/colleges-in-hadapsar-pune", destination: "/colleges/colleges-in-pune", permanent: true },
+      { source: "/colleges-in-pune/hostel-facility-colleges-pune", destination: "/colleges/colleges-in-pune", permanent: true },
+      { source: "/colleges-in-pune/mba-finance-colleges-pune", destination: "/colleges/mba-colleges-in-pune", permanent: true },
+      { source: "/colleges-in-pune/mba-marketing-colleges-pune", destination: "/colleges/mba-colleges-in-pune", permanent: true },
+      { source: "/colleges-in-pune/btech-computer-science-colleges-pune", destination: "/colleges/engineering-colleges-in-pune", permanent: true },
       // Comparison URLs that used a wrong SIBM slug (never resolved)
       { source: "/compare/mit-wpu-mit-world-peace-university-vs-symbiosis-institute-of-business-management-sibm", destination: "/compare/mit-wpu-mit-world-peace-university-vs-sibm-symbiosis-institute-business-management-pune", permanent: true },
       { source: "/compare/symbiosis-institute-of-business-management-sibm-vs-mit-wpu-mit-world-peace-university", destination: "/compare/mit-wpu-mit-world-peace-university-vs-sibm-symbiosis-institute-business-management-pune", permanent: true },
@@ -169,19 +188,17 @@ const nextConfig: NextConfig = {
       // Same intent as /mba-colleges-noida; the old page had unsourced fees and packages
       { source: "/mba-in-noida", destination: "/mba-colleges-noida", permanent: true },
       // Same pair already has a standalone page; avoid two near-identical comparisons
-      { source: "/compare/coep-college-of-engineering-pune-vs-pict-pune-institute-of-computer-technology", destination: "/coep-vs-pict-pune", permanent: true },
+      { source: "/compare/coep-college-of-engineering-pune-vs-pict-pune-institute-of-computer-technology", destination: "/compare", permanent: true },
       { source: "/colleges/pccoe-pimpri-chinchwad-college-of-engineering/:path*", destination: "/colleges?search=pccoe", permanent: true },
-      // Breadcrumb level that never had a page
-      { source: "/cutoffs/:exam(cat|jee|mht-cet|neet|snap|xat|cmat|mat|gmat)", destination: "/cutoffs", permanent: true },
       // /city/pune/[stream] duplicates the stream landing pages and is not linked anywhere
-      { source: "/city/pune/engineering", destination: "/engineering-colleges-pune", permanent: true },
-      { source: "/city/pune/mba", destination: "/mba-colleges-pune", permanent: true },
-      { source: "/city/pune/management", destination: "/mba-colleges-pune", permanent: true },
-      { source: "/city/pune/medical", destination: "/medical-colleges-pune", permanent: true },
-      { source: "/city/pune/law", destination: "/law-colleges-pune", permanent: true },
-      { source: "/city/pune/commerce", destination: "/commerce-colleges-pune", permanent: true },
-      { source: "/city/pune/arts-science", destination: "/arts-colleges-pune", permanent: true },
-      { source: "/city/pune/architecture", destination: "/architecture-colleges-pune", permanent: true },
+      { source: "/city/pune/engineering", destination: "/colleges/engineering-colleges-in-pune", permanent: true },
+      { source: "/city/pune/mba", destination: "/colleges/mba-colleges-in-pune", permanent: true },
+      { source: "/city/pune/management", destination: "/colleges/mba-colleges-in-pune", permanent: true },
+      { source: "/city/pune/medical", destination: "/colleges/medical-colleges-in-pune", permanent: true },
+      { source: "/city/pune/law", destination: "/colleges/law-colleges-in-pune", permanent: true },
+      { source: "/city/pune/commerce", destination: "/colleges/commerce-colleges-in-pune", permanent: true },
+      { source: "/city/pune/arts-science", destination: "/colleges/arts-and-science-colleges-in-pune", permanent: true },
+      { source: "/city/pune/architecture", destination: "/colleges/architecture-colleges-in-pune", permanent: true },
     ]
   },
   async headers() {

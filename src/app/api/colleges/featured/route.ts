@@ -1,7 +1,13 @@
 import { scrubCollege, scrubDetails } from "@/lib/verified"
 import { NextResponse } from 'next/server'
-import { createAdminClient } from '@/lib/supabase/admin'
-import { colleges as staticColleges } from '@/data/colleges'
+import { createAdminClient } from '@/lib/db/client'
+import { colleges as puneColleges } from '@/data/colleges'
+import { noidaColleges } from '@/data/noidaColleges'
+
+// Built-in colleges from every region, interleaved so no single city dominates the homepage
+const byRank = <T extends { nirfRank: number | null }>(l: T[]) => [...l].sort((a, b) => (a.nirfRank ?? 999) - (b.nirfRank ?? 999))
+const A = byRank(noidaColleges), B = byRank(puneColleges)
+const staticColleges = Array.from({ length: Math.max(A.length, B.length) }, (_, i) => [A[i], B[i]]).flat().filter(Boolean) as typeof puneColleges
 import type { College } from '@/types'
 
 export const revalidate = 60  // re-check every 60s

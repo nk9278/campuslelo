@@ -8,6 +8,7 @@ import AcceptanceMatrix, { type MatrixRow, type MatrixExam } from "@/components/
 import MbaLeadForm from "@/components/leads/MbaLeadForm"
 import RelatedMbaSearches from "@/components/mba/RelatedMbaSearches"
 import { programAdmissions } from "@/data/mba/programAdmissions"
+import { ToolHeader, MoreTools, TOOL_CONTAINER } from "@/components/tools/ToolLayout"
 import { mbaExams } from "@/data/mba/exams"
 
 export const revalidate = 3600
@@ -67,20 +68,14 @@ export default function MbaExamAcceptancePage() {
       }) }} />
 
       <div className="min-h-screen bg-[#F6F8FB]">
-        <div className="bg-[#012858] text-white">
-          <div className="mx-auto max-w-6xl px-4 py-10 md:py-14">
-            <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-blue-200">
-              <Link href="/" className="hover:text-white">Home</Link><span>›</span>
-              <Link href="/mba" className="hover:text-white">MBA & PGDM</Link><span>›</span>
-              <span className="text-white">Exam acceptance</span>
-            </nav>
-            <h1 className="mb-3 text-3xl font-bold md:text-4xl">Which MBA colleges accept your exam?</h1>
-            <p className="max-w-3xl text-blue-100">One table, every verified programme, each row linked to the institute's own page.</p>
-            <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs text-blue-50 ring-1 ring-white/20"><ShieldCheck className="h-4 w-4" aria-hidden="true" /> {rows.length} programmes verified. Latest check {latest}.</p>
-          </div>
-        </div>
 
-        <div className="mx-auto max-w-6xl space-y-6 px-4 py-8">
+        <div className={`${TOOL_CONTAINER} space-y-6 py-8`}>
+          <ToolHeader
+            title={"Which MBA colleges accept your exam?"}
+            intro={"One table, every verified programme, each row linked to the institute's own page."}
+            crumbs={[{"label":"MBA & PGDM","href":"/mba"},{"label":"Exam acceptance"}]}
+            badge={<>{rows.length} programmes verified. Latest check {latest}.</>}
+          />
           <QuickAnswer text={QUICK} />
           <AcceptanceMatrix rows={rows} exams={exams} cities={cities} />
 
@@ -104,6 +99,7 @@ export default function MbaExamAcceptancePage() {
           <div className="max-w-xl">
             <MbaLeadForm exam="CAT" city="Delhi NCR" placement="exam-acceptance" heading="Not sure which exam to take?" subheading="A counsellor can match your stream, budget and city to the exams that open the most options." />
           </div>
+          <MoreTools current={PATH} />
         </div>
       </div>
       <RelatedMbaSearches path={PATH} />

@@ -129,9 +129,9 @@ export const bestPages: BestPageDef[] = [
     path: "/best-mba-colleges-in-maharashtra", title: "Best MBA Colleges in Maharashtra 2026: NIRF + Exams",
     description: "Maharashtra's management institutes in the NIRF 2025 ranking: IIM Mumbai, SIBM Pune, SPJIMR, NMIMS and more, with the admission routes we verified for Pune.",
     h1: "Best MBA Colleges in Maharashtra (NIRF 2025)", place: "Maharashtra", match: state("Maharashtra"),
-    admissionsPage: { href: "/mba-colleges-pune", label: "MBA colleges in Pune" }, leadCity: "Delhi NCR",
+    admissionsPage: { href: "/colleges/mba-colleges-in-pune", label: "MBA colleges in Pune" }, leadCity: "Delhi NCR",
     keywords: ["best mba colleges in maharashtra", "best mba colleges in mumbai", "top mba colleges in pune", "mba colleges in maharashtra nirf", "sibm pune nirf rank"],
-    related: ["/mba-colleges-in-pune", "/top-10-mba-colleges-in-pune", "/mba-cutoff-pune", "/mba-cutoff-mumbai", "/best-mba-colleges-in-india"],
+    related: ["/colleges/mba-colleges-in-pune", "/colleges/mba-colleges-in-pune", "/cutoffs/cat", "/mba-cutoff-mumbai", "/best-mba-colleges-in-india"],
   },
   {
     path: "/best-mba-colleges-in-karnataka", title: "Best MBA Colleges in Karnataka 2026: NIRF Ranked",

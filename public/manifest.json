@@ -1,7 +1,7 @@
 {
-  "name": "CampusLelo — Find Your College in Pune",
+  "name": "CampusLelo: Colleges Across India",
   "short_name": "CampusLelo",
-  "description": "AI-powered college discovery for Pune. Compare engineering, MBA, medical & arts colleges by fees, placements, cutoffs & NAAC grade.",
+  "description": "Compare colleges, courses, entrance exams and cutoffs across India, each figure with its source.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
@@ -39,8 +39,8 @@
     {
       "name": "Engineering Colleges",
       "short_name": "Engineering",
-      "description": "Browse top engineering colleges in Pune",
-      "url": "/engineering-colleges-pune",
+      "description": "Engineering colleges across India",
+      "url": "/colleges/engineering-colleges-in-india",
       "icons": [
         {
           "src": "/icons/icon-192.png",
@@ -51,8 +51,8 @@
     {
       "name": "MBA Colleges",
       "short_name": "MBA",
-      "description": "Browse top MBA colleges in Pune",
-      "url": "/mba-colleges-pune",
+      "description": "MBA colleges across India",
+      "url": "/colleges/mba-colleges-in-india",
       "icons": [
         {
           "src": "/icons/icon-192.png",

@@ -1,5 +1,5 @@
 // More institute fee guides (FORE and BIMTECH, 2027-29). Figures are copied from each institute's own admissions page,
-// read on 3 Nov 2026. Seeded into Supabase by /api/cron/seed-guides; edit them in the admin Blogs panel afterwards.
+// read on 3 Nov 2026. Seeded into the database by /api/cron/seed-guides; edit them in the admin Blogs panel afterwards.
 
 const CTA = `<div class="cta"><p><strong>Comparing FORE, BIMTECH and other NCR offers?</strong> <a href="/mba-admission-in-delhi#lead-form">Get a free Delhi NCR MBA/PGDM shortlist</a>. A counsellor matches your score and budget to institutes and deadlines. Free, no obligation.</p></div>`
 

@@ -1,7 +1,7 @@
 /**
  * db.ts — CampusLelo data layer
  *
- * Read operations  → Supabase first, static fallback
+ * Read operations  → Database first, static fallback
  * Write operations → Supabase (leads, enquiries, bookings) + email notification
  */
 
@@ -24,7 +24,7 @@ export async function insertLead(
 
   // 1. Write to Supabase
   try {
-    const { createAdminClient } = await import('@/lib/supabase/admin')
+    const { createAdminClient } = await import('@/lib/db/client')
     const admin = createAdminClient()
     const { data: row, error } = await admin
       .from('leads')
@@ -65,7 +65,7 @@ export async function getAllLeads(filters?: {
   search?: string; page?: number; limit?: number
 }): Promise<{ leads: Lead[]; total: number; page: number; totalPages: number }> {
   try {
-    const { createAdminClient } = await import('@/lib/supabase/admin')
+    const { createAdminClient } = await import('@/lib/db/client')
     const admin = createAdminClient()
     const page  = filters?.page  ?? 1
     const limit = filters?.limit ?? 100
@@ -108,7 +108,7 @@ export async function updateLeadStatus(
 ): Promise<void> {
   if (!id) return
   try {
-    const { createAdminClient } = await import('@/lib/supabase/admin')
+    const { createAdminClient } = await import('@/lib/db/client')
     const admin = createAdminClient()
     const update: Record<string, string> = {}
     if (status) update.status = status
@@ -122,7 +122,7 @@ export async function updateLeadStatus(
 
 export async function getLeadsStats(): Promise<AdminStats> {
   try {
-    const { createAdminClient } = await import('@/lib/supabase/admin')
+    const { createAdminClient } = await import('@/lib/db/client')
     const admin = createAdminClient()
 
     const now   = new Date()
@@ -188,7 +188,7 @@ export async function getLeadsStats(): Promise<AdminStats> {
 
 export async function exportLeadsCSV(): Promise<string> {
   try {
-    const { createAdminClient } = await import('@/lib/supabase/admin')
+    const { createAdminClient } = await import('@/lib/db/client')
     const admin = createAdminClient()
     const { data, error } = await admin
       .from('leads')
@@ -221,7 +221,7 @@ export async function insertEnquiry(
   let id = crypto.randomUUID()
 
   try {
-    const { createAdminClient } = await import('@/lib/supabase/admin')
+    const { createAdminClient } = await import('@/lib/db/client')
     const admin = createAdminClient()
     const { data: row, error } = await admin
       .from('leads')
@@ -251,7 +251,7 @@ export async function insertEnquiry(
 
 export async function getAllEnquiries(): Promise<Enquiry[]> {
   try {
-    const { createAdminClient } = await import('@/lib/supabase/admin')
+    const { createAdminClient } = await import('@/lib/db/client')
     const admin = createAdminClient()
     const { data, error } = await admin
       .from('leads')
@@ -277,7 +277,7 @@ export async function insertBooking(
   let id = crypto.randomUUID()
 
   try {
-    const { createAdminClient } = await import('@/lib/supabase/admin')
+    const { createAdminClient } = await import('@/lib/db/client')
     const admin = createAdminClient()
     const { data: row, error } = await admin
       .from('leads')
@@ -369,6 +369,28 @@ export interface CollegeDetails {
   faculty_count?: number
   student_faculty_ratio?: string
   faqs?: { q: string; a: string }[]
+  // ── Long-form page content (saved by admin, normalised in colleges/[slug]/page.tsx)
+  accreditations?: string[]
+  brochure_url?: string
+  apply_url?: string
+  updated_on?: string
+  updated_by?: string
+  reviewed_by?: string
+  latest_updates?: { date: string; text: string }[]
+  highlights_table?: { label: string; value: string }[]
+  info_content?: string
+  courses_content?: string
+  admission_content?: string
+  cutoff_content?: string
+  placement_highlights?: { label: string; value: string }[]
+  placement_content?: string
+  infrastructure_content?: string
+  rankings_content?: string
+  online_programs?: import("@/lib/collegeContent").OnlineProgramRow[]
+  online_approvals?: string[]
+  online_url?: string
+  online_page?: string
+  online_content?: string
 }
 
 export interface DBCollege {
@@ -469,9 +491,9 @@ export async function getAllColleges(filters?: {
   page?: number
   limit?: number
 }): Promise<{ colleges: DBCollege[]; total: number; page: number; totalPages: number }> {
-  // Try Supabase first
+  // Try Database first
   try {
-    const { createAdminClient } = await import('@/lib/supabase/admin')
+    const { createAdminClient } = await import('@/lib/db/client')
     const admin = createAdminClient()
     const statusFilter = filters?.status ?? 'published'
     const page  = filters?.page  ?? 1
@@ -562,7 +584,7 @@ export async function getAllColleges(filters?: {
 
 export async function getCollegeById(id: number): Promise<DBCollege | null> {
   try {
-    const { createAdminClient } = await import('@/lib/supabase/admin')
+    const { createAdminClient } = await import('@/lib/db/client')
     const admin = createAdminClient()
     const { data } = await admin.from('colleges').select('*').eq('id', id).single()
     if (data) return supabaseRowToDBCollege(data as Record<string, unknown>)
@@ -573,9 +595,9 @@ export async function getCollegeById(id: number): Promise<DBCollege | null> {
 }
 
 export async function getCollegeBySlug(slug: string): Promise<DBCollege | null> {
-  // Try Supabase first — returns draft/published (public page checks status itself)
+  // Try Database first — returns draft/published (public page checks status itself)
   try {
-    const { createAdminClient } = await import('@/lib/supabase/admin')
+    const { createAdminClient } = await import('@/lib/db/client')
     const admin = createAdminClient()
     const { data } = await admin
       .from('colleges')
@@ -600,7 +622,7 @@ export async function getCollegesStats(): Promise<{
   total: number; published: number; draft: number
 }> {
   try {
-    const { createAdminClient } = await import('@/lib/supabase/admin')
+    const { createAdminClient } = await import('@/lib/db/client')
     const admin = createAdminClient()
     const [
       { count: total },
@@ -679,7 +701,7 @@ export async function getAllBlogs(filters?: {
   // code (src/data/blogs.ts) so adding a database post never hides the rest. A database post wins on a shared slug.
   let dbList: DBBlog[] = []
   try {
-    const { createAdminClient } = await import('@/lib/supabase/admin')
+    const { createAdminClient } = await import('@/lib/db/client')
     const admin = createAdminClient()
     const { data, error } = await admin
       .from('blogs')
@@ -737,7 +759,7 @@ export async function getAllBlogs(filters?: {
 export async function getBlogById(id: string | number): Promise<DBBlog | null> {
   // Try Supabase direct lookup first
   try {
-    const { createAdminClient } = await import('@/lib/supabase/admin')
+    const { createAdminClient } = await import('@/lib/db/client')
     const admin = createAdminClient()
     const { data } = await admin
       .from('blogs')
@@ -761,7 +783,7 @@ export async function getBlogById(id: string | number): Promise<DBBlog | null> {
 export async function getBlogBySlug(slug: string): Promise<DBBlog | null> {
   // Try Supabase direct slug lookup — no limit, no pagination
   try {
-    const { createAdminClient } = await import('@/lib/supabase/admin')
+    const { createAdminClient } = await import('@/lib/db/client')
     const admin = createAdminClient()
     const { data } = await admin
       .from('blogs')

@@ -126,14 +126,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // noindex until profiles are verified real alumni (with consent) — E-E-A-T risk
   return { ...genMeta({
     title: `${name}: ${course} at ${college} | CampusLelo Alumni`,
-    description: `${name} graduated from ${college} with ${course} (${alumni.year}). Now at ${alumni.company}. Read highlights and connect with verified Pune alumni.`,
+    description: `${name} graduated from ${college} with ${course} (${alumni.year}). Now at ${alumni.company}. Read highlights and connect with verified alumni.`,
     path: `/alumni/${slug}`,
     keywords: [
       `${college} alumni`,
       `${college} placement`,
-      `${college} ${course}`,
-      "pune college alumni",
-    ],
+      `${college} ${course}`],
   }), robots: { index: false, follow: true } }
 }
 

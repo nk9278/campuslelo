@@ -110,8 +110,8 @@ export default function BestMbaPage({ path }: { path: string }) {
     "/mba-colleges-in-delhi-ncr": "MBA colleges in Delhi NCR", "/mba-cutoff-delhi-ncr": "MBA cut-offs in Delhi NCR", "/fms-delhi-cat-cutoff": "FMS Delhi CAT cut-off", "/iift-cat-cutoff": "IIFT CAT cut-off",
     "/pgdm-colleges-noida": "PGDM colleges in Noida", "/mba-colleges-in-delhi-ncr-without-cat": "MBA in Delhi NCR without CAT", "/mba-colleges-in-lucknow": "MBA colleges in Lucknow", "/mba-colleges-in-ghaziabad": "MBA colleges in Ghaziabad",
     "/uptac-mba-counselling": "UPTAC MBA counselling", "/mba-cutoff-uttar-pradesh": "MBA cut-offs in Uttar Pradesh", "/mba-colleges-in-dehradun": "MBA colleges in Dehradun", "/mba-cutoff-uttarakhand": "MBA cut-offs in Uttarakhand",
-    "/mdi-gurgaon-pgdm-admission": "MDI Gurgaon PGDM admission", "/mba-colleges-in-pune": "MBA colleges in Pune", "/top-10-mba-colleges-in-pune": "Top 10 MBA colleges in Pune", "/mba-cutoff-pune": "MBA cut-offs in Pune",
-    "/mba-cutoff-mumbai": "MBA cut-offs in Mumbai", "/mba-exam-acceptance": "Which exam works where", "/mba-exam-calendar": "MBA exam calendar", "/mba-vs-pgdm": "MBA vs PGDM explained", "/mba-colleges-pune": "MBA colleges in Pune",
+    "/mdi-gurgaon-pgdm-admission": "MDI Gurgaon PGDM admission", "/colleges/mba-colleges-in-india": "MBA colleges in India", "/cutoffs/cat": "CAT cutoffs 2026",
+    "/mba-cutoff-mumbai": "MBA cut-offs in Mumbai", "/mba-exam-acceptance": "Which exam works where", "/mba-exam-calendar": "MBA exam calendar", "/mba-vs-pgdm": "MBA vs PGDM explained",
   } as Record<string, string>)[href] ?? (href.startsWith("/mba-admission/") ? `${INSTITUTE_SHORT[href.split("/")[2]] ?? href} admission` : href)
 
   return (

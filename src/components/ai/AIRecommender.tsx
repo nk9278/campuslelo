@@ -1,315 +1,265 @@
 "use client"
 import { collegeHref } from "@/lib/collegeHref"
 import { useEffect, useState } from "react"
-import { Sparkles, Loader2, TrendingUp, IndianRupee, MapPin, ChevronRight, Brain } from "lucide-react"
 import Link from "next/link"
-import { cn, formatCurrency } from "@/lib/utils"
+import {
+  Sparkles, Loader2, IndianRupee, Brain, Cpu, Briefcase, Stethoscope, BarChart3, Palette, Monitor,
+  CheckCircle2, Target, ShieldCheck, RotateCcw, ArrowRight, Lightbulb,
+} from "lucide-react"
+import { cn } from "@/lib/utils"
 import { RecommendedCollege } from "@/types"
 
-const STREAMS = ["Engineering", "MBA/Management", "Medical (MBBS)", "Commerce/BBA", "Arts/Humanities", "BCA/BSc IT"]
-const EXAM_TYPES = ["MHT-CET", "JEE Main/Advanced", "NEET", "CAT", "SNAP", "MAT/CMAT", "Class 12 Merit"]
-
-interface FormData {
-  stream: string
-  budget: number
-  careerGoal: string
-  examType: string
-  examScore: string
-  preferences: string[]
-}
-
-interface AIResult {
-  colleges: RecommendedCollege[]
-  reasoning: string
-}
-
+const STREAMS: { value: string; label: string; icon: React.ElementType }[] = [
+  { value: "Engineering", label: "Engineering", icon: Cpu },
+  { value: "MBA/Management", label: "MBA / Management", icon: Briefcase },
+  { value: "Medical (MBBS)", label: "Medical (MBBS)", icon: Stethoscope },
+  { value: "Commerce/BBA", label: "Commerce / BBA", icon: BarChart3 },
+  { value: "Arts/Humanities", label: "Arts / Humanities", icon: Palette },
+  { value: "BCA/BSc IT", label: "BCA / B.Sc IT", icon: Monitor },
+]
+const EXAM_TYPES = ["JEE Main/Advanced", "MHT-CET", "KCET", "UPTAC / AKTU", "NEET", "CAT", "XAT", "SNAP", "MAT/CMAT", "CUET", "CLAT", "Class 12 Merit"]
 const PREFERENCES = ["Hostel", "Government College", "Strong Placements", "Research Focus", "Low Fees", "Near City"]
+const BUDGETS = [
+  { label: "Under ₹1L", value: 100000 },
+  { label: "₹1–3L", value: 300000 },
+  { label: "₹3–6L", value: 600000 },
+  { label: "₹6–10L", value: 1000000 },
+  { label: "₹10L+", value: 1500000 },
+]
+
+interface FormData { stream: string; budget: number; careerGoal: string; examType: string; examScore: string; preferences: string[] }
+interface AIResult { colleges: RecommendedCollege[]; reasoning: string }
+
+const lakh = (n: number) => (n === 0 ? "Free / scholarship" : `₹${(n / 100000).toFixed(n % 100000 ? 1 : 0)}L/yr`)
+
+function StepLabel({ n, title, hint }: { n: number; title: string; hint?: string }) {
+  return (
+    <div className="mb-3 flex items-center gap-2.5">
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#012858] text-xs font-black text-white">{n}</span>
+      <p className="text-sm font-extrabold text-gray-900">{title}{hint && <span className="ml-1.5 text-xs font-medium text-gray-400">{hint}</span>}</p>
+    </div>
+  )
+}
+
+/** Match score as a ring */
+function Ring({ value }: { value: number }) {
+  const v = Math.max(0, Math.min(100, value || 0))
+  return (
+    <div className="relative h-14 w-14 shrink-0" aria-label={`${v}% match`}>
+      <svg viewBox="0 0 36 36" className="h-14 w-14 -rotate-90">
+        <circle cx="18" cy="18" r="15.5" fill="none" stroke="#E5E9F0" strokeWidth="3.5" />
+        <circle cx="18" cy="18" r="15.5" fill="none" stroke="#E0170F" strokeWidth="3.5" strokeLinecap="round" strokeDasharray={`${(v / 100) * 97.4} 97.4`} />
+      </svg>
+      <span className="absolute inset-0 flex items-center justify-center text-xs font-black text-[#012858]">{v}%</span>
+    </div>
+  )
+}
 
 export default function AIRecommender() {
-  const [form, setForm] = useState<FormData>({
-    stream: "",
-    budget: 200000,
-    careerGoal: "",
-    examType: "",
-    examScore: "",
-    preferences: [],
-  })
+  const [form, setForm] = useState<FormData>({ stream: "", budget: 300000, careerGoal: "", examType: "", examScore: "", preferences: [] })
   const [result, setResult] = useState<AIResult | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
-  const [step, setStep] = useState(1)
 
   // Prefill from the homepage finder: /ai-finder?stream=&exam=&score=&budget=
-  // (read in an effect so the page stays statically rendered — no Suspense needed)
   useEffect(() => {
     const p = new URLSearchParams(window.location.search)
     const stream = p.get("stream"), exam = p.get("exam"), score = p.get("score"), budget = Number(p.get("budget"))
     setForm((prev) => ({
       ...prev,
-      ...(stream && STREAMS.includes(stream) ? { stream } : {}),
+      ...(stream && STREAMS.some((s) => s.value === stream) ? { stream } : {}),
       ...(exam && EXAM_TYPES.includes(exam) ? { examType: exam } : {}),
       ...(score ? { examScore: score.slice(0, 30) } : {}),
       ...(budget >= 50000 && budget <= 2500000 ? { budget } : {}),
     }))
   }, [])
 
-  const togglePref = (pref: string) => {
-    setForm((prev) => ({
-      ...prev,
-      preferences: prev.preferences.includes(pref)
-        ? prev.preferences.filter((p) => p !== pref)
-        : [...prev.preferences, pref],
-    }))
-  }
+  const set = <K extends keyof FormData>(k: K, v: FormData[K]) => setForm((p) => ({ ...p, [k]: v }))
+  const togglePref = (pref: string) => set("preferences", form.preferences.includes(pref) ? form.preferences.filter((p) => p !== pref) : [...form.preferences, pref])
+  const done = [!!form.stream, true, !!form.examType, !!(form.careerGoal || form.preferences.length)].filter(Boolean).length
 
   const handleSubmit = async () => {
-    if (!form.stream || !form.examType) {
-      setError("Please select stream and exam type")
-      return
-    }
-    setLoading(true)
-    setError("")
+    if (!form.stream || !form.examType) { setError("Please choose what you want to study and your entrance exam."); return }
+    setLoading(true); setError("")
     try {
       const res = await fetch("/api/ai-recommend", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          stream: form.stream,
-          budget: form.budget.toString(),
-          careerGoal: form.careerGoal,
-          examType: form.examType,
-          examScore: form.examScore,
-          preferences: form.preferences,
-        }),
+        body: JSON.stringify({ ...form, budget: form.budget.toString() }),
       })
       if (!res.ok) throw new Error("API error")
-      const data = await res.json()
-      setResult(data)
+      setResult(await res.json())
+      window.scrollTo({ top: 0, behavior: "smooth" })
     } catch {
-      setError("Something went wrong. Please try again.")
+      setError("Something went wrong. Please try again in a moment.")
     } finally {
       setLoading(false)
     }
   }
 
-  return (
-    <section className="bg-gradient-to-br from-[#011B40] to-[#024692] rounded-3xl p-8 lg:p-12">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 bg-orange-500/20 text-orange-300 text-sm font-medium px-4 py-2 rounded-full mb-4">
-            <Brain className="w-4 h-4" />
-            AI-Powered Recommendations
+  // ── Results ────────────────────────────────────────────────────────────────
+  if (result) {
+    return (
+      <section className="space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-200">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#C90D11]">Your AI matches</p>
+            <h2 className="text-xl font-extrabold text-[#012858]">{result.colleges.length} colleges for {form.stream}</h2>
+            <p className="mt-0.5 text-xs text-gray-500">{form.examType}{form.examScore && ` · ${form.examScore}`} · budget {lakh(form.budget)}</p>
           </div>
-          <h2 className="text-3xl font-bold text-white mb-3">Find Your Perfect College in Pune</h2>
-          <p className="text-gray-400 max-w-xl mx-auto">
-            Tell us about your preferences and let our AI analyze 25+ Pune colleges to find your best match
-          </p>
+          <button type="button" onClick={() => setResult(null)} className="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2 text-sm font-bold text-gray-700 hover:border-[#012858]">
+            <RotateCcw className="h-4 w-4" aria-hidden="true" /> Change answers
+          </button>
         </div>
 
-        {!result ? (
-          <div className="bg-white/10 backdrop-blur rounded-2xl p-6 lg:p-8 space-y-6">
-            {/* Stream */}
-            <div>
-              <label className="text-white font-semibold text-sm mb-3 block">
-                What do you want to study? *
-              </label>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {STREAMS.map((s) => (
-                  <button
-                    key={s}
-                    onClick={() => setForm((p) => ({ ...p, stream: s }))}
-                    className={cn(
-                      "text-xs px-2.5 py-2 rounded-xl border transition-all text-left leading-tight",
-                      form.stream === s
-                        ? "bg-orange-500 border-orange-500 text-white font-medium"
-                        : "border-white/20 text-gray-300 hover:border-orange-400 hover:text-white"
-                    )}
-                  >
-                    {s}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Budget */}
-            <div>
-              <label className="text-white font-semibold text-sm mb-3 block">
-                Annual Budget: <span className="text-orange-400">₹{(form.budget / 100000).toFixed(1)}L/yr</span>
-              </label>
-              <input
-                type="range"
-                min={0}
-                max={2500000}
-                step={50000}
-                value={form.budget}
-                onChange={(e) => setForm((p) => ({ ...p, budget: Number(e.target.value) }))}
-                className="w-full accent-orange-500"
-              />
-              <div className="flex justify-between text-xs text-gray-400 mt-1">
-                <span>Free / Scholarship</span>
-                <span>₹25L/yr</span>
-              </div>
-            </div>
-
-            {/* Exam Type & Score */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="text-white font-semibold text-sm mb-2 block">Entrance Exam *</label>
-                <select
-                  value={form.examType}
-                  onChange={(e) => setForm((p) => ({ ...p, examType: e.target.value }))}
-                  className="w-full bg-white/10 border border-white/20 text-white rounded-xl px-3 py-2.5 text-sm outline-none focus:border-orange-400"
-                >
-                  <option value="" className="text-gray-900">Select exam</option>
-                  {EXAM_TYPES.map((e) => (
-                    <option key={e} value={e} className="text-gray-900">{e}</option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className="text-white font-semibold text-sm mb-2 block">Score / Percentile</label>
-                <input
-                  type="text"
-                  placeholder="e.g., 85 percentile or 620"
-                  value={form.examScore}
-                  onChange={(e) => setForm((p) => ({ ...p, examScore: e.target.value }))}
-                  className="w-full bg-white/10 border border-white/20 text-white rounded-xl px-3 py-2.5 text-sm outline-none focus:border-orange-400 placeholder-gray-400"
-                />
-              </div>
-            </div>
-
-            {/* Career Goal */}
-            <div>
-              <label className="text-white font-semibold text-sm mb-2 block">Career Goal (optional)</label>
-              <input
-                type="text"
-                placeholder="e.g., Software Engineer at Google, Finance Manager, Doctor..."
-                value={form.careerGoal}
-                onChange={(e) => setForm((p) => ({ ...p, careerGoal: e.target.value }))}
-                className="w-full bg-white/10 border border-white/20 text-white rounded-xl px-3 py-2.5 text-sm outline-none focus:border-orange-400 placeholder-gray-400"
-              />
-            </div>
-
-            {/* Preferences */}
-            <div>
-              <label className="text-white font-semibold text-sm mb-3 block">Preferences (optional)</label>
-              <div className="flex flex-wrap gap-2">
-                {PREFERENCES.map((pref) => (
-                  <button
-                    key={pref}
-                    onClick={() => togglePref(pref)}
-                    className={cn(
-                      "text-sm px-3 py-1.5 rounded-full border transition-all",
-                      form.preferences.includes(pref)
-                        ? "bg-orange-500 border-orange-500 text-white"
-                        : "border-white/20 text-gray-300 hover:border-orange-400"
-                    )}
-                  >
-                    {pref}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {error && <p className="text-red-400 text-sm">{error}</p>}
-
-            <button
-              onClick={handleSubmit}
-              disabled={loading}
-              className="w-full bg-orange-500 hover:bg-orange-600 disabled:opacity-60 text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-3 text-base transition-colors"
-            >
-              {loading ? (
-                <>
-                  <Loader2 className="w-5 h-5 animate-spin" />
-                  AI is analyzing 25+ colleges...
-                </>
-              ) : (
-                <>
-                  <Sparkles className="w-5 h-5" />
-                  Get AI Recommendations
-                </>
-              )}
-            </button>
-          </div>
-        ) : (
-          <div className="space-y-5">
-            {/* Reasoning */}
-            <div className="bg-white/10 rounded-2xl p-5">
-              <div className="flex items-start gap-3">
-                <Brain className="w-5 h-5 text-orange-400 mt-0.5 flex-shrink-0" />
-                <p className="text-gray-300 text-sm leading-relaxed">{result.reasoning}</p>
-              </div>
-            </div>
-
-            {/* College Cards */}
-            <div className="space-y-4">
-              {result.colleges.map((college, i) => (
-                <div key={i} className="bg-white rounded-2xl overflow-hidden">
-                  <div className="bg-gradient-to-r from-[#011B40] to-[#024692] px-5 py-3 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold bg-orange-500 text-white px-2 py-0.5 rounded-full">
-                        #{i + 1} Match
-                      </span>
-                      <h3 className="text-white font-bold">{college.college}</h3>
-                    </div>
-                    <span className="text-2xl font-bold text-orange-400">{college.matchScore}%</span>
-                  </div>
-                  <div className="p-5">
-                    <div className="grid grid-cols-2 gap-3 mb-4">
-                      <div className="flex items-center gap-2 text-sm text-gray-600">
-                        <IndianRupee className="w-4 h-4 text-gray-400" />
-                        <span>Fees: <strong>{college.fees}</strong></span>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm text-gray-600">
-                        <TrendingUp className="w-4 h-4 text-gray-400" />
-                        <span>Avg Pkg: <strong>{college.avgPackage}</strong></span>
-                      </div>
-                    </div>
-                    <div className="mb-4">
-                      <p className="text-xs font-semibold text-gray-500 mb-2">Why this college?</p>
-                      <ul className="space-y-1">
-                        {college.reasons.map((r, j) => (
-                          <li key={j} className="text-sm text-gray-700 flex items-start gap-2">
-                            <span className="text-orange-500 mt-0.5">•</span>
-                            {r}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    {college.admissionTip && (
-                      <div className="bg-orange-50 rounded-xl p-3 mb-4">
-                        <p className="text-xs font-semibold text-orange-700 mb-1">Admission Tip</p>
-                        <p className="text-xs text-orange-600">{college.admissionTip}</p>
-                      </div>
-                    )}
-                    <div className="flex gap-2">
-                      <Link
-                        href={collegeHref(college.slug)}
-                        className="flex-1 bg-[#011B40] text-white text-sm font-semibold py-2.5 rounded-xl text-center hover:bg-[#024692] transition-colors"
-                      >
-                        Know More
-                      </Link>
-                      <a
-                        href="#"
-                        className="flex-1 bg-orange-500 text-white text-sm font-semibold py-2.5 rounded-xl text-center hover:bg-orange-600 transition-colors"
-                      >
-                        Apply Now
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <button
-              onClick={() => setResult(null)}
-              className="w-full border border-white/20 text-white py-3 rounded-xl text-sm hover:bg-white/10 transition-colors"
-            >
-              Start Over
-            </button>
+        {result.reasoning && (
+          <div className="flex items-start gap-3 rounded-2xl bg-blue-50/70 p-5 ring-1 ring-blue-100">
+            <Brain className="mt-0.5 h-5 w-5 shrink-0 text-[#024692]" aria-hidden="true" />
+            <p className="text-sm leading-relaxed text-gray-700">{result.reasoning}</p>
           </div>
         )}
+
+        <ul className="grid gap-4 lg:grid-cols-2">
+          {result.colleges.map((college, i) => (
+            <li key={i} className="flex flex-col rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-200 transition-shadow hover:shadow-lg">
+              <div className="flex items-start gap-4">
+                <Ring value={college.matchScore} />
+                <div className="min-w-0 flex-1">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#C90D11]">#{i + 1} match</span>
+                  <h3 className="text-base font-extrabold leading-snug text-gray-900">{college.college}</h3>
+                  {college.fees && <p className="mt-1 inline-flex items-center gap-1 text-sm text-gray-600"><IndianRupee className="h-3.5 w-3.5 text-gray-400" aria-hidden="true" />Fees: <strong className="text-gray-900">{college.fees}</strong></p>}
+                </div>
+              </div>
+              {college.reasons?.length > 0 && (
+                <ul className="mt-4 space-y-1.5">
+                  {college.reasons.map((r, j) => (
+                    <li key={j} className="flex items-start gap-2 text-sm text-gray-700"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />{r}</li>
+                  ))}
+                </ul>
+              )}
+              {college.admissionTip && (
+                <p className="mt-4 flex items-start gap-2 rounded-xl bg-amber-50 p-3 text-xs text-amber-800 ring-1 ring-amber-100"><Lightbulb className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />{college.admissionTip}</p>
+              )}
+              <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
+                <Link href={collegeHref(college.slug)} className="rounded-xl bg-[#012858] py-2.5 text-center text-sm font-bold text-white hover:bg-[#024692]">View college</Link>
+                <Link href="/counselling" className="rounded-xl bg-[#E0170F] py-2.5 text-center text-sm font-bold text-white hover:bg-[#C90D11]">Free counselling</Link>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="text-xs text-gray-500">AI suggestions are a starting point. Check fees, cutoffs and eligibility on each college&apos;s profile and official website before you apply.</p>
+      </section>
+    )
+  }
+
+  // ── Form ───────────────────────────────────────────────────────────────────
+  return (
+    <section className="grid gap-6 lg:grid-cols-[1fr_320px] lg:items-start">
+      <div className="space-y-7 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-200 sm:p-7">
+        {/* progress */}
+        <div>
+          <div className="flex items-center justify-between text-xs font-semibold text-gray-500">
+            <span>Your profile</span><span>{done}/4 steps</span>
+          </div>
+          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-gray-100">
+            <div className="h-full rounded-full bg-gradient-to-r from-[#E0170F] to-[#024692] transition-all duration-500" style={{ width: `${(done / 4) * 100}%` }} />
+          </div>
+        </div>
+
+        <div>
+          <StepLabel n={1} title="What do you want to study?" hint="required" />
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+            {STREAMS.map(({ value, label, icon: Icon }) => {
+              const on = form.stream === value
+              return (
+                <button key={value} type="button" onClick={() => set("stream", value)} aria-pressed={on}
+                  className={cn("flex items-center gap-2.5 rounded-xl border px-3 py-3 text-left text-sm font-semibold transition-all",
+                    on ? "border-[#012858] bg-[#012858] text-white shadow-md" : "border-gray-200 bg-white text-gray-700 hover:border-[#012858]/40 hover:bg-blue-50/50")}>
+                  <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", on ? "bg-white/15" : "bg-blue-50 text-[#024692]")}><Icon className="h-4 w-4" aria-hidden="true" /></span>
+                  {label}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        <div>
+          <StepLabel n={2} title="Annual budget" hint={lakh(form.budget)} />
+          <div className="flex flex-wrap gap-2">
+            {BUDGETS.map((b) => (
+              <button key={b.label} type="button" onClick={() => set("budget", b.value)} aria-pressed={form.budget === b.value}
+                className={cn("rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors",
+                  form.budget === b.value ? "border-[#E0170F] bg-[#E0170F] text-white" : "border-gray-200 text-gray-700 hover:border-[#E0170F]/50")}>
+                {b.label}
+              </button>
+            ))}
+          </div>
+          <input type="range" min={0} max={2500000} step={50000} value={form.budget} onChange={(e) => set("budget", Number(e.target.value))}
+            aria-label="Annual budget" className="mt-4 w-full accent-[#E0170F]" />
+          <div className="mt-1 flex justify-between text-xs text-gray-400"><span>Free / scholarship</span><span>₹25L/yr</span></div>
+        </div>
+
+        <div>
+          <StepLabel n={3} title="Entrance exam and score" hint="exam required" />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <select value={form.examType} onChange={(e) => set("examType", e.target.value)} aria-label="Entrance exam"
+              className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-900 focus:border-[#024692] focus:outline-none focus:ring-2 focus:ring-[#024692]/20">
+              <option value="">Select exam</option>
+              {EXAM_TYPES.map((e) => <option key={e} value={e}>{e}</option>)}
+            </select>
+            <input type="text" placeholder="Score, percentile or rank (e.g. 92 %ile)" value={form.examScore} onChange={(e) => set("examScore", e.target.value)} aria-label="Score or percentile"
+              className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#024692] focus:outline-none focus:ring-2 focus:ring-[#024692]/20" />
+          </div>
+        </div>
+
+        <div>
+          <StepLabel n={4} title="Goal and preferences" hint="optional" />
+          <input type="text" placeholder="Career goal, e.g. software engineer, finance manager, doctor" value={form.careerGoal} onChange={(e) => set("careerGoal", e.target.value)} aria-label="Career goal"
+            className="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#024692] focus:outline-none focus:ring-2 focus:ring-[#024692]/20" />
+          <div className="mt-3 flex flex-wrap gap-2">
+            {PREFERENCES.map((pref) => {
+              const on = form.preferences.includes(pref)
+              return (
+                <button key={pref} type="button" onClick={() => togglePref(pref)} aria-pressed={on}
+                  className={cn("inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-sm transition-colors",
+                    on ? "border-[#012858] bg-blue-50 font-semibold text-[#012858]" : "border-gray-200 text-gray-600 hover:border-[#012858]/40")}>
+                  {on && <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />}{pref}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700 ring-1 ring-red-100">{error}</p>}
+
+        <button type="button" onClick={handleSubmit} disabled={loading}
+          className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#E0170F] py-3.5 text-base font-bold text-white shadow-lg shadow-red-900/15 transition-colors hover:bg-[#C90D11] disabled:opacity-60">
+          {loading ? <><Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />Finding your best matches…</> : <><Sparkles className="h-5 w-5" aria-hidden="true" />Get my college matches</>}
+        </button>
       </div>
+
+      {/* Side panel: live summary + what you get */}
+      <aside className="space-y-4 lg:sticky lg:top-[calc(var(--leadbar-h,0px)+5rem)]">
+        <div className="rounded-2xl bg-gradient-to-br from-[#012858] to-[#024692] p-5 text-white shadow-sm">
+          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-200"><Target className="h-4 w-4" aria-hidden="true" />Your summary</p>
+          <dl className="mt-3 space-y-2 text-sm">
+            {[["Studying", form.stream || "—"], ["Budget", lakh(form.budget)], ["Exam", form.examType ? `${form.examType}${form.examScore ? ` · ${form.examScore}` : ""}` : "—"], ["Goal", form.careerGoal || "—"]].map(([k, v]) => (
+              <div key={k} className="flex justify-between gap-3 border-b border-white/10 pb-2 last:border-0"><dt className="text-blue-200">{k}</dt><dd className="text-right font-semibold">{v}</dd></div>
+            ))}
+          </dl>
+          {form.preferences.length > 0 && <p className="mt-3 text-xs text-blue-100">Prefers: {form.preferences.join(", ")}</p>}
+        </div>
+        <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-200">
+          <p className="text-sm font-extrabold text-[#012858]">What you get</p>
+          <ul className="mt-3 space-y-2.5 text-sm text-gray-600">
+            {["A match score for each college", "Why it fits your score, budget and goals", "An admission tip for each college", "Links to profiles with fees and cutoffs"].map((t) => (
+              <li key={t} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />{t}</li>
+            ))}
+          </ul>
+          <p className="mt-4 flex items-center gap-1.5 border-t border-gray-100 pt-3 text-xs text-gray-500"><ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />Free, no sign-up, your answers are not stored.</p>
+          <Link href="/counselling" className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[#C90D11] hover:underline">Prefer a person? Free counselling <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>
+        </div>
+      </aside>
     </section>
   )
 }

@@ -111,21 +111,21 @@ async function resolvePost(slug: string): Promise<Post | null> {
 // The on-page H1 keeps the full headline; only the <title> is shortened.
 const SEARCH_TITLES: Record<string, string> = {
   "admission-guide-noida-engineering-colleges-2026": "Noida Engineering Admission 2026: JEE, AKTU & Documents",
-  "scholarships-pune-students-2026-complete-guide": "Pune College Scholarships 2026: MahaDBT, NSP & More",
+  "scholarships-pune-students-2026-complete-guide": "College Scholarships 2026: MahaDBT, NSP & More",
   "aktu-colleges-noida-greater-noida-2026-complete-guide": "Best AKTU Colleges in Noida 2026: Fees & Placements",
-  "top-recruiters-pune-colleges-2025-2026": "Top Recruiters in Pune Colleges 2025–26: Salaries",
+  "top-recruiters-pune-colleges-2025-2026": "Top Recruiters in Colleges 2025–26: Salaries",
   "placement-records-pune-engineering-2025": "Pune Engineering Placement Records 2025: Salaries",
   "government-vs-private-college-fees-pune-2026": "Government vs Private Colleges Pune 2026: Fees & ROI",
-  "top-10-engineering-colleges-pune-2026-nirf-rankings": "Top 10 Engineering Colleges in Pune 2026: Admission Guide",
+  "top-10-engineering-colleges-pune-2026-nirf-rankings": "Top 10 Engineering Colleges in India 2026: Admission Guide",
   "mba-after-engineering-pune-noida-2026": "MBA After Engineering 2026: ROI, Top Colleges, Timeline",
   "highest-paying-jobs-after-engineering-pune-2026": "Highest Paying Jobs After Engineering in Pune 2026",
   "mba-specialisations-explained": "MBA Specialisations Explained: Marketing, Finance, HR",
-  "pune-colleges-hostel-facilities-2026": "Best Hostel Facilities in Pune Colleges 2026: Fees",
+  "pune-colleges-hostel-facilities-2026": "Best Hostel Facilities in Colleges 2026: Fees",
   "sibm-pune-complete-guide-2026": "SIBM Pune 2026: SNAP Cutoff, Fees & Placements",
-  "best-btech-colleges-pune-2026": "Top 10 BTech Colleges in Pune 2026: Fees & Rankings",
+  "best-btech-colleges-pune-2026": "Top 10 BTech Colleges in India 2026: Fees & Rankings",
   "mht-cet-2026-preparation-strategy": "MHT-CET 2026 Preparation Strategy, Syllabus & Tips",
   "coep-pune-complete-guide-2026": "COEP Pune 2026: Admission, Fees, Cutoff & Placements",
-  "mba-colleges-pune-fees-placements-2026": "Best MBA Colleges in Pune 2026: Fees, Cutoff, Placements",
+  "mba-colleges-pune-fees-placements-2026": "Best MBA Colleges in India 2026: Fees, Cutoff, Placements",
   "executive-online-part-time-mba-india": "Executive, Online & Part-Time MBA in India: Which Fits?",
   "mba-eligibility-criteria-in-india": "MBA Eligibility in India: Marks, Degree & Experience",
   "mba-without-cat-india": "MBA Without CAT in India: Exams & Direct Admission",
@@ -135,7 +135,7 @@ const SEARCH_TITLES: Record<string, string> = {
   "how-to-choose-an-mba-college-in-india": "How to Choose an MBA College in India: 8 Criteria",
   "mba-fees-in-india-guide": "MBA Fees in India: What the Total Cost Includes",
   "mba-cutoff-vs-percentile-explained": "MBA Cut-off vs Percentile Explained: What You Need",
-  "neet-2026-pune-medical-college-cutoff": "NEET 2026 Cutoff for Pune Medical Colleges: AFMC, BJMC",
+  "neet-2026-pune-medical-college-cutoff": "NEET 2026 Cutoff across India Medical Colleges: AFMC, BJMC",
   "pune-vs-noida-colleges-comparison-2026": "Pune vs Noida for Engineering & MBA 2026: Which Is Better?",
   "mba-admission-process-in-india": "MBA Admission Process in India: Steps, Dates, Documents",
   "mah-mba-cet-cap-cutoff-explained": "MAH MBA CET CAP Cut-off Explained: Closing Percentiles",
@@ -439,7 +439,7 @@ export default async function BlogPostPage({ params }: Props) {
                   <p className="font-bold text-gray-900 text-sm">{post.author ?? "CampusLelo"}</p>
                   <p className="text-xs text-gray-400 mt-0.5">CampusLelo Editorial Team</p>
                   <p className="text-sm text-gray-600 mt-2 leading-relaxed">
-                    Expert in Pune college admissions, entrance exam guidance, and higher education in Maharashtra.
+                    Expert in college admissions, entrance exam guidance, and higher education in Maharashtra.
                     Helping students make informed decisions since 2020.
                   </p>
                 </div>
@@ -485,15 +485,15 @@ export default async function BlogPostPage({ params }: Props) {
 
             {/* Internal links grid */}
             <div className="mt-8 bg-white rounded-xl border border-gray-200 p-5">
-              <h2 className="text-sm font-bold text-gray-800 mb-4 uppercase tracking-wide">Explore Colleges in Pune</h2>
+              <h2 className="text-sm font-bold text-gray-800 mb-4 uppercase tracking-wide">Explore Colleges in India</h2>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 {[
-                  { label: "Engineering Colleges", href: "/engineering-colleges-pune" },
-                  { label: "Top MBA Colleges",     href: "/mba-colleges-pune"         },
-                  { label: "Medical Colleges",     href: "/medical-colleges-pune"     },
-                  { label: "Government Colleges",  href: "/government-colleges-pune"  },
+                  { label: "Engineering Colleges", href: "/colleges/engineering-colleges-in-pune" },
+                  { label: "Top MBA Colleges",     href: "/colleges/mba-colleges-in-pune"         },
+                  { label: "Medical Colleges",     href: "/colleges/medical-colleges-in-pune"     },
+                  { label: "Government Colleges",  href: "/colleges/government-colleges-in-pune"  },
                   { label: "All Colleges",         href: "/colleges"                  },
-                  { label: "MHT-CET Colleges",    href: "/mht-cet-colleges-pune"     },
+                  { label: "MHT-CET Colleges",    href: "/colleges/engineering-colleges-in-pune"     },
                   { label: "Cutoffs 2026",         href: "/cutoffs"                   },
                   { label: "Free Counselling",     href: "/counselling"               },
                 ].map(({ label, href }) => (
@@ -507,7 +507,7 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
 
           {/* ══ RIGHT — Sticky Sidebar ══════════════════════════════ */}
-          <aside className="space-y-5 lg:sticky lg:top-6">
+          <aside className="space-y-5 lg:sticky lg:top-[calc(var(--leadbar-h,0px)+5rem)] lg:self-start">
 
             {/* MBA posts: contextual shortlist form (exam / programme / city captured) */}
             {/MBA|PGDM/i.test(post.category) && (
@@ -558,10 +558,10 @@ export default async function BlogPostPage({ params }: Props) {
               </div>
             )}
 
-            {/* ③ Top Colleges in Pune */}
+            {/* ③ Top Colleges in India */}
             <div className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
               <div className="bg-[#024692] px-4 py-3 flex items-center justify-between">
-                <p className="text-white text-sm font-bold">Top Colleges in Pune</p>
+                <p className="text-white text-sm font-bold">Top Colleges in India</p>
                 <Star className="w-4 h-4 text-orange-400 fill-orange-400" />
               </div>
               <ul className="divide-y divide-gray-100">

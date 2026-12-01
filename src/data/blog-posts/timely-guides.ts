@@ -6,7 +6,7 @@ import { INSTITUTE_SHORT } from "@/data/mba/instituteLabels"
 // Time-sensitive guides for the 2027 intake: XAT colleges in Delhi NCR, and application deadlines. Exam dates and the
 // list of institutes are read from src/data/mba (each value carries its source and check date); the two institute
 // deadlines (MDI 28 Nov, IMT 27 Nov) are copied from those institutes' own admission pages, read 3 Nov 2026.
-// Seeded into Supabase by /api/cron/seed-guides; edit them in the admin Blogs panel afterwards.
+// Seeded into the database by /api/cron/seed-guides; edit them in the admin Blogs panel afterwards.
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
 const a = (href: string, text: string) => `<a href="${href}">${text}</a>`

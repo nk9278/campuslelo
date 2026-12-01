@@ -1,7 +1,7 @@
 import Link from 'next/link'
-import { getPendingApprovals } from '@/lib/supabase/queries-admin'
+import { getPendingApprovals } from '@/lib/db/queries-admin'
 import { approveItemAction, rejectItemAction } from './actions'
-import type { Review, QaQuestion } from '@/lib/supabase/types'
+import type { Review, QaQuestion } from '@/lib/db/types'
 
 export const revalidate = 0
 

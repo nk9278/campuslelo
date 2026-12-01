@@ -49,33 +49,33 @@ const socialLinks = [
 // ── Footer link columns (4 cols to match brand col-span-2 in 6-col grid) ──
 const footerLinks = {
   "Top Colleges": [
-    { label: "COEP Pune",         href: "/colleges/coep-college-of-engineering-pune" },
-    { label: "SIBM Pune",         href: "/colleges/sibm-symbiosis-institute-business-management-pune" },
-    { label: "AFMC Pune",         href: "/colleges/afmc-armed-forces-medical-college-pune" },
-    { label: "PICT Pune",         href: "/colleges/pict-pune-institute-of-computer-technology" },
-    { label: "VIT Pune",          href: "/colleges/vit-pune-vishwakarma-institute-of-technology" },
-    { label: "Fergusson College", href: "/colleges/fergusson-college-pune" },
-    { label: "MIT-WPU Pune",      href: "/colleges/mit-wpu-mit-world-peace-university" },
-    { label: "SIT Pune",          href: "/colleges/symbiosis-institute-of-technology-pune" },
+    { label: "Amity University Noida", href: "/colleges/amity-university-noida" },
+    { label: "Bennett University", href: "/colleges/bennett-university-noida" },
+    { label: "Sharda University", href: "/colleges/sharda-university-noida" },
+    { label: "JIIT Noida", href: "/colleges/jaypee-institute-noida" },
+    { label: "COEP Pune", href: "/colleges/coep-college-of-engineering-pune" },
+    { label: "SIBM Pune", href: "/colleges/sibm-symbiosis-institute-business-management-pune" },
+    { label: "KIET Ghaziabad", href: "/colleges/kiet-ghaziabad" },
+    { label: "Galgotias University", href: "/colleges/galgotias-university-noida" },
   ],
   "Engineering & MBA": [
-    { label: "Engineering Colleges Pune",   href: "/engineering-colleges-pune" },
-    { label: "Top 10 Engineering Colleges", href: "/top-10-engineering-colleges-in-pune" },
-    { label: "Low Fees Engineering",        href: "/low-fees-engineering-colleges-pune" },
-    { label: "MBA Colleges Pune",           href: "/mba-colleges-pune" },
-    { label: "Top 10 MBA Colleges",         href: "/top-10-mba-colleges-in-pune" },
-    { label: "MBA Placement Rankings",      href: "/mba-colleges-in-pune" },
-    { label: "MBA Without CAT",             href: "/mba-admission-pune-without-cat" },
+    { label: "Engineering Colleges India", href: "/colleges/engineering-colleges-in-india" },
+    { label: "Government Engineering",   href: "/colleges/government-engineering-colleges-in-india" },
+    { label: "JEE Main Cutoffs",          href: "/cutoffs/jee" },
+    { label: "MBA Colleges India",        href: "/colleges/mba-colleges-in-india" },
+    { label: "MBA Colleges Delhi NCR",    href: "/mba-colleges-in-delhi-ncr" },
+    { label: "IIM CAT Cutoffs 2026",      href: "/cutoffs/cat" },
+    { label: "MBA Without CAT",           href: "/mba-colleges-in-delhi-ncr-without-cat" },
   ],
   "Other Streams": [
-    { label: "Medical Colleges Pune",       href: "/medical-colleges-pune" },
-    { label: "Arts & Science Colleges",     href: "/arts-colleges-pune" },
-    { label: "Law Colleges Pune",           href: "/law-colleges-pune" },
-    { label: "BCA Colleges Pune",           href: "/bca-colleges-pune" },
-    { label: "Design Colleges Pune",        href: "/design-colleges-pune" },
-    { label: "Pharmacy Colleges Pune",      href: "/pharmacy-colleges-pune" },
-    { label: "Government Colleges Pune",    href: "/government-colleges-pune" },
-    { label: "Colleges with Hostel Pune",   href: "/colleges-in-pune-with-hostel" },
+    { label: "Medical Colleges India",    href: "/colleges/medical-colleges-in-india" },
+    { label: "Arts & Science Colleges",     href: "/colleges/arts-and-science-colleges-in-india" },
+    { label: "Law Colleges India",        href: "/colleges/law-colleges-in-india" },
+    { label: "Courses after 12th",        href: "/courses" },
+    { label: "Design Colleges India",     href: "/colleges/design-colleges-in-india" },
+    { label: "Pharmacy Colleges India",   href: "/colleges/pharmacy-colleges-in-india" },
+    { label: "Government Colleges India", href: "/colleges/government-colleges-in-india" },
+    { label: "Colleges with Hostel",      href: "/colleges?hostel=1" },
   ],
   "Tools & Resources": [
     { label: "All Free Tools",              href: "/tools" },
@@ -92,27 +92,27 @@ const footerLinks = {
 
 // ── SEO anchor links ───────────────────────────────────────────────────────
 const seoLinks = [
-  { label: "Best College in Pune",               href: "/" },
-  { label: "Best BTech College in Pune",         href: "/engineering-colleges-pune" },
-  { label: "Best MBA College in Pune",           href: "/mba-colleges-pune" },
-  { label: "Top Engineering Colleges Pune",      href: "/top-10-engineering-colleges-in-pune" },
-  { label: "Top MBA Colleges Pune",              href: "/top-10-mba-colleges-in-pune" },
-  { label: "Medical Colleges Pune",              href: "/medical-colleges-pune" },
-  { label: "Private Engineering Colleges Pune",  href: "/private-engineering-colleges-pune" },
-  { label: "Private MBA Colleges Pune",          href: "/private-mba-colleges-pune" },
-  { label: "MBA Placement 2026",                 href: "/mba-colleges-in-pune" },
-  { label: "Cheapest Engineering Colleges",      href: "/low-fees-engineering-colleges-pune" },
-  { label: "Cheapest MBA Colleges",              href: "/low-fees-mba-colleges-pune" },
-  { label: "Direct Admission Engineering Pune",  href: "/direct-admission-engineering-colleges-pune" },
-  { label: "Direct Admission MBA Pune",          href: "/direct-admission-mba-colleges-pune" },
-  { label: "Pune University Colleges List",      href: "/colleges" },
+  { label: "Colleges in India",               href: "/colleges/colleges-in-india" },
+  { label: "Colleges in Delhi NCR",           href: "/mba-colleges-in-delhi-ncr" },
+  { label: "Colleges in Noida",                href: "/colleges/colleges-in-noida" },
+  { label: "Colleges in Greater Noida",        href: "/colleges/colleges-in-greater-noida" },
+  { label: "Colleges in India",                 href: "/colleges/colleges-in-india" },
+  { label: "Medical Colleges India",    href: "/colleges/medical-colleges-in-india" },
+  { label: "MBA Colleges in Lucknow",          href: "/mba-colleges-in-lucknow" },
+  { label: "MBA Colleges in Dehradun",         href: "/mba-colleges-in-dehradun" },
+  { label: "MBA Colleges in Uttar Pradesh",    href: "/mba-colleges-in-uttar-pradesh" },
+  { label: "Engineering Cutoffs (MHT-CET)",    href: "/cutoffs/mht-cet" },
+  { label: "NEET Cutoffs",                     href: "/cutoffs/neet" },
+  { label: "Cutoff Finder",                    href: "/cutoff-finder" },
+  { label: "Entrance Exams 2026",              href: "/exams" },
+  { label: "Scholarships 2026",                href: "/scholarships" },
   { label: "MHT-CET College Predictor",          href: "/predictor" },
   { label: "Cutoffs 2026: All Exams",           href: "/cutoffs" },
-  { label: "ROI Calculator Pune",                href: "/roi-calculator" },
-  { label: "Government Colleges Pune",           href: "/government-colleges-pune" },
-  { label: "Law Colleges Pune",                  href: "/law-colleges-pune" },
-  { label: "Design Colleges Pune",               href: "/design-colleges-pune" },
-  { label: "Arts Colleges Pune",                 href: "/arts-colleges-pune" },
+  { label: "ROI Calculator",                   href: "/roi-calculator" },
+  { label: "Government Colleges India", href: "/colleges/government-colleges-in-india" },
+  { label: "Law Colleges India",        href: "/colleges/law-colleges-in-india" },
+  { label: "Design Colleges India",     href: "/colleges/design-colleges-in-india" },
+  { label: "Arts & Science Colleges India",    href: "/colleges/arts-and-science-colleges-in-india" },
 ]
 
 export default function Footer() {
@@ -134,7 +134,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-sm text-gray-400 leading-relaxed mb-5 max-w-xs">
-              India&apos;s AI-powered college discovery portal for Pune. Compare the best engineering, MBA, medical, and arts colleges with real fees, placements &amp; reviews.
+              College discovery for students across India, with a focus on Delhi NCR, Uttar Pradesh, Uttarakhand, Pune and Bengaluru. Compare colleges, courses, exams and cutoffs, each figure with its source.
             </p>
 
             <div className="space-y-1 text-sm mb-5">
@@ -218,7 +218,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="max-w-[calc(var(--container-7xl)+6rem)] mx-auto px-5 sm:px-8 lg:px-12 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-gray-400">
-            © 2026 CampusLelo.com · All rights reserved · AI-powered college discovery for Pune
+            © 2026 CampusLelo.com · All rights reserved · College discovery across India
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-gray-400">
             <Link href="/privacy"    className="inline-block py-1.5 hover:text-gray-200 transition-colors">Privacy Policy</Link>

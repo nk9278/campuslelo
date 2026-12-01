@@ -15,13 +15,13 @@ export const metadata: Metadata = genMeta({
 })
 
 const BOILERPLATE =
-  "CampusLelo (campuslelo.com) is an AI-powered college discovery portal for students in Pune and Delhi NCR. It helps students compare colleges and understand entrance exams, with a dedicated MBA and PGDM section that links every exam date and cut-off to its official source."
+  "CampusLelo (campuslelo.com) is an AI-powered college discovery portal for students in India and Delhi NCR. It helps students compare colleges and understand entrance exams, with a dedicated MBA and PGDM section that links every exam date and cut-off to its official source."
 
 const TOPICS = [
   "How MBA and PGDM admissions work: entrance exams, dates, shortlisting and cut-offs",
   "MBA vs PGDM: approval, recognition and equivalence",
   "How to read a college placement report and total fee before choosing",
-  "Choosing colleges in Pune and Delhi NCR by exam score, budget and city",
+  "Choosing colleges in India and Delhi NCR by exam score, budget and city",
   "Why students should check official sources before paying a seat-confirmation fee",
 ]
 
@@ -51,7 +51,7 @@ export default function PressPage() {
             <Link href="/" className="hover:text-white">Home</Link><span aria-hidden="true">›</span><span className="text-white" aria-current="page">Press &amp; media kit</span>
           </nav>
           <h1 className="flex items-center gap-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl"><Newspaper className="h-9 w-9 text-orange-300" aria-hidden="true" /> Press &amp; media kit</h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-blue-100 sm:text-lg">Writing about MBA admissions or colleges in Pune and Delhi NCR? Here is what you can quote, cite and download.</p>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-blue-100 sm:text-lg">Writing about MBA admissions or colleges in India and Delhi NCR? Here is what you can quote, cite and download.</p>
         </div>
       </div>
 

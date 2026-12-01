@@ -1,6 +1,6 @@
 'use server'
-import { createAdminClient } from '@/lib/supabase/admin'
-import { toggleAgentActive } from '@/lib/supabase/queries-admin'
+import { createAdminClient } from '@/lib/db/client'
+import { toggleAgentActive } from '@/lib/db/queries-admin'
 import { revalidatePath } from 'next/cache'
 import { requireSuperAdmin } from '@/lib/server-auth'
 

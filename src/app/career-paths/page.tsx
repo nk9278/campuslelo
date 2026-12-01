@@ -5,16 +5,11 @@ import { careerPaths } from "@/data/careerPaths"
 import PageSchema from "@/components/seo/PageSchema"
 
 export const metadata: Metadata = genMeta({
-  title: "Career Path Mapper: Careers After Pune College",
-  description: "Explore 8+ career paths available after Pune college. See salary growth, required courses, top recruiters, roadmaps, and Pune colleges that get you there. Free career guidance.",
+  title: "Career Path Mapper: Careers After College",
+  description: "Explore 8+ career paths available after college. See salary growth, required courses, top recruiters, roadmaps, and colleges that get you there. Free career guidance.",
   path: "/career-paths",
   keywords: [
-    "career paths after engineering pune",
-    "career options after mba pune",
-    "salary after b.tech pune",
-    "career guidance pune students 2026",
     "software engineering career path",
-    "mba career options pune",
     "medical career path india",
   ],
 })
@@ -42,7 +37,7 @@ export default function CareerPathsPage() {
 
   return (
     <div className="bg-surface min-h-screen">
-      <PageSchema name="Career Path Mapper" path="/career-paths" description="Explore career paths after college in Pune." />
+      <PageSchema name="Career Path Mapper" path="/career-paths" description="Explore career paths after college in India." />
       {/* Hero */}
       <div className="bg-gradient-to-r from-[#011B40] to-[#1A2E4A] py-12">
         <div className="max-w-[calc(var(--container-7xl)+3rem)] mx-auto px-4 sm:px-6">
@@ -55,10 +50,10 @@ export default function CareerPathsPage() {
             Career Path Mapper
           </h1>
           <p className="text-gray-300 text-lg max-w-2xl mb-5">
-            Explore every career you can build after Pune college. See real salary data, step-by-step roadmaps, required courses, and exactly which Pune colleges get you there.
+            Explore every career you can build after college. See real salary data, step-by-step roadmaps, required courses, and exactly which colleges get you there.
           </p>
           <div className="flex flex-wrap gap-3">
-            {[`${careerPaths.length}+ career paths`, "Real salary data", "Year-by-year roadmaps", "Pune college match"].map(tag => (
+            {[`${careerPaths.length}+ career paths`, "Real salary data", "Year-by-year roadmaps", "college match"].map(tag => (
               <span key={tag} className="bg-white/10 text-white text-xs px-3 py-1 rounded-full">{tag}</span>
             ))}
           </div>

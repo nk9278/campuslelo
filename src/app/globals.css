@@ -133,8 +133,12 @@ h1, h2 {
 }
 
 /* ── Prevent horizontal overflow site-wide ── */
-html, body {
+html {
   overflow-x: hidden;
+}
+/* `clip` (not `hidden`) on body: hidden makes body a scroll container and breaks position:sticky */
+body {
+  overflow-x: clip;
   max-width: 100vw;
 }
 
@@ -591,3 +595,10 @@ a:focus-visible .hex-node circle { stroke: #E0170F; stroke-width: 3; }
 /* A red line is drawn under each new word */
 .rot-underline { position: absolute; left: 0; bottom: 0.04em; height: 0.09em; width: 100%; border-radius: 99px; background: linear-gradient(90deg, #E0170F, #FB4312); transform-origin: left; animation: rot-underline 0.7s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 @keyframes rot-underline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Lead modal: slides up as a bottom sheet on phones, pops in on larger screens */
+@keyframes lead-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes lead-pop { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+.lead-sheet { animation: lead-up .35s cubic-bezier(.2,.8,.2,1); }
+@media (min-width: 768px) { .lead-sheet { animation: lead-pop .28s ease-out; } }
+@media (prefers-reduced-motion: reduce) { .lead-sheet { animation: none; } }

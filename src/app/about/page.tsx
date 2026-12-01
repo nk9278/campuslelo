@@ -10,10 +10,10 @@ export const revalidate = 86400
 const BASE = process.env.NEXT_PUBLIC_BASE_URL || "https://campuslelo.com"
 
 export const metadata: Metadata = genMeta({
-  title: "About CampusLelo: College Discovery for Pune & Delhi NCR",
-  description: "CampusLelo helps students choose colleges and entrance exams in Pune and Delhi NCR, with sourced MBA and PGDM data, free scholarship information and counselling.",
+  title: "About CampusLelo: College Discovery across India & Delhi NCR",
+  description: "CampusLelo helps students choose colleges and entrance exams in India and Delhi NCR, with sourced MBA and PGDM data, free scholarship information and counselling.",
   path: "/about",
-  keywords: ["about campuslelo", "campuslelo", "college discovery portal pune"],
+  keywords: ["about campuslelo", "campuslelo"],
 })
 
 const OFFER = [
@@ -48,7 +48,7 @@ export default function AboutPage() {
           </nav>
           <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">About CampusLelo</h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-blue-100 sm:text-lg">
-            CampusLelo is a college discovery portal for students in Pune and Delhi NCR. We help you compare colleges, understand entrance exams and get guidance, and we show where every fact comes from.
+            CampusLelo is a college discovery portal for students in India and Delhi NCR. We help you compare colleges, understand entrance exams and get guidance, and we show where every fact comes from.
           </p>
         </div>
       </div>

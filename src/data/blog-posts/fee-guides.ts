@@ -1,5 +1,5 @@
 // Institute fee guides for the 2027-29 batch. Figures are copied from each institute's own fee page or official PDF,
-// read on 3 Nov 2026, with what each figure includes. Seeded into Supabase by /api/cron/seed-guides; edit them in the
+// read on 3 Nov 2026, with what each figure includes. Seeded into the database by /api/cron/seed-guides; edit them in the
 // admin Blogs panel afterwards (the seed never overwrites an existing slug).
 
 const CTA = `<div class="cta"><p><strong>Comparing MDI, IMT and other NCR offers?</strong> <a href="/mba-admission-in-delhi#lead-form">Get a free Delhi NCR MBA/PGDM shortlist</a>. A counsellor matches your score and budget to institutes and deadlines. Free, no obligation.</p></div>`

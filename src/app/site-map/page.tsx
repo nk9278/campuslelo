@@ -56,7 +56,7 @@ export default async function SiteMapPage() {
   const careerPaths = paths.filter((p) => p.startsWith("/career-paths/"))
   const courses = paths.filter((p) => p.startsWith("/courses/"))
   const comparisons = paths.filter((p) => p.startsWith("/compare/"))
-  const seoTopics = paths.filter((p) => p.startsWith("/colleges-in-pune/"))
+  const seoTopics = paths.filter((p) => p.startsWith("/colleges/colleges-in-pune/"))
   const cutoffHub = paths.filter((p) => p === "/cutoffs")
 
   const breadcrumb = generateBreadcrumbSchema([{ name: "Home", url: "/" }, { name: "Site map", url: "/site-map" }])

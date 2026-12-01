@@ -1,11 +1,12 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { getCollegeByIdAdmin } from '@/lib/supabase/queries-admin'
-import { createAdminClient } from '@/lib/supabase/admin'
+import { getCollegeByIdAdmin } from '@/lib/db/queries-admin'
+import { createAdminClient } from '@/lib/db/client'
 import { InputField, SelectField, TextareaField } from '@/components/admin/FormField'
 import ImageUpload from '@/components/admin/ImageUpload'
+import CollegeContentFields from '@/components/admin/CollegeContentFields'
 import { updateCollegeAction, approveReviewAction, rejectReviewAction, deleteReviewAction } from '../actions'
-import type { Review } from '@/lib/supabase/types'
+import type { Review } from '@/lib/db/types'
 
 /** Join array to newline-separated text for textarea defaultValue */
 function arr(v: string[] | null | undefined) {
@@ -265,6 +266,9 @@ export default async function EditCollegePage({ params }: { params: Promise<{ id
             placeholder="Q: What is the fee structure for B.Tech Computer Engineering?&#10;A: The annual fee is approximately ₹1.2 lakh for government quota and ₹2.5 lakh for management quota.&#10;---&#10;Q: Is hostel mandatory for first year students?&#10;A: Hostel is optional but recommended for outstation students. Separate hostels for boys and girls are available.&#10;---&#10;Q: What entrance exams are accepted?&#10;A: MHT-CET for Maharashtra students; JEE Main for all-India quota seats."
             hint="Format: Q: question text (newline) A: answer text (newline) --- (separator)" />
         </section>
+
+        {/* ── Long-form page content ─────────────────────────── */}
+        <CollegeContentFields details={college.details as Record<string, unknown> | null} />
 
         {/* ── Contact & Links ────────────────────────────────── */}
         <section className="bg-white border border-gray-200 rounded-xl p-6 space-y-4">

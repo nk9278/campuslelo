@@ -7,7 +7,9 @@ import { FACETS, countActiveFilters, isSelected, keyOf, DEFAULT_FILTERS, type Fa
 // Filter sidebar for /colleges. Every group: title, optional search box, a
 // scrollable checkbox list with live counts. Fully controlled by CollegeGrid.
 
-function Section({ title, selectedCount, defaultOpen, options, onToggle, isOn }: {
+const LIMIT = 8
+
+export function Section({ title, selectedCount, defaultOpen, options, onToggle, isOn }: {
   title: string
   selectedCount: number
   defaultOpen: boolean
@@ -20,6 +22,11 @@ function Section({ title, selectedCount, defaultOpen, options, onToggle, isOn }:
   const id = useId()
   const searchable = options.length > 7
   const shown = q ? options.filter((o) => o.value.toLowerCase().includes(q.toLowerCase())) : options
+  // Full-height list: show the first LIMIT options (plus any ticked ones), "Show all" reveals the rest
+  const [all, setAll] = useState(false)
+  const visibleOptions = q || all || shown.length <= LIMIT
+    ? shown
+    : [...shown.slice(0, LIMIT), ...shown.slice(LIMIT).filter((o) => isOn(o.value))]
 
   return (
     <div className="border-b border-gray-100 py-3.5 last:border-b-0">
@@ -53,8 +60,8 @@ function Section({ title, selectedCount, defaultOpen, options, onToggle, isOn }:
                 />
               </div>
             )}
-            <ul className="max-h-48 space-y-0.5 overflow-y-auto pr-1 [scrollbar-width:thin]">
-              {shown.map((o) => {
+            <ul className="space-y-0.5">
+              {visibleOptions.map((o) => {
                 const on = isOn(o.value)
                 const dim = o.count === 0 && !on
                 return (
@@ -74,6 +81,11 @@ function Section({ title, selectedCount, defaultOpen, options, onToggle, isOn }:
               })}
               {shown.length === 0 && <li className="px-1.5 py-2 text-xs text-gray-500">No match</li>}
             </ul>
+            {shown.length > LIMIT && !q && (
+              <button type="button" onClick={() => setAll(!all)} className="mt-1.5 px-1.5 text-xs font-bold text-[#C90D11] hover:underline">
+                {all ? "Show less" : `Show all ${shown.length}`}
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -161,7 +173,7 @@ export default function CollegeFilters({ filters, onChange, options, mobileOpen,
   return (
     <>
       {/* Desktop: sticky card */}
-      <aside aria-label="Filter colleges" className="hidden rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-200 lg:sticky lg:top-[calc(var(--leadbar-h,0px)+7.5rem)] lg:block lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto [scrollbar-width:thin]">
+      <aside aria-label="Filter colleges" className="hidden rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-200 lg:sticky lg:top-[calc(var(--leadbar-h,0px)+5rem)] lg:block lg:max-h-[calc(100vh-6.5rem-var(--leadbar-h,0px))] lg:overflow-y-auto [scrollbar-width:thin]">
         {header}
         <div className="mt-2">{body}</div>
       </aside>
@@ -170,9 +182,9 @@ export default function CollegeFilters({ filters, onChange, options, mobileOpen,
       {mobileOpen && (
         <div className="fixed inset-0 z-[120] lg:hidden" role="dialog" aria-modal="true" aria-label="Filter colleges">
           <div className="fade-in absolute inset-0 bg-[#011B40]/60 backdrop-blur-sm" onClick={onMobileClose} />
-          <div className="sheet-up absolute inset-x-0 bottom-0 flex max-h-[88vh] flex-col rounded-t-3xl bg-white shadow-2xl">
-            <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-gray-300" aria-hidden="true" />
-            <div className="flex items-center justify-between border-b border-gray-100 px-5 py-3">
+          {/* Full-screen filter page on mobile */}
+          <div className="sheet-up absolute inset-0 flex h-full flex-col bg-white">
+            <div className="flex items-center justify-between border-b border-gray-100 px-5 py-3.5">
               {header}
               <button type="button" onClick={onMobileClose} aria-label="Close filters" className="ml-3 flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-700">
                 <X className="h-5 w-5" aria-hidden="true" />

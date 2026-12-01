@@ -1,26 +1,20 @@
-﻿import { Metadata } from "next"
+import { Metadata } from "next"
 import { generateMetadata as genMeta, generateBreadcrumbSchema } from "@/lib/seo"
 import { exams } from "@/data/exams"
 import { mbaExams } from "@/data/mba/exams"
-import { Calendar, ExternalLink, Clock, Users } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { Suspense } from "react"
+import ExamListing from "@/components/exams/ExamListing"
 import Link from "next/link"
 import { safeJsonLd } from "@/lib/jsonld"
 
 export const metadata: Metadata = genMeta({
-  title: "Entrance Exam Calendar 2026: MHT-CET, JEE, NEET, CAT for Pune Colleges",
-  description: "Complete entrance exam schedule 2026 for Pune college admissions. Dates for MHT-CET, JEE Main, NEET, CAT, SNAP, MAT and more. Registration deadlines, eligibility, and official websites.",
+  title: "Entrance Exam Calendar 2026: JEE, NEET, CAT, MHT-CET & More",
+  description: "Entrance exam schedule 2026 for college admissions across India. Dates for JEE Main, NEET, CAT, MHT-CET, SNAP, MAT and more, with registration deadlines, eligibility and official websites.",
   path: "/exams",
-  keywords: ["mht-cet 2026", "jee main 2026 pune", "neet 2026", "cat 2026", "snap 2026", "entrance exams pune"],
+  keywords: ["entrance exams india 2026", "jee main 2026", "neet 2026", "cat 2026", "mht-cet 2026", "snap 2026"],
 })
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://campuslelo.com"
-
-const levelColors: Record<string, string> = {
-  National: "bg-blue-100 text-blue-700",
-  State: "bg-green-100 text-green-700",
-  University: "bg-purple-100 text-purple-700",
-}
 
 // Parse "Apr 20 – May 15, 2026" → ISO date (returns start date)
 function parseExamDate(dateStr: string): string | undefined {
@@ -46,8 +40,8 @@ export default function ExamsPage() {
   const eventListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Entrance Exam Calendar: Pune Colleges",
-    description: "Entrance exams for Pune college admissions with confirmed dates",
+    name: "Entrance Exam Calendar 2026",
+    description: "Entrance exams for college admissions in India with confirmed dates",
     numberOfItems: datedExams.length,
     itemListElement: datedExams.map(({ exam, startDate }, idx) => ({
       "@type": "ListItem",
@@ -72,7 +66,7 @@ export default function ExamsPage() {
         },
         audience: {
           "@type": "Audience",
-          audienceType: "Students applying to colleges in Pune",
+          audienceType: "Students applying to colleges in India",
         },
       },
     })),
@@ -83,18 +77,12 @@ export default function ExamsPage() {
       <script id="exams-breadcrumb" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumb) }} />
       <script id="exams-events" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(eventListSchema) }} />
 
-      <div className="bg-gradient-to-r from-[#011B40] to-[#024692] py-12">
-        <div className="max-w-[calc(var(--container-7xl)+6rem)] mx-auto px-5 sm:px-8 lg:px-12">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-3">
-            Entrance Exam Calendar 2026
-          </h1>
-          <p className="text-gray-300 max-w-2xl">
-            All important entrance exam dates for engineering, MBA, medical, and other courses in Pune colleges.
-          </p>
-        </div>
-      </div>
+      <h1 className="sr-only">Entrance Exam Calendar 2026</h1>
+      <Suspense fallback={<div className="max-w-[calc(var(--container-7xl)+6rem)] mx-auto px-5 sm:px-8 lg:px-12 py-16 text-sm text-gray-500">Loading exams…</div>}>
+        <ExamListing exams={exams} />
+      </Suspense>
 
-      <div className="max-w-[calc(var(--container-7xl)+6rem)] mx-auto px-5 sm:px-8 lg:px-12 py-8">
+      <div className="max-w-[calc(var(--container-7xl)+6rem)] mx-auto px-5 sm:px-8 lg:px-12 pb-8">
         <section className="mb-8 bg-white rounded-2xl border border-gray-100 p-5">
           <h2 className="text-lg font-bold text-gray-900 mb-1">MBA & PGDM entrance exam guides</h2>
           <p className="text-sm text-gray-600 mb-4">Dates, eligibility, pattern, syllabus, score-vs-percentile and verified accepting colleges for each exam, with official sources.</p>
@@ -107,75 +95,10 @@ export default function ExamsPage() {
             <Link href="/mba-vs-pgdm" className="px-3 py-1.5 rounded-full bg-orange-50 text-sm font-semibold text-orange-700 hover:bg-orange-100">MBA vs PGDM</Link>
           </div>
         </section>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {exams.map((exam) => (
-            <article key={exam.id} className="bg-white rounded-2xl border border-gray-100 hover:border-orange-200 hover:shadow-lg transition-all p-5">
-              <div className="flex items-start justify-between gap-3 mb-3">
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <h2 className="text-xl font-bold text-gray-900">{exam.name}</h2>
-                    <span className={cn("text-xs font-medium px-2 py-0.5 rounded-full", levelColors[exam.level])}>
-                      {exam.level}
-                    </span>
-                  </div>
-                  <p className="text-sm text-gray-500">{exam.fullName}</p>
-                </div>
-                <a
-                  href={exam.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-shrink-0 bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1 transition-colors"
-                >
-                  Apply <ExternalLink className="w-3 h-3" />
-                </a>
-              </div>
-
-              <p className="text-sm text-gray-600 mb-4 leading-relaxed">{exam.description}</p>
-
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-3">
-                <div className="bg-gray-50 rounded-xl p-3">
-                  <p className="text-xs text-gray-500 mb-1 flex items-center gap-1">
-                    <Calendar className="w-3 h-3" /> Application
-                  </p>
-                  <p className="text-xs font-semibold text-gray-800">{exam.applicationDate}</p>
-                </div>
-                <div className="bg-orange-50 rounded-xl p-3">
-                  <p className="text-xs text-orange-600 mb-1 flex items-center gap-1">
-                    <Clock className="w-3 h-3" /> Exam Date
-                  </p>
-                  <p className="text-xs font-semibold text-gray-800">{exam.examDate}</p>
-                </div>
-                <div className="bg-green-50 rounded-xl p-3">
-                  <p className="text-xs text-green-600 mb-1">Result</p>
-                  <p className="text-xs font-semibold text-gray-800">{exam.resultDate}</p>
-                </div>
-              </div>
-
-              <div>
-                <p className="text-xs font-semibold text-gray-500 mb-1.5">For Programs:</p>
-                <div className="flex flex-wrap gap-1">
-                  {exam.streams.map((s) => (
-                    <span key={s} className="text-xs bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full">{s}</span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-3 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs text-gray-500">
-                  <span className="font-medium text-gray-700">Eligibility:</span> {exam.eligibility}
-                </p>
-                <Link href={`/exams/${exam.name.toLowerCase().replace(/\s+/g, "-")}`} className="text-xs font-semibold text-orange-600 hover:underline whitespace-nowrap">
-                  {exam.name} full guide →
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-
         {/* CTA */}
         <div className="mt-10 bg-gradient-to-r from-[#011B40] to-[#024692] rounded-2xl p-7 text-center">
           <h2 className="text-xl font-bold text-white mb-2">Not sure which exam to appear for?</h2>
-          <p className="text-gray-400 mb-5">Let our AI analyze your profile and tell you which exams to focus on for your dream Pune college.</p>
+          <p className="text-gray-400 mb-5">Let our AI analyze your profile and tell you which exams to focus on for your dream college.</p>
           <Link
             href="/ai-finder"
             className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-xl transition-colors"

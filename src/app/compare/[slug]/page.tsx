@@ -50,7 +50,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     keywords: [
       `${colA.shortName} vs ${colB.shortName}`,
       `${colA.name} vs ${colB.name}`,
-      `${colA.shortName} vs ${colB.shortName} pune`,
       `${colA.shortName} or ${colB.shortName} which is better`,
       `${colA.shortName} vs ${colB.shortName} fees`,
       `${colA.shortName} vs ${colB.shortName} placement`,
@@ -270,7 +269,7 @@ export default async function CompareSlugPage({ params }: { params: Promise<{ sl
           {/* CTA */}
           <div className="bg-gradient-to-r from-[#011B40] to-[#024692] rounded-xl p-8 text-center">
             <h2 className="text-2xl font-bold text-white mb-2">Need Help Choosing Between {colA.shortName} and {colB.shortName}?</h2>
-            <p className="text-gray-300 mb-6 text-sm">Talk to our free Pune college counsellor, get personalised guidance in 15 minutes.</p>
+            <p className="text-gray-300 mb-6 text-sm">Talk to our free college counsellor, get personalised guidance in 15 minutes.</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link href="/counselling" className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-lg transition-colors">
                 Free Counselling

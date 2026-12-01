@@ -8,6 +8,8 @@ import { generateMetadata as genMeta, generateBreadcrumbSchema, generateFAQSchem
 import { Calendar, Clock, Globe, Users, BookOpen, GraduationCap, ArrowRight } from "lucide-react"
 import { safeJsonLd } from "@/lib/jsonld"
 import { getMbaExam, MBA_EXAM_SLUGS } from "@/data/mba/exams"
+import ExamFilterPageView, { examFilterMetadata } from "@/components/exams/ExamFilterPageView"
+import { getExamFilterPage, allExamFilterSlugs } from "@/lib/examFilterPages"
 import { MbaExamHub, examHubMetadata } from "@/components/exams/MbaExamRoutes"
 
 export const revalidate = 3600
@@ -22,7 +24,7 @@ export async function generateStaticParams() {
   const legacy = exams
     .map(e => e.name.toLowerCase().replace(/\s+/g, "-"))
     .filter(slug => !MBA_EXAM_SLUGS.includes(slug))
-  return [...legacy, ...MBA_EXAM_SLUGS].map(slug => ({ slug }))
+  return [...legacy, ...MBA_EXAM_SLUGS, ...allExamFilterSlugs()].map(slug => ({ slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -30,7 +32,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const mbaExam = getMbaExam(slug)
   if (mbaExam) return examHubMetadata(mbaExam)
   const exam = exams.find(e => e.name.toLowerCase().replace(/\s+/g, "-") === slug)
-  if (!exam) return {}
+  if (!exam) {
+    const fp = getExamFilterPage(slug)
+    return fp ? examFilterMetadata(fp) : {}
+  }
   return genMeta({
     title: `${exam.name} 2026: Dates, Eligibility & Colleges | CampusLelo`,
     description: `${exam.fullName} (${exam.name}) 2026: Application date ${exam.applicationDate}, Exam date ${exam.examDate}. Eligibility, syllabus overview, and top Maharashtra colleges accepting ${exam.name}.`,
@@ -44,7 +49,11 @@ export default async function ExamDetailPage({ params }: Props) {
   if (mbaExam) return <MbaExamHub exam={mbaExam} />
 
   const exam = exams.find(e => e.name.toLowerCase().replace(/\s+/g, "-") === slug)
-  if (!exam) notFound()
+  if (!exam) {
+    const fp = getExamFilterPage(slug)
+    if (fp) return <ExamFilterPageView def={fp} />
+    notFound()
+  }
 
   // Colleges accepting this exam
   const acceptingColleges = colleges
@@ -56,7 +65,7 @@ export default async function ExamDetailPage({ params }: Props) {
     { question: `What are the eligibility criteria for ${exam.name}?`, answer: exam.eligibility },
     { question: `When is the ${exam.name} 2026 exam date?`, answer: `The ${exam.name} 2026 exam is scheduled for ${exam.examDate}. Applications open ${exam.applicationDate}.` },
     { question: `Who conducts ${exam.name}?`, answer: `${exam.name} (${exam.fullName}) is conducted by ${exam.conductedBy}.` },
-    { question: `Which Pune colleges accept ${exam.name} scores?`, answer: `Top Pune colleges accepting ${exam.name}: ${acceptingColleges.map(c => c.name).join(", ")}.` },
+    { question: `Which colleges accept ${exam.name} scores?`, answer: `Top colleges accepting ${exam.name}: ${acceptingColleges.map(c => c.name).join(", ")}.` },
   ]
 
   const breadcrumbs = [
@@ -147,7 +156,7 @@ export default async function ExamDetailPage({ params }: Props) {
                 <section className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
                   <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
                     <Users className="w-4 h-4 text-orange-500" />
-                    Pune Colleges Accepting {exam.name}
+                    Colleges Accepting {exam.name}
                   </h2>
                   <div className="space-y-3">
                     {acceptingColleges.map(c => (
@@ -219,7 +228,7 @@ export default async function ExamDetailPage({ params }: Props) {
               <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-6 text-white">
                 <h3 className="font-bold mb-2">Need Admission Help?</h3>
                 <p className="text-orange-100 text-sm mb-4">
-                  Get free counseling for {exam.name} admissions in Pune from our expert team.
+                  Get free counseling for {exam.name} admissions in India from our expert team.
                 </p>
                 <Link
                   href="/counselling"

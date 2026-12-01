@@ -35,7 +35,7 @@ export default function BTechClusterPage({
           <nav className="text-xs text-blue-300 mb-4 flex flex-wrap items-center gap-1.5">
             <Link href="/" className="hover:text-white">Home</Link>
             <span>›</span>
-            <Link href="/btech-colleges-in-pune" className="hover:text-white">BTech Colleges in Pune</Link>
+            <Link href="/colleges/engineering-colleges-in-pune" className="hover:text-white">BTech Colleges in India</Link>
             {breadcrumbLabel && <><span>›</span><span className="text-white">{breadcrumbLabel}</span></>}
           </nav>
           <h1 className="text-3xl md:text-4xl font-extrabold mb-3 leading-tight">{h1}</h1>

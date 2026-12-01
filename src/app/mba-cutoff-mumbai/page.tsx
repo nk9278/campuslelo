@@ -150,7 +150,7 @@ export default function MbaCutoffMumbaiPage() {
               <Link href="/exams/mah-mba-cet/score-vs-percentile" className="text-orange-600 hover:underline">How MAH-CET percentiles work →</Link>
               <Link href="/blog/mba-cutoff-vs-percentile-explained" className="text-orange-600 hover:underline">Cut-off vs percentile explained →</Link>
               <Link href="/blog/mah-mba-cet-cap-cutoff-explained" className="text-orange-600 hover:underline">How to read CAP cut-offs →</Link>
-              <Link href="/mba-cutoff-pune" className="text-orange-600 hover:underline">MBA cut-offs in Pune →</Link>
+              <Link href="/cutoffs/cat" className="text-orange-600 hover:underline">MBA cut-offs in Pune →</Link>
               <Link href="/mba-counselling" className="text-orange-600 hover:underline">Free MBA counselling →</Link>
             </div>
           </section>

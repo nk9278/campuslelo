@@ -15,7 +15,7 @@ export default function AICounselorClient({ starterQuestions }: { starterQuestio
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: "Hi! I'm Aarav, your AI career counselor for Pune colleges 👋\n\nI can help you with:\n• College selection based on your scores & budget\n• Entrance exam strategy (JEE, MHT-CET, CAT, NEET)\n• Career path planning and industry trends\n• Scholarship eligibility\n• Honest college comparisons\n\nWhat's on your mind? Tell me your situation and I'll give you straight-up advice.",
+      content: "Hi! I'm Aarav, your AI career counselor for colleges 👋\n\nI can help you with:\n• College selection based on your scores & budget\n• Entrance exam strategy (JEE, MHT-CET, CAT, NEET)\n• Career path planning and industry trends\n• Scholarship eligibility\n• Honest college comparisons\n\nWhat's on your mind? Tell me your situation and I'll give you straight-up advice.",
     },
   ])
   const [input, setInput] = useState("")
@@ -112,28 +112,30 @@ export default function AICounselorClient({ starterQuestions }: { starterQuestio
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+    <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200">
       {/* Chat header */}
-      <div className="bg-gradient-to-r from-[#011B40] to-[#024692] px-4 py-3 flex items-center gap-3">
-        <div className="w-9 h-9 bg-gradient-to-br from-orange-400 to-orange-600 rounded-xl flex items-center justify-center text-base">🤖</div>
-        <div className="flex-1">
-          <p className="font-extrabold text-white text-sm">Aarav: AI Career Counselor</p>
-          <p className="text-xs text-blue-300">Powered by Claude AI · Pune college specialist</p>
+      <div className="flex items-center gap-3 border-b border-gray-100 bg-gradient-to-r from-rose-50 via-white to-blue-50 px-4 py-3.5">
+        <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#012858] to-[#024692] text-sm font-black text-white shadow-md">A
+          <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-500 ring-2 ring-white" aria-hidden="true" />
         </div>
-        <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+        <div className="flex-1">
+          <p className="text-sm font-extrabold text-[#012858]">Aarav, AI career counsellor</p>
+          <p className="text-xs text-gray-500">Colleges, exams, cutoffs and careers across India</p>
+        </div>
+        <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-100">Online</span>
       </div>
 
       {/* Messages */}
-      <div className="h-[420px] overflow-y-auto p-4 space-y-3 bg-gray-50">
+      <div className="h-[460px] space-y-4 overflow-y-auto bg-[#F6F8FB] p-4 sm:p-5">
         {messages.map((msg, idx) => (
           <div key={idx} className={`flex gap-3 ${msg.role === "user" ? "flex-row-reverse" : ""}`}>
             {msg.role === "assistant" && (
-              <div className="w-7 h-7 bg-gradient-to-br from-orange-400 to-orange-600 rounded-lg flex items-center justify-center text-xs shrink-0 mt-0.5">🤖</div>
+              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#012858] text-xs font-black text-white">A</div>
             )}
             <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
               msg.role === "user"
-                ? "bg-orange-500 text-white rounded-tr-sm"
-                : "bg-white border border-gray-100 text-gray-800 rounded-tl-sm shadow-sm"
+                ? "bg-[#012858] text-white rounded-tr-sm shadow-sm"
+                : "bg-white text-gray-800 rounded-tl-sm shadow-sm ring-1 ring-gray-200"
             }`}>
               {formatMessage(msg.content)}
             </div>
@@ -142,7 +144,7 @@ export default function AICounselorClient({ starterQuestions }: { starterQuestio
 
         {loading && (
           <div className="flex gap-3">
-            <div className="w-7 h-7 bg-gradient-to-br from-orange-400 to-orange-600 rounded-lg flex items-center justify-center text-xs shrink-0">🤖</div>
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#012858] text-xs font-black text-white">A</div>
             <div className="bg-white border border-gray-100 rounded-2xl rounded-tl-sm px-4 py-3">
               <div className="flex gap-1 items-center h-4">
                 <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "0ms" }}></span>
@@ -155,7 +157,7 @@ export default function AICounselorClient({ starterQuestions }: { starterQuestio
 
         {/* Lead gate overlay */}
         {showLeadGate && (
-          <div className="bg-white border-2 border-orange-200 rounded-2xl p-5 shadow-lg">
+          <div className="rounded-2xl bg-white p-5 shadow-lg ring-1 ring-gray-200">
             <div className="text-center mb-4">
               <span className="text-3xl">🎯</span>
               <h3 className="font-extrabold text-gray-900 mt-2">Loving the advice?</h3>
@@ -163,12 +165,12 @@ export default function AICounselorClient({ starterQuestions }: { starterQuestio
             </div>
             <form onSubmit={handleLeadSubmit} className="space-y-3">
               <input type="text" placeholder="Your Name" value={leadName} onChange={e => setLeadName(e.target.value)}
-                className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" required />
+                className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#024692]/30" required />
               <input type="tel" placeholder="WhatsApp / Phone Number" value={leadPhone} onChange={e => setLeadPhone(e.target.value)}
-                className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" required />
+                className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#024692]/30" required />
               <ConsentCheckbox id="aic-consent" checked={leadConsent} onChange={setLeadConsent} purpose="a counselling callback" compact />
               <button type="submit" disabled={leadSubmitting || !leadConsent}
-                className="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-2.5 rounded-xl text-sm transition-colors disabled:opacity-50">
+                className="w-full rounded-xl bg-[#E0170F] py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#C90D11] disabled:opacity-50">
                 {leadSubmitting ? "Saving…" : "Continue Chatting →"}
               </button>
               <button type="button" onClick={() => { setShowLeadGate(false); setLeadSubmitted(true) }}
@@ -195,14 +197,14 @@ export default function AICounselorClient({ starterQuestions }: { starterQuestio
                 sendMessage()
               }
             }}
-            placeholder="Ask about Pune colleges, courses, exams, career paths…"
+            placeholder="Ask about colleges, courses, exams, career paths…"
             rows={1}
-            className="flex-1 resize-none border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 max-h-28"
+            className="max-h-28 flex-1 resize-none rounded-xl border border-gray-200 bg-[#F6F8FB] px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#024692]/30"
           />
           <button
             onClick={() => sendMessage()}
             disabled={loading || !input.trim()}
-            className="shrink-0 bg-orange-500 hover:bg-orange-600 disabled:bg-gray-200 text-white rounded-xl p-2.5 transition-colors"
+            aria-label="Send" className="shrink-0 rounded-xl bg-[#E0170F] p-2.5 text-white transition-colors hover:bg-[#C90D11] disabled:bg-gray-200"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />

@@ -84,14 +84,15 @@ export default function CareerQuiz() {
   return (
     <div ref={topRef} className="scroll-mt-28">
       {phase === "intro" && (
-        <div className="quiz-page-in grid gap-8 rounded-3xl bg-white p-6 ring-1 ring-gray-200 sm:p-8 md:grid-cols-[1.4fr_1fr] md:items-center">
+        <div className="quiz-page-in grid gap-8 rounded-3xl bg-gradient-to-br from-rose-50/70 via-white to-blue-50/70 p-6 shadow-sm ring-1 ring-gray-200 sm:p-9 md:grid-cols-[1.4fr_1fr] md:items-center">
           <div>
-          <h2 className="text-2xl font-bold text-[#012858]">Find out which path fits you</h2>
+          <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-[#012858] shadow-sm ring-1 ring-gray-200">⏱ About 8 minutes · 48 statements · Free</p>
+          <h2 className="mt-3 text-2xl font-extrabold text-[#012858] sm:text-3xl">Find out which <span className="bg-gradient-to-r from-[#E0170F] to-[#024692] bg-clip-text text-transparent">path fits you</span></h2>
           <p className="mt-2 text-gray-700">48 short statements, about 8 minutes. You rate how much each one sounds like you. We turn your answers into your interest profile, your strengths and the study paths that fit best, with the exams and colleges to look at next.</p>
           <ul className="mt-5 grid gap-3 text-sm text-gray-800 sm:grid-cols-3">
-            <li className="rounded-2xl bg-[#F1F4F9] p-4"><strong className="block text-[#012858]">36 interest statements</strong>Six kinds of work, six statements each.</li>
-            <li className="rounded-2xl bg-[#F1F4F9] p-4"><strong className="block text-[#012858]">12 strength statements</strong>How you rate your own skills.</li>
-            <li className="rounded-2xl bg-[#F1F4F9] p-4"><strong className="block text-[#012858]">Private by default</strong>Answers stay in your browser. Nothing is sent to us.</li>
+            <li className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-200"><span className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-lg" aria-hidden="true">🧭</span><strong className="block text-[#012858]">36 interest statements</strong>Six kinds of work, six statements each.</li>
+            <li className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-200"><span className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-rose-50 text-lg" aria-hidden="true">💪</span><strong className="block text-[#012858]">12 strength statements</strong>How you rate your own skills.</li>
+            <li className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-200"><span className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-lg" aria-hidden="true">🔒</span><strong className="block text-[#012858]">Private by default</strong>Answers stay in your browser. Nothing is sent to us.</li>
           </ul>
           <p className="mt-5 rounded-2xl bg-amber-50 p-4 text-sm leading-relaxed text-amber-950 ring-1 ring-amber-200">
             <strong>Please read:</strong> this is a guidance tool, not a clinical or diagnostic test, and it is not a validated psychometric instrument. It shows your interests and self-rated strengths today. They can change. Use it to start a conversation with a counsellor, a teacher and your family, not to make a final decision.
@@ -107,7 +108,7 @@ export default function CareerQuiz() {
             )}
           </div>
           </div>
-          <div className="hidden md:block">
+          <div className="hidden rounded-3xl bg-white p-4 shadow-sm ring-1 ring-gray-200 md:block">
             <RiasecHex scores={{ R: 38, I: 82, A: 55, S: 30, E: 64, C: 46 }} label="Example of the interest shape you will get at the end" />
             <p className="mt-2 text-center text-xs text-gray-600">An example shape. Yours will be different.</p>
           </div>

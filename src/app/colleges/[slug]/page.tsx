@@ -1,9 +1,10 @@
 import { collegeHref } from "@/lib/collegeHref"
-import { scrubCollege, scrubDetails } from "@/lib/verified"
+import { scrubCollege, scrubDetails, scrubArticle } from "@/lib/verified"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import { colleges, getCollegeBySlug } from "@/data/colleges"
+import { noidaColleges } from "@/data/noidaColleges"
 
 export const revalidate = 300 // ISR, re-render every 5 min; on-demand revalidation via admin also busts this
 import { getCollegeBySlug as getDBCollege, DBCollege, CollegeDetails } from "@/lib/db"
@@ -12,6 +13,11 @@ import CollegeAtAGlance from "@/components/seo/CollegeAtAGlance"
 import { titleName, generateMetadata as genMeta, generateBreadcrumbSchema, generateCollegeSchema, generateCollegeWebPageSchema, generateFAQSchema, generateHowToSchema } from "@/lib/seo"
 import type { College } from "@/types"
 import { safeJsonLd } from "@/lib/jsonld"
+import { getFilterPage, allFilterPageSlugs, cityOf } from "@/lib/filterPages"
+import { slugValue } from "@/lib/filterContent"
+import { getOnlineUniversityForCollege } from "@/lib/onlineUniversities"
+import FilterPageView, { filterPageMetadata } from "@/components/colleges/FilterPageView"
+import { parseCsv, parseKeyValueLines, parseLatestUpdates, parseCoursesFeesTable, parseOnlinePrograms } from "@/lib/collegeContent"
 
 // ─── details normalisation helpers ────────────────────────────────────────────
 // The admin form saves plain text; the structured CollegeDetails type expects
@@ -155,9 +161,51 @@ function normalizeDetails(raw: CollegeDetails | undefined): CollegeDetails | und
     if (parsed.length) out.admission_process = parsed
   }
 
+  // ── Long-form content (admin plain text → structured) ──
+  const o = out as Record<string, unknown>
+  const accr = parseCsv(r.accreditations)
+  o.accreditations = accr.length ? accr : undefined
+  const updates = parseLatestUpdates(r.latest_updates)
+  o.latest_updates = updates.length ? updates : undefined
+  const hl = parseKeyValueLines(r.highlights_table)
+  o.highlights_table = hl.length ? hl : undefined
+  const ph = parseKeyValueLines(r.placement_highlights)
+  o.placement_highlights = ph.length ? ph : undefined
+  if (!out.courses_fees?.length) {
+    const rows = parseCoursesFeesTable(r.courses_fees_table)
+    if (rows.length) out.courses_fees = rows
+  }
+  if (!Array.isArray(r.online_programs)) {
+    const online = parseOnlinePrograms(r.online_programs)
+    o.online_programs = online.length ? online : undefined
+  }
+  if (!Array.isArray(r.online_approvals)) {
+    const oa = parseCsv(r.online_approvals)
+    o.online_approvals = oa.length ? oa : undefined
+  }
+  // Text fields: keep only non-empty strings
+  for (const k of ['online_content', 'online_url', 'info_content', 'courses_content', 'admission_content', 'cutoff_content', 'placement_content', 'infrastructure_content', 'rankings_content', 'brochure_url', 'apply_url', 'updated_on', 'updated_by', 'reviewed_by']) {
+    if (typeof r[k] !== 'string' || !(r[k] as string).trim()) o[k] = undefined
+  }
+
   return out
 }
 // ─────────────────────────────────────────────────────────────────────────────
+
+const ARTICLE_KEYS = ['online_content', 'info_content', 'courses_content', 'admission_content', 'cutoff_content', 'placement_content', 'infrastructure_content', 'rankings_content'] as const
+
+/** Apply the verified-data policy, but scrub long-form articles line-by-line so markdown tables/lists survive. */
+function scrubRichDetails(details: CollegeDetails | undefined): CollegeDetails | undefined {
+  if (!details) return details
+  const d = details as Record<string, unknown>
+  const articles: Record<string, string> = {}
+  for (const k of ARTICLE_KEYS) {
+    if (typeof d[k] === 'string') articles[k] = scrubArticle(d[k] as string)
+  }
+  const scrubbed = scrubDetails(details) as Record<string, unknown>
+  for (const [k, v] of Object.entries(articles)) scrubbed[k] = v || undefined
+  return scrubbed as CollegeDetails
+}
 
 function mapDBToCollege(db: DBCollege): College {
   return {
@@ -170,8 +218,10 @@ function mapDBToCollege(db: DBCollege): College {
     affiliation:      db.affiliation ?? '',
     naac:             (db.naac_grade as College['naac']) ?? 'A',
     nirfRank:         db.nirf_rank ?? null,
-    location:         db.city ? `${db.city}, Maharashtra` : 'Pune, Maharashtra',
-    address:          db.address ?? db.city ?? 'Pune',
+    location:         db.city ? [db.city, db.state].filter(Boolean).join(', ') : (db.address ?? ''),
+    city:             db.city || undefined,
+    state:            db.state || undefined,
+    address:          db.address ?? db.city ?? '',
     courses:          db.courses ?? [],
     specializations:  db.specializations ?? [],
     feesRange:        { min: db.fees_min ?? 0, max: db.fees_max ?? 0 },
@@ -216,6 +266,11 @@ export async function generateStaticParams() {
     }
   } catch { /* ignore: backend not running yet */ }
 
+  // Full static filter pages (colleges-in-india, engineering-colleges-in-pune, ...)
+  for (const slug of await allFilterPageSlugs()) {
+    if (!slugSet.has(slug)) { localSlugs.push({ slug }); slugSet.add(slug) }
+  }
+
   return localSlugs
 }
 
@@ -232,14 +287,14 @@ async function resolveCollege(slug: string): Promise<{ college: College; details
           ? { faqs: dbCollege.faqs }
           : undefined
       const details = normalizeDetails(rawDetails)
-      return { college: scrubCollege(mapDBToCollege(dbCollege)), details: scrubDetails(details) }
+      return { college: scrubCollege(mapDBToCollege(dbCollege)), details: scrubRichDetails(details) }
     }
   } catch {
     // ignore DB errors, fall through
   }
 
   // 2. Try local static data
-  const local = getCollegeBySlug(slug)
+  const local = getCollegeBySlug(slug) ?? noidaColleges.find((c) => c.slug === slug)
   if (local) return { college: local, details: local.details }
 
   return null
@@ -248,7 +303,10 @@ async function resolveCollege(slug: string): Promise<{ college: College; details
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const resolved = await resolveCollege(slug)
-  if (!resolved) return {}
+  if (!resolved) {
+    const fp = await getFilterPage(slug)
+    return fp ? filterPageMetadata(fp) : {}
+  }
   const { college } = resolved
 
   const nirfText   = college.nirfRank ? `, NIRF #${college.nirfRank}` : ""
@@ -265,8 +323,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
                      college.stream === "Law" ? " Law" :
                      college.stream === "Architecture" ? " Architecture" : ""
   const where      = `${college.location ?? ""} ${college.address ?? ""} ${slug}`
-  const cityName   = /greater[ -]noida/i.test(where) ? "Greater Noida" : /noida/i.test(where) ? "Noida" : "Pune"
-  const exam1      = college.entranceExams[0] ?? "MHT-CET"
+  const cityName   = college.city || (/greater[ -]noida/i.test(where) ? "Greater Noida" : /noida/i.test(where) ? "Noida" : (college.location ?? "").split(",").map((x) => x.trim()).filter(Boolean).find((x) => !/maharashtra|uttar pradesh|india/i.test(x) && !/\d/.test(x)) || "India")
+  const exam1      = college.entranceExams[0] ?? "entrance exam"
   const exam2      = college.entranceExams[1] ? ` / ${college.entranceExams[1]}` : ""
   // Title: College Name 2026 | NAAC + NIRF | Fees, Cutoff & Admission — max ~65 chars readable
   const titleParts = [titleName(college), "2026", naacText ? `${naacText}${nirfText}` : nirfText.slice(2), "Fees, Cutoff & Admission"].filter(Boolean)
@@ -293,12 +351,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `${college.shortName.toLowerCase()} scholarship`,
       `${college.shortName.toLowerCase()} courses`,
       `${college.shortName.toLowerCase()} reviews`,
-      `best ${college.stream.toLowerCase()} colleges in pune`,
-      `${college.type.toLowerCase()} ${college.stream.toLowerCase()} college pune`,
-      "colleges in pune 2026",
-      "pune college admission 2026",
-      ...(college.entranceExams.map(e => `${e.toLowerCase()} colleges pune`)),
-      ...(college.nirfRank ? [`nirf rank ${college.nirfRank} pune`] : []),
+      `best ${college.stream.toLowerCase()} colleges in ${cityName.toLowerCase()}`,
+      ...(college.entranceExams.map(e => `${e.toLowerCase()} colleges ${cityName.toLowerCase()}`)),
     ],
   })
 }
@@ -306,8 +360,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CollegePage({ params }: Props) {
   const { slug } = await params
   const resolved = await resolveCollege(slug)
-  if (!resolved) notFound()
+  if (!resolved) {
+    const fp = await getFilterPage(slug)
+    if (fp) return <FilterPageView def={fp} />
+    notFound()
+  }
   const { college, details } = resolved
+  const cityName = college.city || (college.location ?? "").split(",").map((x) => x.trim()).filter(Boolean).find((x) => !/maharashtra|uttar pradesh|india/i.test(x) && !/d/.test(x)) || "India"
 
   const breadcrumb = generateBreadcrumbSchema([
     { name: "Home", url: "/" },
@@ -335,6 +394,9 @@ export default async function CollegePage({ params }: Props) {
     reviewCount: college.reviewCount,
     slug,
     reviews: college.reviews ?? [],
+    location: college.location,
+    city: college.city,
+    state: college.state,
   })
 
   const webPageSchema = generateCollegeWebPageSchema({
@@ -348,6 +410,7 @@ export default async function CollegePage({ params }: Props) {
     feesMax: college.feesRange.max || undefined,
     avgPlacement: college.avgPlacement || undefined,
     entranceExams: college.entranceExams,
+    location: college.location,
   })
 
   // HowTo schema from admission_process details — surfaces in AI step snippets
@@ -396,7 +459,13 @@ export default async function CollegePage({ params }: Props) {
 
   // Similar colleges — same stream, the next 4 after this one in the list (wrapping around), so
   // every profile in a stream gets internal links instead of the same first four colleges
-  const sameStream = colleges.filter((c) => c.stream === college.stream)
+  // Prefer colleges in the same city; fall back to the same stream across India
+  const pool = [...colleges, ...noidaColleges].filter((c, i, a) => a.findIndex((x) => x.slug === c.slug) === i && c.stream === college.stream)
+  const myCity = cityOf(college)
+  const sameCity = myCity ? pool.filter((c) => cityOf(c) === myCity) : []
+  const useCity = sameCity.length > 1
+  const sameStream = useCity ? sameCity : pool
+  const similarPlace = useCity ? myCity : "India"
   const at = sameStream.findIndex((c) => c.slug === slug)
   const similarColleges = sameStream.length <= 1
     ? []
@@ -405,29 +474,32 @@ export default async function CollegePage({ params }: Props) {
   // Stream hub URL mapping
   // Comparison page chips — extend as new vs-pages are created
   const comparePages: Record<string, { label: string; href: string }[]> = {
-    "coep-college-of-engineering-pune":              [{ label: "COEP vs PICT", href: "/coep-vs-pict-pune" }],
-    "pict-pune-institute-of-computer-technology":    [{ label: "COEP vs PICT", href: "/coep-vs-pict-pune" }],
-    "sibm-symbiosis-institute-business-management-pune": [{ label: "SIBM vs SCMHRD", href: "/sibm-vs-scmhrd-pune" }],
-    "vit-pune-vishwakarma-institute-of-technology":  [{ label: "VIT Pune vs MIT-WPU", href: "/vit-pune-vs-mit-wpu" }],
-    "mit-wpu-mit-world-peace-university":            [{ label: "VIT Pune vs MIT-WPU", href: "/vit-pune-vs-mit-wpu" }],
+    "coep-college-of-engineering-pune":              [{ label: "COEP vs PICT", href: "/compare" }],
+    "pict-pune-institute-of-computer-technology":    [{ label: "COEP vs PICT", href: "/compare" }],
+    "sibm-symbiosis-institute-business-management-pune": [{ label: "SIBM vs SCMHRD", href: "/compare" }],
+    "vit-pune-vishwakarma-institute-of-technology":  [{ label: "VIT Pune vs MIT-WPU", href: "/compare" }],
+    "mit-wpu-mit-world-peace-university":            [{ label: "VIT Pune vs MIT-WPU", href: "/compare" }],
   }
   const compareLinks = comparePages[slug] ?? []
 
-  const streamHubMap: Record<string, string> = {
-    Engineering:   "/engineering-colleges-pune",
-    MBA:           "/mba-colleges-pune",
-    Medical:       "/medical-colleges-pune",
-    Law:           "/law-colleges-pune",
-    Design:        "/design-colleges-pune",
-    Arts:          "/arts-colleges-pune",
-    Science:       "/science-colleges-pune",
-    Commerce:      "/commerce-colleges-pune",
-    Pharmacy:      "/pharmacy-colleges-pune",
-    Architecture:  "/architecture-colleges-pune",
-    BBA:           "/bba-colleges-pune",
-    BCA:           "/bca-colleges-pune",
-  }
-  const streamHub = streamHubMap[college.stream] ?? "/colleges"
+  const hubSlug = `${slugValue(college.stream)}-colleges-in-${slugValue(similarPlace)}`
+  const streamHub = (await allFilterPageSlugs()).includes(hubSlug) ? `/colleges/${hubSlug}` : `/colleges?stream=${encodeURIComponent(college.stream)}`
+
+  // Online Degrees tab: a linked online university (online_universities.college_slug) wins over the college's own text fields
+  const onlineUni = await getOnlineUniversityForCollege(slug)
+  const profileDetails: CollegeDetails | undefined = onlineUni && onlineUni.programs.length
+    ? {
+        ...(details ?? {}),
+        online_programs: onlineUni.programs.map((p) => ({
+          program: p.name, level: p.level ?? "", duration: p.duration ?? "", eligibility: p.eligibility ?? "",
+          fees: p.total_fees ? `₹${p.total_fees.toLocaleString("en-IN")}` : "", specializations: p.specializations, approvals: [],
+          href: `/online-universities/${onlineUni.slug}/${p.slug}`,
+        })),
+        online_approvals: onlineUni.approvals,
+        online_url: onlineUni.website_url ?? undefined,
+        online_page: `/online-universities/${onlineUni.slug}`,
+      } as CollegeDetails
+    : details
 
   return (
     <>
@@ -439,7 +511,7 @@ export default async function CollegePage({ params }: Props) {
         <script id="howto-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(howToSchema) }} />
       )}
       <div className="bg-surface min-h-screen">
-        <CollegeProfile college={college} details={details} />
+        <CollegeProfile college={college} details={profileDetails} />
         <CollegeAtAGlance college={college} />
 
         {/* ── Server-rendered FAQ section — always visible to AI crawlers ──────
@@ -473,7 +545,7 @@ export default async function CollegePage({ params }: Props) {
             <div className="max-w-[calc(var(--container-7xl)+3rem)] mx-auto px-4 sm:px-6">
               <div className="flex items-center justify-between mb-5">
                 <h2 className="text-lg font-bold text-gray-900">
-                  Similar {college.stream} Colleges in Pune
+                  Similar {college.stream} Colleges in {similarPlace}
                 </h2>
                 <Link href={streamHub} className="text-sm text-orange-600 hover:text-orange-700 font-semibold">
                   View all →

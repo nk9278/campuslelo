@@ -34,7 +34,7 @@ const rows: { aspect: string; mba: string; pgdm: string }[] = [
 const faqs = [
   { question: "Is PGDM equivalent to MBA?", answer: "Not automatically. A PGDM is a diploma. The Association of Indian Universities (AIU) grants MBA equivalence to specific PGDM programmes for admission to higher studies, usually for a fixed period. Check whether your programme currently holds AIU equivalence if you plan a PhD or a job that asks for an \"MBA or equivalent\"." },
   { question: "Which is better, MBA or PGDM?", answer: "Neither is better by label. Compare the specific programme: approvals and accreditation, faculty, curriculum, placement reports with sources, total fees and the exams it accepts." },
-  { question: "Do I need MAH MBA CET for PGDM colleges in Pune?", answer: "No. MAH MBA CET is used for MBA/MMS programmes admitted through Maharashtra's CAP. PGDM institutes set their own accepted exams, which may or may not include MAH-CET." },
+  { question: "Do I need MAH MBA CET for PGDM colleges in India?", answer: "No. MAH MBA CET is used for MBA/MMS programmes admitted through Maharashtra's CAP. PGDM institutes set their own accepted exams, which may or may not include MAH-CET." },
   { question: "What should I check before joining a PGDM?", answer: "Check the institute's current AICTE approval for the PGDM programme and intake, any NBA accreditation, whether AIU equivalence is in force (if that matters to you), and audited placement data." },
 ]
 
@@ -132,8 +132,8 @@ export default function MbaVsPgdmPage() {
               ))}
             </div>
             <div className="flex flex-wrap gap-3 mt-4 text-sm">
-              <Link href="/mba-colleges-pune" className="font-semibold text-orange-600 hover:underline">MBA colleges in Pune →</Link>
-              <Link href="/pgdm-colleges-pune" className="font-semibold text-orange-600 hover:underline">PGDM colleges in Pune →</Link>
+              <Link href="/colleges/mba-colleges-in-pune" className="font-semibold text-orange-600 hover:underline">MBA colleges in India →</Link>
+              <Link href="/colleges/mba-colleges-in-pune" className="font-semibold text-orange-600 hover:underline">PGDM colleges in India →</Link>
               <Link href="/pgdm-colleges-noida" className="font-semibold text-orange-600 hover:underline">PGDM colleges in Noida →</Link>
             </div>
           </section>

@@ -46,3 +46,5 @@ Unused components and data, one-off clean-up scripts, the local leads database (
 
 ## Database
 Open the Supabase SQL editor and run the files in `database/` in order. `01-full-schema.sql` seeds one admin user: replace `CHANGE_ME_BEFORE_USE` with a strong password before running it.
+
+# newcampuslelo

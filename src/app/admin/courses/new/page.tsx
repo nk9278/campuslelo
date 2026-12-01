@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { createAdminClient } from '@/lib/supabase/admin'
+import { createAdminClient } from '@/lib/db/client'
 import CourseForm from '@/components/admin/CourseForm'
 
 export default async function NewCoursePage({

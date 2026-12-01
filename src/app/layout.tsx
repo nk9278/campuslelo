@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, Fraunces } from "next/font/google"
 import "./globals.css"
 import Header from "@/components/layout/Header"
 import Footer from "@/components/layout/Footer"
+import SiteToolBanner from "@/components/promo/SiteToolBanner"
 import { CompareFloatingBar } from "@/components/ui/CompareButton"
 import LeadWidgets from "@/components/leads/LeadWidgets"
 
@@ -31,39 +32,32 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "https://campuslelo.com"),
   title: {
-    default: "Best Colleges in Pune 2026 | CampusLelo. AI-Powered Discovery",
+    default: "CampusLelo: Colleges, Courses, Exams & Cutoffs Across India 2026",
     template: "%s | CampusLelo",
   },
-  description: "India's AI-powered college discovery portal for Pune. Find and compare engineering, MBA, medical, and arts colleges in Pune with real fees, placements, NAAC grades, and student reviews.",
+  description: "Compare colleges, courses, entrance exams and cutoffs across India, with a focus on Delhi NCR, Uttar Pradesh, Uttarakhand, Pune and Bengaluru. Every fee, date and cutoff links to its source. Free counselling.",
   keywords: [
-    "colleges in pune",
-    "colleges in pune 2026",
-    "best college in pune",
-    "best college in pune 2026",
-    "best colleges in pune 2026",
-    "top colleges in pune 2026",
-    "college in pune",
-    "pune college list 2026",
-    "engineering colleges pune",
-    "engineering colleges in pune 2026",
-    "best engineering college in pune 2026",
-    "mba colleges pune",
-    "best mba colleges in pune 2026",
-    "medical colleges pune 2026",
-    "arts colleges in pune 2026",
-    "bca colleges in pune 2026",
-    "bba colleges in pune 2026",
-    "naac a+ colleges in pune 2026",
-    "nirf ranked colleges pune 2026",
-    "college admission pune 2026",
-    "mht-cet colleges pune 2026",
-    "pune university colleges",
-    "sppu affiliated colleges 2026",
-    "government colleges in pune 2026",
-    "private colleges in pune 2026",
-    "top 10 colleges in pune 2026",
-    "colleges in pune with fees 2026",
-    "low fee colleges pune 2026",
+    "colleges in india",
+    "colleges in india 2026",
+    "best colleges in india 2026",
+    "college admission 2026",
+    "engineering colleges in india",
+    "mba colleges in india",
+    "medical colleges in india",
+    "colleges in delhi ncr",
+    "colleges in noida",
+    "colleges in greater noida",
+    "mba colleges in delhi ncr",
+    "colleges in uttar pradesh",
+    "colleges in uttarakhand",
+    "colleges in dehradun",
+    "colleges in lucknow",
+    "colleges in bangalore",
+    "cat cutoff 2026",
+    "college cutoff 2026",
+    "college predictor 2026",
+    "courses after 12th",
+    "entrance exams 2026",
   ],
   authors: [{ name: "CampusLelo Editorial Team" }],
   creator: "CampusLelo",
@@ -101,7 +95,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "CampusLelo: Best Colleges in Pune 2026",
+        alt: "CampusLelo: colleges, courses, exams and cutoffs across India",
       },
     ],
   },
@@ -127,26 +121,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-P8MN7G8X');` }} />
         {/* Geo tags */}
-        <meta name="geo.region" content="IN-MH" />
-        <meta name="geo.placename" content="Pune" />
-        <meta name="geo.position" content="18.5204;73.8567" />
-        <meta name="ICBM" content="18.5204, 73.8567" />
+        <meta name="geo.region" content="IN" />
+        <meta name="geo.placename" content="India" />
 
         {/* AIO / GEO — AI Overview + Generative Engine Optimization */}
         {/* These help AI models (ChatGPT, Claude, Perplexity, Gemini) understand site context */}
-        <meta name="subject" content="College Education in Pune, Maharashtra, India" />
+        <meta name="subject" content="College education and admissions in India" />
         <meta name="topic" content="Higher Education, College Admissions, Entrance Exams" />
         <meta name="classification" content="Education" />
-        <meta name="category" content="Education, Colleges, Pune, Maharashtra" />
-        <meta name="coverage" content="Pune, Maharashtra, India" />
-        <meta name="target" content="Students, Parents seeking college admission in Pune" />
+        <meta name="category" content="Education, Colleges, Courses, Entrance Exams, India" />
+        <meta name="coverage" content="India" />
+        <meta name="target" content="Students and parents seeking college admission in India" />
         <meta name="HandheldFriendly" content="True" />
         <meta name="MobileOptimized" content="320" />
-        <meta name="abstract" content="CampusLelo profiles 108+ colleges in Pune, engineering, MBA, medical, law, design. Compare fees ₹8K–₹22L/yr, NIRF ranks, NAAC grades, 2026 cutoffs, and placement data. Free AI counsellor." />
-        <meta name="pagename" content="CampusLelo: Best Colleges in Pune 2026" />
+        <meta name="abstract" content="CampusLelo compares colleges, courses, entrance exams and cutoffs across India, with a focus on Delhi NCR, Uttar Pradesh, Uttarakhand, Pune and Bengaluru. Every figure links to its source." />
+        <meta name="pagename" content="CampusLelo: Colleges Across India 2026" />
         <meta name="identifier-URL" content="https://campuslelo.com" />
         <meta name="revisit-after" content="3 days" />
-        <meta name="language" content="English, Hindi, Marathi" />
+        <meta name="language" content="English, Hindi" />
         <meta name="content-language" content="en-IN" />
 
         {/* AI content discovery links */}
@@ -165,6 +157,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <main id="main-content" tabIndex={-1} className="flex-1 pt-14 outline-none" style={{ marginTop: "var(--leadbar-h, 0px)" }}>
           {children}
         </main>
+        <SiteToolBanner />
         <Footer />
         <CompareFloatingBar />
         <LeadWidgets />

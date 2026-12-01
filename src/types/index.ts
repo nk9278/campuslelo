@@ -24,6 +24,8 @@ export interface College {
   naac: "A++" | "A+" | "A" | "B++" | "B+"
   nirfRank: number | null
   location: string
+  city?: string   // set for database colleges so city/state pages work anywhere in India
+  state?: string
   address: string
   courses: string[]
   specializations: string[]

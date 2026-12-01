@@ -266,7 +266,7 @@ export default function RegionMbaPage({ path }: { path: string }) {
               {siblings.map(({ href, def: d }) => (
                 <li key={href}><Link href={href} className="group flex items-center justify-between gap-2 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-gray-800 ring-1 ring-gray-200 transition hover:-translate-y-0.5 hover:text-[#012858] hover:ring-[#012858]">{siblingLabel(href, d)} <ArrowRight className="h-4 w-4 shrink-0 text-[#C90D11] transition-transform group-hover:translate-x-1" aria-hidden="true" /></Link></li>
               ))}
-              <li><Link href="/mba-colleges-in-pune" className="group flex items-center justify-between gap-2 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-gray-800 ring-1 ring-gray-200 transition hover:-translate-y-0.5 hover:text-[#012858] hover:ring-[#012858]">MBA colleges in Pune <ArrowRight className="h-4 w-4 shrink-0 text-[#C90D11] transition-transform group-hover:translate-x-1" aria-hidden="true" /></Link></li>
+              <li><Link href="/colleges/mba-colleges-in-india" className="group flex items-center justify-between gap-2 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-gray-800 ring-1 ring-gray-200 transition hover:-translate-y-0.5 hover:text-[#012858] hover:ring-[#012858]">MBA colleges in India <ArrowRight className="h-4 w-4 shrink-0 text-[#C90D11] transition-transform group-hover:translate-x-1" aria-hidden="true" /></Link></li>
             </ul>
           </section>
         </div>

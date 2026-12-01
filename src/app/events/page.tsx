@@ -5,21 +5,11 @@ import { Calendar, MapPin, Clock, ExternalLink, ChevronRight, Bell, GraduationCa
 import { safeJsonLd } from "@/lib/jsonld"
 
 export const metadata: Metadata = genMeta({
-  title: "Pune College Events 2026: Open Days, Fests, Expos",
-  description: "Upcoming college events in Pune 2026, open days, admission counselling, tech fests, MBA events, entrance exam dates & education fairs. Stay updated with CampusLelo.",
+  title: "College Events 2026: Open Days, Fests, Expos",
+  description: "Upcoming college events in India 2026, open days, admission counselling, tech fests, MBA events, entrance exam dates & education fairs. Stay updated with CampusLelo.",
   path: "/events",
   keywords: [
-    "pune college events 2026",
-    "college admission open day pune",
-    "education fair pune 2026",
-    "pune college fest 2026",
-    "mba admission events pune",
-    "engineering college open house pune",
-    "college counselling events pune",
-    "symbiosis open day 2026",
-    "mit pune events",
-    "pune college admission dates 2026",
-  ],
+    "symbiosis open day 2026"],
 })
 
 export const revalidate = 3600
@@ -79,7 +69,7 @@ const upcomingEvents = [
     displayDate: "5–6 April 2026",
     time: "10:00 AM: 6:00 PM",
     venue: "Pune International Exhibition Centre (PIEC), Nagar Road",
-    description: "Meet 80+ Pune colleges under one roof. Compare B.Tech, MBA, BBA, BCA, Law, Design programmes. Spot admissions, scholarship announcements & expert counselling.",
+    description: "Meet 80+ colleges under one roof. Compare B.Tech, MBA, BBA, BCA, Law, Design programmes. Spot admissions, scholarship announcements & expert counselling.",
     streams: ["All Streams"],
     registrationLink: "#register",
     isFeatured: true,
@@ -109,7 +99,7 @@ const upcomingEvents = [
     displayDate: "July–September 2026",
     time: "—",
     venue: "Online Registration",
-    description: "CAT 2026 registration window. Required for admission to IIMs and top MBA colleges including SIBM Pune, SCMHRD. Start your CAT prep early for Pune MBA seats.",
+    description: "CAT 2026 registration window. Required for admission to IIMs and top MBA colleges including SIBM Pune, SCMHRD. Start your CAT prep early across India MBA seats.",
     streams: ["MBA"],
     registrationLink: "/exams/cat",
     isFeatured: false,
@@ -124,7 +114,7 @@ const upcomingEvents = [
     displayDate: "28 March 2026",
     time: "10:00 AM: 3:00 PM",
     venue: "VIT Campus, Bibwewadi, Pune",
-    description: "VIT Pune open day for B.Tech admissions. Lab tours, placement data presentation, faculty Q&A and direct interaction with current students.",
+    description: "VIT open day for B.Tech admissions. Lab tours, placement data presentation, faculty Q&A and direct interaction with current students.",
     streams: ["Engineering"],
     registrationLink: "https://vit.edu",
     isFeatured: false,
@@ -156,11 +146,11 @@ const categoryColors: Record<string, string> = {
 }
 
 const faqs = [
-  { question: "When do Pune college admissions open for 2026?", answer: "Most Pune college admissions for 2026 open between March and June. Engineering admissions via MHT-CET/JEE open in April–May. MBA admissions via CAT/SNAP/MAH-MBA-CET open January–April. Degree colleges open in June–July after HSC results." },
-  { question: "Which are the biggest college events in Pune in 2026?", answer: "Major Pune college events in 2026 include: Symbiosis Open Day (March), Pune Education Fair (April), COEP Techfiesta (Feb–March), MIT-WPU Counselling Day (March), and TechIgnite at VIT Pune. These events are ideal for meeting college representatives directly." },
-  { question: "How can I register for Pune college open days?", answer: "Most Pune college open days require prior registration on the college website. You can also WhatsApp CampusLelo at +91 77538 31118 for direct registration assistance and reminders before each event." },
+  { question: "When do college admissions open for 2026?", answer: "Most college admissions for 2026 open between March and June. Engineering admissions via MHT-CET/JEE open in April–May. MBA admissions via CAT/SNAP/MAH-MBA-CET open January–April. Degree colleges open in June–July after HSC results." },
+  { question: "Which are the biggest college events in India in 2026?", answer: "Major college events in 2026 include: Symbiosis Open Day (March), Pune Education Fair (April), COEP Techfiesta (Feb–March), MIT-WPU Counselling Day (March), and TechIgnite at VIT Pune. These events are ideal for meeting college representatives directly." },
+  { question: "How can I register for college open days?", answer: "Most college open days require prior registration on the college website. You can also WhatsApp CampusLelo at +91 77538 31118 for direct registration assistance and reminders before each event." },
   { question: "What is the Pune Education Fair and when does it happen?", answer: "The Pune Education Fair is an annual event where 80+ colleges from Pune set up stalls for student interaction. It typically happens in March–April at Pune International Exhibition Centre (Nagar Road). Students can compare colleges, get spot admission info and collect brochures." },
-  { question: "Are there MBA-specific events in Pune in 2026?", answer: "Yes: SNAP 2026 (December), CAT 2026 (November), MAH-MBA-CET 2026 (March), Symbiosis Open Day (March) and MIT-SOM counselling events are key MBA events. SIBM and SCMHRD also conduct campus visits for shortlisted candidates after SNAP scores." },
+  { question: "Are there MBA-specific events in India in 2026?", answer: "Yes: SNAP 2026 (December), CAT 2026 (November), MAH-MBA-CET 2026 (March), Symbiosis Open Day (March) and MIT-SOM counselling events are key MBA events. SIBM and SCMHRD also conduct campus visits for shortlisted candidates after SNAP scores." },
 ]
 
 export default function EventsPage() {
@@ -188,10 +178,10 @@ export default function EventsPage() {
             <div className="max-w-2xl">
               <p className="text-xs font-bold tracking-widest uppercase mb-2" style={{ color: "#C90D11" }}>— UPCOMING EVENTS</p>
               <h1 className="text-3xl sm:text-4xl font-bold mb-3" style={{ color: "#011B40" }}>
-                Pune College Events 2026
+                College Events 2026
               </h1>
               <p className="text-base text-gray-500 mb-6">
-                Open days, admission fairs, entrance exam dates, tech fests and counselling events, everything happening at top Pune colleges in 2026.
+                Open days, admission fairs, entrance exam dates, tech fests and counselling events, everything happening at top colleges in 2026.
               </p>
               <div className="flex flex-wrap gap-3">
                 {["Open Day", "Admission Counselling", "Education Fair", "Entrance Exam", "Tech Fest"].map(tag => (
@@ -207,7 +197,7 @@ export default function EventsPage() {
           <div className="max-w-[calc(var(--container-7xl)+3rem)] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="flex items-center gap-3 text-white">
               <Bell className="w-5 h-5 text-orange-400 flex-shrink-0" />
-              <p className="text-sm font-medium">Get WhatsApp reminders before every Pune college event, free</p>
+              <p className="text-sm font-medium">Get WhatsApp reminders before every college event, free</p>
             </div>
             <a href="https://wa.me/917753831118?text=Hi!%20Please%20send%20me%20Pune%20college%20event%20reminders%20for%202026."
               target="_blank" rel="noopener noreferrer"
@@ -307,7 +297,7 @@ export default function EventsPage() {
                 <div className="space-y-2">
                   {[
                     { label: "Admission Guide 2026",     href: "/admission-guide",   icon: FileText },
-                    { label: "Placements in Pune",       href: "/colleges",        icon: Building2 },
+                    { label: "Placements in India",       href: "/colleges",        icon: Building2 },
                     { label: "Scholarships 2026",        href: "/scholarships",      icon: GraduationCap },
                     { label: "Entrance Exams",           href: "/exams",             icon: FileText },
                     { label: "College Predictor",        href: "/predictor",         icon: GraduationCap },

@@ -4,6 +4,7 @@ import { generateMetadata as genMeta, generateBreadcrumbSchema, generateFAQSchem
 import { safeJsonLd } from "@/lib/jsonld"
 import { QuickAnswer } from "@/components/exams/MbaExamPage"
 import CareerQuiz from "@/components/career/CareerQuiz"
+import { ToolHeader, MoreTools, TOOL_CONTAINER } from "@/components/tools/ToolLayout"
 import RelatedMbaSearches from "@/components/mba/RelatedMbaSearches"
 
 export const revalidate = 3600
@@ -45,17 +46,13 @@ export default function CareerQuizPage() {
       }) }} />
 
       <div className="min-h-screen bg-[#F6F8FB]">
-        <div className="bg-[#012858] text-white">
-          <div className="mx-auto max-w-4xl px-4 py-10 md:py-14">
-            <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-blue-200">
-              <Link href="/" className="hover:text-white">Home</Link><span>›</span><span className="text-white">Career quiz</span>
-            </nav>
-            <h1 className="mb-3 text-3xl font-bold md:text-4xl">Career quiz after 12th: which study path fits you?</h1>
-            <p className="max-w-2xl text-blue-100">A free 8-minute quiz on what you enjoy and what you are good at. Get your interest code, the paths that match, and the exams and colleges to look at next.</p>
-          </div>
-        </div>
 
-        <div className="mx-auto max-w-4xl space-y-6 px-4 py-8">
+        <div className={`${TOOL_CONTAINER} space-y-6 py-8`}>
+          <ToolHeader
+            title={"Career quiz after 12th: which study path fits you?"}
+            intro={"A free 8-minute quiz on what you enjoy and what you are good at. Get your interest code, the paths that match, and the exams and colleges to look at next."}
+            crumbs={[{"label":"Career quiz"}]}
+          />
           <QuickAnswer text={QUICK} />
           <CareerQuiz />
 
@@ -76,6 +73,7 @@ export default function CareerQuizPage() {
               <Link href="/counselling" className="text-[#C90D11] hover:underline">Talk to a counsellor →</Link>
             </div>
           </section>
+          <MoreTools current={PATH} />
         </div>
       </div>
       <RelatedMbaSearches path={PATH} />

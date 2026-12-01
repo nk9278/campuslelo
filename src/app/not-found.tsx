@@ -5,16 +5,16 @@ import GoBackButton from "@/components/ui/GoBackButton"
 
 export const metadata: Metadata = {
   title: { absolute: "Page Not Found | CampusLelo" },
-  description: "Sorry, the page you are looking for doesn't exist. Find the best colleges in Pune, engineering, MBA, medical, and more.",
+  description: "Sorry, the page you are looking for doesn't exist. Find the best colleges in India, engineering, MBA, medical, and more.",
   robots: { index: false, follow: true },
 }
 
 const QUICK_LINKS = [
-  { icon: "⚙️", label: "Engineering Colleges Pune", href: "/engineering-colleges-pune" },
-  { icon: "💼", label: "MBA Colleges Pune", href: "/mba-colleges-pune" },
-  { icon: "🏥", label: "Medical Colleges Pune", href: "/medical-colleges-pune" },
-  { icon: "🎓", label: "Top 10 Engineering Colleges", href: "/top-10-engineering-colleges-in-pune" },
-  { icon: "🏆", label: "Top 10 MBA Colleges", href: "/top-10-mba-colleges-in-pune" },
+  { icon: "⚙️", label: "Engineering Colleges Pune", href: "/colleges/engineering-colleges-in-pune" },
+  { icon: "💼", label: "MBA Colleges Pune", href: "/colleges/mba-colleges-in-pune" },
+  { icon: "🏥", label: "Medical Colleges Pune", href: "/colleges/medical-colleges-in-pune" },
+  { icon: "🎓", label: "Top 10 Engineering Colleges", href: "/colleges/engineering-colleges-in-pune" },
+  { icon: "🏆", label: "Top 10 MBA Colleges", href: "/colleges/mba-colleges-in-pune" },
   { icon: "🔮", label: "AI College Finder", href: "/ai-finder" },
 ]
 
@@ -46,7 +46,7 @@ export default function NotFound() {
         </h1>
         <p className="text-blue-200 text-base max-w-md mx-auto mb-8">
           The page you&apos;re looking for doesn&apos;t exist or has been moved.
-          Let&apos;s get you back to finding the right college in Pune!
+          Let&apos;s get you back to finding the right college in India!
         </p>
 
         {/* Primary CTAs */}
@@ -155,7 +155,7 @@ export default function NotFound() {
           <p className="text-xs text-blue-600 flex items-start gap-2">
             <BookOpen className="w-4 h-4 mt-0.5 shrink-0" />
             <span>
-              <strong>Looking for colleges in Pune?</strong> CampusLelo covers 100+ engineering, MBA, medical, arts, and design colleges in Pune with 2026 fees, placements, NAAC grades, and admission details. Visit our{" "}
+              <strong>Looking for colleges in India?</strong> CampusLelo covers 100+ engineering, MBA, medical, arts, and design colleges in India with 2026 fees, placements, NAAC grades, and admission details. Visit our{" "}
               <Link href="/colleges" className="underline font-semibold">colleges directory</Link> or use the{" "}
               <Link href="/ai-finder" className="underline font-semibold">AI finder</Link> to get matched instantly.
             </span>

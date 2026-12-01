@@ -58,7 +58,7 @@ function topicDescription(exam: ExamProfile, topic: ExamTopic) {
     case "syllabus": return clip(`${exam.name} exam pattern and section-wise syllabus: ${exam.pattern.sections.map((s) => s.name).join(", ")}. ${exam.pattern.durationMinutes} minutes, marking scheme and official sources.`)
     case "score-vs-percentile": return clip(`How ${exam.name} scores and percentiles are calculated, why there is no fixed score-to-percentile table, and how to use previous-year cut-offs sensibly.`)
     case "preparation": return clip(`${exam.name} preparation strategy by section, built around the official ${exam.pattern.durationMinutes}-minute pattern. Mock-test approach, time management and common mistakes.`)
-    case "colleges": return clip(`MBA and PGDM programmes in Pune, Noida and Greater Noida that accept ${exam.name}, verified against each institute's admission page. Programme-level details and sources.`)
+    case "colleges": return clip(`MBA and PGDM programmes in India, Noida and Greater Noida that accept ${exam.name}, verified against each institute's admission page. Programme-level details and sources.`)
   }
 }
 
@@ -75,7 +75,7 @@ export function examHubMetadata(exam: ExamProfile): Metadata {
     title,
     description: clip(`${exam.fullName} (${exam.name}): ${exam.keyDates.map((d) => `${d.label.toLowerCase()} ${d.value}`).slice(0, 2).join("; ") || exam.frequency}. Eligibility, pattern, syllabus and verified MBA/PGDM colleges.`),
     path: `/exams/${exam.slug}`,
-    keywords: [`${exam.name.toLowerCase()} exam`, `${n.toLowerCase()}`, `${exam.name.toLowerCase()} eligibility`, `${exam.name.toLowerCase()} exam pattern`, `${exam.name.toLowerCase()} colleges pune`],
+    keywords: [`${exam.name.toLowerCase()} exam`, `${n.toLowerCase()}`, `${exam.name.toLowerCase()} eligibility`, `${exam.name.toLowerCase()} exam pattern`],
   })
 }
 

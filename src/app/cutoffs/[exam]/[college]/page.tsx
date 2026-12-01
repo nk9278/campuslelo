@@ -36,7 +36,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `${data.college_short.toLowerCase()} ${examLabel.toLowerCase()} cutoff`,
       `${data.college_short.toLowerCase()} cutoff 2026`,
       `${data.college_name.toLowerCase()} cutoff`,
-      `${examLabel.toLowerCase()} cutoff ${data.college_short.toLowerCase()} pune`,
       `${data.college_short.toLowerCase()} admission cutoff 2026`,
     ],
   })
@@ -136,8 +135,8 @@ export default async function CutoffPage({ params }: Props) {
       answer: `With ${latest.open - 1} ${data.unit === "rank" ? "rank" : data.unit === "score" ? "marks" : "percentile"} you are borderline for ${data.college_short}. ${data.stream === "engineering" ? "CSE/IT typically has the highest cutoff. Mechanical and Civil are usually 1–3 percentile points lower. Check branch-wise cutoffs on the CET Cell official website for exact data." : "Admission is based on merit list. Contact the college admission office for seat availability."}`,
     },
     {
-      question: `How are ${examLabel} cutoffs calculated for Pune colleges?`,
-      answer: `${examLabel} cutoffs for Pune colleges are determined by the MHT-CET Cell (for engineering) or respective authorities based on: total seats in each category, number of applicants in that category, and merit rank of the last admitted student. Cutoffs can vary by branch. The data shown here covers Open (General), OBC, SC, and ST categories from official admission lists.`,
+      question: `How are ${examLabel} cutoffs calculated for colleges?`,
+      answer: `${examLabel} cutoffs for colleges are determined by the MHT-CET Cell (for engineering) or respective authorities based on: total seats in each category, number of applicants in that category, and merit rank of the last admitted student. Cutoffs can vary by branch. The data shown here covers Open (General), OBC, SC, and ST categories from official admission lists.`,
     },
     {
       question: `Can I get ${data.college_short} with ${Math.round(latest.open * 0.97)} ${data.unit === "rank" ? "rank" : data.unit === "score" ? "marks" : "percentile"}?`,
@@ -160,7 +159,7 @@ export default async function CutoffPage({ params }: Props) {
     description: `Year-wise ${examLabel} cutoff data for ${data.college_name} (${data.college_short}) in Pune from 2020 to 2026. Data includes Open, OBC, SC, and ST category cutoffs.`,
     publisher: { "@type": "Organization", name: "CampusLelo", url: process.env.NEXT_PUBLIC_BASE_URL || "https://campuslelo.com" },
     temporalCoverage: "2020/2026",
-    keywords: [`${examLabel} cutoff`, data.college_short, "Pune", "admissions 2026"],
+    keywords: [`${examLabel} cutoff`, data.college_short, "admissions 2026"],
   }
 
   return (
@@ -239,7 +238,7 @@ export default async function CutoffPage({ params }: Props) {
           <div className="bg-gradient-to-br from-orange-50 to-amber-50 border border-orange-100 rounded-2xl p-5">
             <h3 className="font-extrabold text-gray-900 mb-1">Check Your Admission Chances</h3>
             <p className="text-sm text-gray-600 mb-4">
-              Enter your {examLabel} score to see all Pune colleges you can get admission in, across all categories.
+              Enter your {examLabel} score to see all colleges you can get admission in, across all categories.
             </p>
             <div className="flex gap-2 flex-wrap">
               <Link
@@ -265,7 +264,7 @@ export default async function CutoffPage({ params }: Props) {
               Get {examLabel} Cutoff PDF on WhatsApp. Free
             </h3>
             <p className="text-sm text-gray-500 mb-4">
-              All 2020–2026 cutoffs for 25+ Pune colleges in a single PDF. Enter your number below.
+              All 2020–2026 cutoffs for 25+ colleges in a single PDF. Enter your number below.
             </p>
             <InlineLeadForm context={`cutoff_gate_${slug}_${exam}`} />
           </div>

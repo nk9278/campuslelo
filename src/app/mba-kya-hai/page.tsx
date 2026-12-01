@@ -103,7 +103,7 @@ export default function MbaKyaHaiPage() {
           <section aria-labelledby="colleges-h" className="rounded-3xl bg-white p-6 ring-1 ring-gray-200 sm:p-8">
             <h2 id="colleges-h" className="text-2xl font-extrabold text-[#012858]">College dhoondhne ke liye</h2>
             <ul className="mt-4 grid gap-2 text-sm font-semibold sm:grid-cols-2">
-              {[["Best MBA colleges in India (NIRF 2025)", "/best-mba-colleges-in-india"], ["MBA colleges in Delhi", "/mba-colleges-in-delhi"], ["MBA colleges in Noida", "/mba-colleges-noida"], ["MBA colleges in Pune", "/mba-colleges-in-pune"], ["PGDM colleges in India", "/pgdm-colleges-in-india"], ["MBA admission by college", "/mba-admission"]].map(([label, href]) => (
+              {[["Best MBA colleges in India (NIRF 2025)", "/best-mba-colleges-in-india"], ["MBA colleges in Delhi", "/mba-colleges-in-delhi"], ["MBA colleges in Noida", "/mba-colleges-noida"], ["MBA colleges in India", "/colleges/mba-colleges-in-pune"], ["PGDM colleges in India", "/pgdm-colleges-in-india"], ["MBA admission by college", "/mba-admission"]].map(([label, href]) => (
                 <li key={href}><Link href={href} className="text-[#012858] hover:text-[#C90D11] hover:underline">{label}</Link></li>
               ))}
             </ul>

@@ -4,6 +4,7 @@ import { generateMetadata as genMeta, generateBreadcrumbSchema, generateFAQSchem
 import { safeJsonLd } from "@/lib/jsonld"
 import { QuickAnswer } from "@/components/exams/MbaExamPage"
 import PsychometricTest from "@/components/career/PsychometricTest"
+import { ToolHeader, MoreTools, TOOL_CONTAINER } from "@/components/tools/ToolLayout"
 import RelatedMbaSearches from "@/components/mba/RelatedMbaSearches"
 
 export const revalidate = 3600
@@ -45,18 +46,13 @@ export default function PsychometricTestPage() {
       }) }} />
 
       <div className="min-h-screen bg-[#F6F8FB]">
-        <div className="bg-[#012858] text-white print:hidden">
-          <div className="mx-auto max-w-4xl px-4 py-10 md:py-14">
-            <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-blue-200">
-              <Link href="/" className="hover:text-white">Home</Link><span>›</span>
-              <Link href="/career-quiz" className="hover:text-white">Career quiz</Link><span>›</span><span className="text-white">Psychometric test</span>
-            </nav>
-            <h1 className="mb-3 text-3xl font-bold md:text-4xl">Free psychometric test for students after 12th</h1>
-            <p className="max-w-2xl text-blue-100">Ten minutes, one question at a time. See how you work and how you reason, then what to explore next.</p>
-          </div>
-        </div>
 
-        <div className="mx-auto max-w-4xl space-y-6 px-4 py-8">
+        <div className={`${TOOL_CONTAINER} space-y-6 py-8`}>
+          <ToolHeader
+            title={"Free psychometric test for students after 12th"}
+            intro={"Ten minutes, one question at a time. See how you work and how you reason, then what to explore next."}
+            crumbs={[{"label":"Career quiz","href":"/career-quiz"},{"label":"Psychometric test"}]}
+          />
           <div className="print:hidden"><QuickAnswer text={QUICK} /></div>
           <PsychometricTest />
 
@@ -77,6 +73,7 @@ export default function PsychometricTestPage() {
               <Link href="/counselling" className="text-[#C90D11] hover:underline">Talk to a counsellor →</Link>
             </div>
           </section>
+          <MoreTools current={PATH} />
         </div>
       </div>
       <RelatedMbaSearches path={PATH} />

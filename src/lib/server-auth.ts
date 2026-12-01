@@ -7,7 +7,7 @@
  */
 'use server'
 import { redirect } from 'next/navigation'
-import { createClient } from '@/lib/supabase/server'
+import { createClient } from '@/lib/db/server'
 
 export type AdminProfile = { id: string; role: 'super_admin' | 'agent'; is_active: boolean }
 
@@ -18,12 +18,12 @@ export type AdminProfile = { id: string; role: 'super_admin' | 'agent'; is_activ
  *   - Profile missing or inactive
  */
 export async function requireAdmin(): Promise<AdminProfile> {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const client = await createClient()
+  const { data: { user } } = await client.auth.getUser()
 
   if (!user) redirect('/admin/login')
 
-  const { data: profile } = await supabase
+  const { data: profile } = await client
     .from('profiles')
     .select('role, is_active')
     .eq('id', user.id)

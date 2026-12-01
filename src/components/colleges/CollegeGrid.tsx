@@ -2,7 +2,8 @@
 import { searchColleges } from "@/lib/collegeSearch"
 import { useState, useEffect, useMemo, useCallback } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
-import { colleges as localColleges } from "@/data/colleges"
+import { colleges as puneColleges } from "@/data/colleges"
+import { noidaColleges } from "@/data/noidaColleges"
 import { College } from "@/types"
 import CollegeCard from "./CollegeCard"
 import CollegeRowCard from "./CollegeRowCard"
@@ -14,9 +15,12 @@ import {
 import { SlidersHorizontal, LayoutGrid, Rows3, ArrowUpDown, X, Search, ChevronDown, Headphones } from "lucide-react"
 import { cn } from "@/lib/utils"
 import InlineLeadForm from "@/components/leads/InlineLeadForm"
+import FilterContent from "./FilterContent"
 
 type SortOption = "relevance" | "rating" | "fees_low" | "fees_high" | "placement" | "nirf"
 const PAGE = 20
+// All built-in colleges across India (Pune, Noida/Delhi NCR, ...); database colleges are merged in after load
+const localColleges: College[] = [...puneColleges, ...noidaColleges.filter((n) => !puneColleges.some((p) => p.slug === n.slug))]
 
 export default function CollegeGrid() {
   const router = useRouter()
@@ -145,8 +149,11 @@ export default function CollegeGrid() {
 
   return (
     <div className="mx-auto max-w-[calc(var(--container-7xl)+6rem)] px-5 py-8 sm:px-8 lg:px-12">
+      {/* Full-width content box at the top; changes with the filters */}
+      <FilterContent filters={filters} matched={filteredColleges} />
+
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-        <div className="lg:w-72 lg:shrink-0">
+        <div className="lg:w-72 lg:shrink-0 lg:self-stretch">
           <CollegeFilters filters={filters} onChange={setFilters} options={options} mobileOpen={mobileFilters} onMobileClose={() => setMobileFilters(false)} resultCount={filteredColleges.length} />
         </div>
 
@@ -248,7 +255,7 @@ export default function CollegeGrid() {
                       {viewMode === "grid" ? <CollegeCard college={college} /> : <CollegeRowCard college={college} />}
                     </div>
                     {(idx === 5 || idx === 17) && filteredColleges.length > idx + 1 && (
-                      <div className="col-span-full"><InlineLeadForm context="Browse colleges in Pune" /></div>
+                      <div className="col-span-full"><InlineLeadForm context="Browse colleges in India" /></div>
                     )}
                   </div>
                 ))}
