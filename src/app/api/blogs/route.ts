@@ -41,7 +41,7 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json({
       blogs: data, total: count ?? 0,
-      page, totalPages: Math.ceil((count ?? 0) / limit), source: 'authDb',
+      page, totalPages: Math.ceil((count ?? 0) / limit), source: 'database',
     }, { headers: { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=120' } })
   } catch (err) {
     console.error('[GET /api/blogs]', err)

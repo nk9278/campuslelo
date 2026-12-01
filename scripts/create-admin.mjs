@@ -31,7 +31,7 @@ if (!DB_HOST || !DB_NAME || !DB_USER) {
   process.exit(1)
 }
 
-const conn = await mysql.createConnection({ host: DB_HOST, port: Number(DB_PORT || 3306), database: DB_NAME, user: DB_USER, password: DB_PASSWORD ?? "", charset: "utf8mb4" })
+const conn = await mysql.createConnection({ ...(process.env.DB_SOCKET ? { socketPath: process.env.DB_SOCKET } : { host: DB_HOST.toLowerCase() === "localhost" ? "127.0.0.1" : DB_HOST }), port: Number(DB_PORT || 3306), database: DB_NAME, user: DB_USER, password: DB_PASSWORD ?? "", charset: "utf8mb4" })
 try {
   const hash = await bcrypt.hash(password, 12)
   const normalised = email.trim().toLowerCase()

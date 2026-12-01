@@ -5,6 +5,7 @@ import { safeJsonLd } from "@/lib/jsonld"
 import { ONLINE_PROGRAMS, onlineProgramBySlug } from "@/data/onlinePrograms"
 import { getOnlineUniversities, programsOfType } from "@/lib/onlineUniversities"
 import OnlineDegreesView from "@/components/online/OnlineDegreesView"
+import { ADMISSION_YEAR } from "@/lib/site"
 
 export const revalidate = 600
 export const dynamicParams = false
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = onlineProgramBySlug((await params).program)
   if (!p) return {}
   return genMeta({
-    title: `${p.label} in India 2026: UGC-Approved Universities, Fees, Eligibility`,
+    title: `Best ${p.label} in India ${ADMISSION_YEAR}: Fees & UGC-DEB Approval`,
     description: `${p.label} (${p.duration}) from UGC-entitled Indian universities. Eligibility: ${p.eligibility}. Compare universities and fees, and check UGC-DEB approval before you apply.`,
     path: `/online-degrees/${p.slug}`,
     keywords: [`${p.label.toLowerCase()} india`, `ugc approved ${p.label.toLowerCase()}`, `${p.label.toLowerCase()} fees`, `${p.label.toLowerCase()} eligibility`],

@@ -8,7 +8,7 @@ import type { College } from "@/types"
 const STOPWORDS = new Set([
   "college", "colleges", "university", "universities", "institute", "institutes",
   "in", "at", "near", "of", "for", "the", "a", "an", "and", "with", "top", "best",
-  "list", "pune", "2025", "2026", "2027", "course", "courses",
+  "list", "2025", "2026", "2027", "course", "courses",
   // intent words — every profile covers these, so they shouldn't narrow results
   "fees", "fee", "placement", "placements", "admission", "admissions", "cutoff", "cutoffs",
   "ranking", "rankings", "review", "reviews", "low", "cheap", "affordable",
@@ -38,7 +38,7 @@ export function tokenize(query: string): string[] {
 }
 
 function haystack(c: College): string {
-  return [c.name, c.shortName, c.location, c.stream, c.type, c.affiliation, ...c.courses, ...c.specializations, ...c.entranceExams, ...c.tags]
+  return [c.name, c.shortName, c.location, c.city, c.state, c.stream, c.type, c.affiliation, ...c.courses, ...c.specializations, ...c.entranceExams, ...c.tags]
     .filter(Boolean).join(" | ").toLowerCase()
 }
 
@@ -59,9 +59,10 @@ export function searchColleges(colleges: College[], query: string): College[] {
     const hay = haystack(c)
     if (!tokens.every((t) => tokenMatches(c, t, hay))) continue
     const name = `${c.name} ${c.shortName}`.toLowerCase()
+    const place = `${c.city ?? ""} ${c.location ?? ""}`.toLowerCase().split(/[\s,]+/)
     // Ranking: name hit (3) > primary-stream hit (2) > any other field (1).
     // So "MBA colleges" lists dedicated MBA institutes before universities that also offer an MBA.
-    const score = tokens.reduce((s, t) => s + (name.includes(t) ? 3 : STREAM_SYNONYMS[t]?.includes(c.stream) ? 2 : 1), 0)
+    const score = tokens.reduce((s, t) => s + (name.includes(t) || place.includes(t) ? 3 : STREAM_SYNONYMS[t]?.includes(c.stream) ? 2 : 1), 0)
     scored.push({ c, score })
   }
   return scored.sort((a, b) => b.score - a.score).map((x) => x.c)

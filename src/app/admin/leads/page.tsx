@@ -2,61 +2,15 @@ import { Fragment } from 'react'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/db/server'
-import { createAdminClient } from '@/lib/db/client'
 import { getAllLeadsAdmin } from '@/lib/db/queries-admin'
 import type { Lead } from '@/lib/db/types'
+import { LEAD_STATUSES, sourceLabel } from '@/lib/leadMeta'
+import LeadStatusSelect from '@/components/admin/LeadStatusSelect'
+import { saveLeadNotesAction } from './actions'
 
 export const revalidate = 0
 
-async function updateLeadStatusAction(id: string, nextStatus: string) {
-  'use server'
-  const admin = createAdminClient()
-  await admin.from('leads').update({ status: nextStatus }).eq('id', id)
-}
-
-async function saveLeadNotesAction(id: string, formData: FormData) {
-  'use server'
-  const notes = formData.get('notes') as string
-  const admin = createAdminClient()
-  await admin.from('leads').update({ notes }).eq('id', id)
-}
-
-const STATUS_TABS = [
-  { value: '', label: 'All' },
-  { value: 'new', label: 'New' },
-  { value: 'contacted', label: 'Contacted' },
-  { value: 'converted', label: 'Converted' },
-  { value: 'lost', label: 'Lost' },
-]
-
-const STATUS_NEXT: Record<string, string> = {
-  new: 'contacted',
-  contacted: 'converted',
-  converted: 'new',
-  lost: 'new',
-}
-
-const statusStyle: Record<string, string> = {
-  new:       'bg-blue-100 text-blue-700',
-  contacted: 'bg-yellow-100 text-yellow-700',
-  converted: 'bg-green-100 text-green-700',
-  lost:      'bg-gray-100 text-gray-500',
-}
-
-const sourceLabel: Record<string, string> = {
-  enquiry_form: 'Enquiry',
-  college_page: 'College',
-  exit_popup:   'Exit Popup',
-  ai_gate:      'AI',
-  predictor:    'Predictor',
-  shortlist:    'Shortlist',
-  counselling:  'Counselling',
-  lead_magnet:  'Lead Magnet',
-  inline_form:  'Inline',
-  news_alert:   'Alert',
-  lead_bar:     'Top Bar',
-  website:      'Website',
-}
+const STATUS_TABS = [{ value: '', label: 'All' }, ...LEAD_STATUSES.map((st) => ({ value: st.value as string, label: st.label }))]
 
 export default async function AdminLeadsPage({
   searchParams,
@@ -89,6 +43,7 @@ export default async function AdminLeadsPage({
     new: leads.filter(l => l.status === 'new').length,
     contacted: leads.filter(l => l.status === 'contacted').length,
     converted: leads.filter(l => l.status === 'converted').length,
+    lost: leads.filter(l => l.status === 'lost').length,
   }
 
   return (
@@ -195,7 +150,7 @@ export default async function AdminLeadsPage({
                       {/* Source */}
                       <td className="px-4 py-3">
                         <span className="px-2 py-0.5 bg-gray-100 text-gray-600 rounded text-xs">
-                          {sourceLabel[lead.source ?? ''] ?? lead.source ?? '—'}
+                          {sourceLabel(lead.source)}
                         </span>
                       </td>
 
@@ -210,13 +165,7 @@ export default async function AdminLeadsPage({
 
                       {/* Status */}
                       <td className="px-4 py-3">
-                        <form action={updateLeadStatusAction.bind(null, lead.id, STATUS_NEXT[lead.status] ?? 'new')}>
-                          <button type="submit"
-                            className={`px-2.5 py-0.5 rounded-full text-xs font-medium cursor-pointer hover:opacity-80 transition-opacity ${statusStyle[lead.status] ?? 'bg-gray-100 text-gray-600'}`}
-                            title={`Click to change to ${STATUS_NEXT[lead.status] ?? 'new'}`}>
-                            {lead.status}
-                          </button>
-                        </form>
+                        <LeadStatusSelect key={`${lead.id}-${lead.status}`} id={lead.id} status={lead.status} />
                       </td>
 
                       {/* Date */}

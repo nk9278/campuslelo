@@ -3,8 +3,8 @@ import { generateMetadata as genMeta } from "@/lib/seo"
 import PageSchema from "@/components/seo/PageSchema"
 
 export const metadata: Metadata = genMeta({
-  title: "College Predictor 2026: MHT-CET, JEE, NEET, CAT | CampusLelo",
-  description: "Free college predictor 2026. Enter your MHT-CET percentile, JEE Main rank, NEET score or CAT percentile and instantly see which engineering, MBA and medical colleges in India you can get, based on 2020–2026 cutoff data.",
+  title: "College Predictor 2027: MHT-CET, JEE, NEET, CAT | CampusLelo",
+  description: "Free college predictor for 2027 admission: enter your MHT-CET, JEE Main, NEET or CAT score and see colleges grouped as likely, possible or reach, then check their official cutoffs.",
   path: "/predictor",
   keywords: [],
 })

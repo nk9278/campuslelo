@@ -2,6 +2,7 @@ import type { College } from "@/types"
 import { getAllCollegesIndia } from "@/lib/collegesData"
 import { applyFilters, DEFAULT_FILTERS, facetValues, type FiltersState } from "@/lib/collegeFacets"
 import { slugValue, titleFromParts, candidateKeys, pageSlugForParts, type FilterPart, type FilterContentRecord } from "@/lib/filterContent"
+import { getBestPage } from "@/data/mba/bestPages"
 
 export { pageSlugForParts }
 
@@ -89,6 +90,26 @@ export async function filterPageMap(): Promise<Map<string, FilterPageDef>> {
 }
 export const getFilterPage = async (slug: string) => (await filterPageMap()).get(slug) ?? null
 export const allFilterPageSlugs = async () => [...(await filterPageMap()).keys()]
+
+/** A listing with fewer colleges than this is a thin page: it stays reachable but is kept out of Google (noindex) and the sitemap. */
+export const MIN_INDEXABLE = 6
+
+/**
+ * The page that owns this listing's search term, when it is not the listing itself. "MBA colleges in Delhi" as a
+ * listing and /best-mba-colleges-in-delhi target the same search; the dedicated best page wins, and the listing
+ * points its canonical there and stays out of the sitemap, so the two never compete.
+ */
+export function ownerPathFor(def: FilterPageDef): string | null {
+  const facets = def.parts.map((p) => p.facet).sort().join(",")
+  const stream = def.parts.find((p) => p.facet === "stream")?.slug
+  if (stream !== "mba" && stream !== "management") return null
+  if (facets !== "stream" && facets !== "city,stream" && facets !== "state,stream") return null
+  const place = def.parts.find((p) => p.facet === "city" || p.facet === "state")?.slug ?? "india"
+  const path = `/best-mba-colleges-in-${place}`
+  return getBestPage(path) ? path : null
+}
+/** Slugs of the listing pages worth indexing (enough colleges to be useful). */
+export const indexableFilterPageSlugs = async () => [...(await filterPageMap()).values()].filter((d) => d.count >= MIN_INDEXABLE && !ownerPathFor(d)).map((d) => d.slug)
 
 /** Colleges matching a page's parts */
 export async function collegesForParts(parts: FilterPart[]): Promise<College[]> {

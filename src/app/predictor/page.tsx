@@ -51,12 +51,14 @@ function getProbability(college: (typeof colleges)[0], exam: Exam, score: number
   return 0
 }
 
-function getProbabilityLabel(p: number) {
-  if (p >= 70) return { label: "High Chance", color: "text-green-700 bg-green-100" }
-  if (p >= 40) return { label: "Good Chance", color: "text-blue-700 bg-blue-100" }
-  if (p >= 20) return { label: "Moderate", color: "text-yellow-700 bg-yellow-100" }
-  return { label: "Low Chance", color: "text-red-700 bg-red-100" }
+// The model above is a coarse rule of thumb, not real cut-off data, so results are shown as bands
+// (likely / possible / reach) and never as a percentage chance.
+function getBand(p: number) {
+  if (p >= 60) return { label: "Likely", note: "Your score is comfortably above what this kind of college usually asks for", color: "text-green-700 bg-green-100" }
+  if (p >= 35) return { label: "Possible", note: "Your score is close to what this kind of college usually asks for", color: "text-blue-700 bg-blue-100" }
+  return { label: "Reach", note: "Your score is below the usual range; worth a try only with a backup", color: "text-amber-700 bg-amber-100" }
 }
+const MIN_SHOWN = 20 // below this a college is not shown at all
 
 export default function PredictorPage() {
   const [exam, setExam] = useState<Exam>("MHT-CET")
@@ -64,16 +66,23 @@ export default function PredictorPage() {
   const [category, setCategory] = useState<Category>("General")
   const [results, setResults] = useState<{ college: (typeof colleges)[0]; probability: number }[] | null>(null)
   const [predicted, setPredicted] = useState(false)
+  const [error, setError] = useState("")
 
   const examConfig = EXAM_RANGES[exam]
+  const pool = colleges.filter((c) => examConfig.streams.includes(c.stream))
 
   const handlePredict = () => {
     const numScore = parseFloat(score)
-    if (isNaN(numScore)) return
-    const eligible = colleges.filter((c) => examConfig.streams.includes(c.stream))
-    const scored = eligible
+    if (Number.isNaN(numScore)) { setError("Enter your score as a number."); return }
+    if (numScore < examConfig.min || numScore > examConfig.max) {
+      setError(`${examConfig.label} must be between ${examConfig.min} and ${examConfig.max}.`)
+      setResults(null); setPredicted(false)
+      return
+    }
+    setError("")
+    const scored = pool
       .map((c) => ({ college: c, probability: getProbability(c, exam, numScore, category) }))
-      .filter((r) => r.probability > 0)
+      .filter((r) => r.probability >= MIN_SHOWN)
       .sort((a, b) => b.probability - a.probability)
     setResults(scored)
     setPredicted(true)
@@ -82,7 +91,7 @@ export default function PredictorPage() {
   return (
     <div className="bg-surface min-h-screen">
       <div className={`${TOOL_CONTAINER} py-8`}>
-        <ToolHeader title={"College predictor: find your best-fit colleges"} intro={"Enter your exam score and get a personalised list of colleges with admission probability."} crumbs={[{ label: "Tools", href: "/tools" }, { label: "College predictor" }]} />
+        <ToolHeader title={"College predictor: find your best-fit colleges"} intro={"Enter your exam score to see colleges that may fit, grouped as likely, possible or reach. A starting point for your shortlist, not a guarantee."} crumbs={[{ label: "Tools", href: "/tools" }, { label: "College predictor" }]} />
         {/* Predictor Form */}
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 mb-8">
           <h2 className="text-lg font-bold text-gray-900 mb-5">Enter Your Details</h2>
@@ -92,7 +101,7 @@ export default function PredictorPage() {
               <label className="block text-xs font-semibold text-gray-600 mb-1.5">Select Exam</label>
               <select
                 value={exam}
-                onChange={(e) => { setExam(e.target.value as Exam); setResults(null); setPredicted(false) }}
+                onChange={(e) => { setExam(e.target.value as Exam); setResults(null); setPredicted(false); setError("") }}
                 className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-orange-400 bg-white"
               >
                 {Object.keys(EXAM_RANGES).map((e) => <option key={e} value={e}>{e}</option>)}
@@ -106,7 +115,8 @@ export default function PredictorPage() {
               <input
                 type="number"
                 value={score}
-                onChange={(e) => setScore(e.target.value)}
+                onChange={(e) => { setScore(e.target.value); setError("") }}
+                aria-invalid={Boolean(error)}
                 placeholder={examConfig.unit === "rank" ? "e.g. 5000" : "e.g. 95.5"}
                 min={examConfig.min}
                 max={examConfig.max}
@@ -137,8 +147,9 @@ export default function PredictorPage() {
           </div>
 
           {/* Score range hint */}
-          <p className="text-xs text-gray-400 mt-3">
-            Valid range: {examConfig.min} to {examConfig.max} {examConfig.unit} | Covers: {examConfig.streams.join(", ")} stream colleges in India
+          {error && <p className="mt-3 text-sm font-semibold text-red-700" role="alert">{error}</p>}
+          <p className="text-xs text-gray-500 mt-3">
+            Valid range: {examConfig.min} to {examConfig.max} {examConfig.unit}. Covers the {pool.length} {examConfig.streams.join(", ")} colleges in our database, and the list keeps growing.
           </p>
         </div>
 
@@ -147,16 +158,20 @@ export default function PredictorPage() {
           <div>
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-bold text-gray-900">
-                {results.length} Colleges Found <span className="text-sm font-normal text-gray-400">for {exam} {examConfig.unit === "rank" ? "Rank" : "Score"} {score} ({category})</span>
+                {results.length} {results.length === 1 ? "college" : "colleges"} may fit <span className="text-sm font-normal text-gray-500">for {exam} {examConfig.unit === "rank" ? "rank" : examConfig.unit} {score} ({category})</span>
               </h2>
               <Link href="/counselling" className="text-xs text-orange-600 font-semibold hover:underline">
                 Get expert guidance →
               </Link>
             </div>
 
+            <p className="mb-4 rounded-xl bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900 ring-1 ring-amber-200">
+              <strong>Indicative only.</strong> This is a rule of thumb, not a prediction. Real cut-offs change every year and differ by branch, category and round. Check each college&apos;s official cut-off before you decide; see the <Link href="/cutoff-finder" className="font-semibold underline">cut-off finder</Link> for published figures.
+            </p>
+
             {results.length === 0 ? (
               <div className="bg-white rounded-2xl border border-gray-100 p-10 text-center">
-                <p className="text-gray-500 mb-3">No colleges matched your score. Consider improving your score or exploring other exams.</p>
+                <p className="text-gray-600 mb-3">No colleges in our database look within reach for this score. Try another exam or talk to a counsellor about options outside this list.</p>
                 <Link href="/ai-finder" className="inline-flex items-center gap-2 bg-orange-500 text-white px-4 py-2 rounded-xl text-sm font-bold">
                   <Sparkles className="w-4 h-4" /> Try AI Finder
                 </Link>
@@ -164,7 +179,7 @@ export default function PredictorPage() {
             ) : (
               <div className="space-y-3">
                 {results.map(({ college, probability }) => {
-                  const { label, color } = getProbabilityLabel(probability)
+                  const { label, note, color } = getBand(probability)
                   return (
                     <div key={college.id} className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 flex flex-col sm:flex-row sm:items-center gap-4 hover:border-orange-200 transition-colors">
                       <div className="w-12 h-12 bg-[#011B40] rounded-xl flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
@@ -179,7 +194,7 @@ export default function PredictorPage() {
                             </span>
                           )}
                           <span className="text-xs bg-blue-50 text-blue-700 font-semibold px-2 py-0.5 rounded-full">
-                            NAAC {college.naac}
+                            {college.naac ? `NAAC ${college.naac}` : college.type}
                           </span>
                         </div>
                         <div className="flex flex-wrap gap-3 text-xs text-gray-500">
@@ -189,8 +204,7 @@ export default function PredictorPage() {
                       </div>
                       <div className="flex sm:flex-col items-center sm:items-end gap-3 sm:gap-2">
                         <div className="text-center">
-                          <p className="text-2xl font-extrabold text-gray-900">{probability}%</p>
-                          <span className={cn("text-xs font-bold px-2 py-0.5 rounded-full", color)}>{label}</span>
+                          <span title={note} className={cn("text-sm font-bold px-3 py-1 rounded-full", color)}>{label}</span>
                         </div>
                         <Link
                           href={collegeHref(college.slug)}
@@ -222,13 +236,13 @@ export default function PredictorPage() {
         <div className="max-w-4xl mx-auto">
           <h2 className="text-xl font-bold text-gray-900 mb-4">About the College Predictor 2026</h2>
           <p className="text-gray-600 text-sm leading-relaxed mb-4">
-            The CampusLelo College Predictor helps students identify which colleges they are eligible for based on their entrance exam performance. Enter your <strong>MHT-CET percentile</strong>, <strong>JEE Main score</strong>, <strong>NEET score</strong>, <strong>CAT percentile</strong>, or <strong>SNAP score</strong> and instantly see admission probabilities for 100+ colleges including COEP, PICT, VIT Pune, SIBM Pune, AFMC, and BJ Medical College.
+            The CampusLelo College Predictor helps students identify which colleges they are eligible for based on their entrance exam performance. Enter your <strong>MHT-CET percentile</strong>, <strong>JEE Main score</strong>, <strong>NEET score</strong>, <strong>CAT percentile</strong>, or <strong>SNAP score</strong> and see colleges grouped as likely, possible or reach. It is a starting point for your shortlist, not a guarantee of admission.
           </p>
           <div className="grid sm:grid-cols-3 gap-4 mb-6">
             {[
-              { title: "MHT-CET 2026", desc: "95+ percentile for COEP. 90–95 for PICT. 75–85 for MIT-WPU. 60–75 for private colleges." },
-              { title: "NEET 2026", desc: "650+ for AFMC. 625+ (Open) for BJ Medical College. 500–550 for DY Patil Management quota." },
-              { title: "CAT / SNAP 2026", desc: "60+ SNAP percentile for SIBM Pune. 55+ for SCMHRD. CAT 50+ for MIT-SOM and BIMM." },
+              { title: "Engineering (MHT-CET, JEE Main)", desc: "Cut-offs differ by branch, category and CAP round. Always check the official CAP cut-off lists before choosing." },
+              { title: "Medical (NEET)", desc: "Closing ranks and scores change every counselling round. Check the official MCC and state counselling results." },
+              { title: "MBA (CAT, SNAP, CMAT, MAT)", desc: "Each institute sets its own shortlisting cut-offs. Use the published figures in our cut-off finder." },
             ].map(({ title, desc }) => (
               <div key={title} className="bg-gray-50 rounded-xl p-4 border border-gray-100">
                 <h3 className="font-bold text-gray-900 text-sm mb-1">{title}</h3>
@@ -242,8 +256,8 @@ export default function PredictorPage() {
               "Select your entrance exam (MHT-CET, JEE Main, NEET, CAT, or SNAP) from the dropdown.",
               "Enter your score or percentile in the input box.",
               "Select your category (General, OBC, SC, or ST), reserved categories get cutoff relaxation.",
-              "Click Predict: the tool ranks all eligible colleges by your admission probability.",
-              "Click View Details on any college to see fees, placements, and admission process.",
+              "Click Predict: the tool lists colleges where your score looks likely, possible or a reach.",
+              "Open a college to see fees, admission process and official sources, and check its cut-off before applying.",
             ].map((step, i) => (
               <li key={i} className="flex items-start gap-2">
                 <span className="w-5 h-5 bg-orange-500 text-white rounded-full text-xs flex items-center justify-center flex-shrink-0 mt-0.5">{i + 1}</span>

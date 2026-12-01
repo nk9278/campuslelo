@@ -42,10 +42,10 @@ export async function POST(req: NextRequest) {
     try {
       const admin = createAdminClient()
       const { data, error } = await admin.from('leads').insert(record).select('id').single()
-      if (error) console.error('[leads] Supabase insert error:', error.message)
+      if (error) console.error('[leads] database insert failed:', error.message)
       else { saved = true; leadId = (data as { id?: string } | null)?.id ?? null }
     } catch (dbErr) {
-      console.error('[leads] Supabase unavailable:', dbErr)
+      console.error('[leads] database unavailable:', dbErr)
     }
 
     let emailed = false

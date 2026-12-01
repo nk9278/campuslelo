@@ -1,6 +1,7 @@
 ﻿import { Metadata } from "next"
 import Link from "next/link"
 import dynamic from "next/dynamic"
+import { ADMISSION_YEAR } from "@/lib/site"
 
 // ── Critical above-fold sections (server-render immediately) ──────────────────
 import HeroSection from "@/components/home/HeroSection"
@@ -30,7 +31,7 @@ import { generateMetadata as genMeta, generateOrganizationSchema, generateWebSit
 import { safeJsonLd } from "@/lib/jsonld"
 
 export const metadata: Metadata = genMeta({
-  title: "Colleges, Courses & Cutoffs Across India 2026 | CampusLelo",
+  title: `Best Colleges in India ${ADMISSION_YEAR}: Compare Fees & Cutoffs | CampusLelo`,
   description: "Compare colleges across India by fees, entrance exams and cutoffs, with a focus on Delhi NCR, Uttar Pradesh, Uttarakhand, Pune and Bengaluru. Check exam dates and IIM cutoffs, then talk to a counsellor free.",
   path: "/",
   keywords: [

@@ -6,13 +6,14 @@ import path from "path"
 export const UPLOAD_FOLDERS = ["logos", "covers", "misc", "blogs"] as const
 
 export function uploadRoot(): string {
-  return path.resolve(process.env.UPLOAD_DIR || path.join(process.cwd(), "uploads"))
+  // turbopackIgnore: a runtime folder, not source code; without it the build traces the whole project
+  return path.resolve(/*turbopackIgnore: true*/ process.env.UPLOAD_DIR || path.join(/*turbopackIgnore: true*/ process.cwd(), "uploads"))
 }
 
 /** Absolute path for a relative upload path, or null if it would escape the upload folder. */
 export function resolveUpload(rel: string): string | null {
   const root = uploadRoot()
-  const full = path.resolve(root, rel)
+  const full = path.resolve(/*turbopackIgnore: true*/ root, rel)
   return full.startsWith(root + path.sep) ? full : null
 }
 

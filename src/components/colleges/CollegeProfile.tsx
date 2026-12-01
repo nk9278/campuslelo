@@ -10,14 +10,12 @@ import {
 } from "lucide-react"
 import { College } from "@/types"
 import type { CollegeDetails } from "@/lib/db"
-import { formatCurrency, formatFeesRange, getNaacColor, getTypeColor, cn } from "@/lib/utils"
+import { formatCurrency, formatFeesRange, getNaacColor, getTypeColor, cn, aOrAn } from "@/lib/utils"
 import CompareButton from "@/components/ui/CompareButton"
 import RichContent from "@/components/colleges/RichContent"
 import OnlinePrograms from "@/components/colleges/OnlinePrograms"
 import { getSavedLead, type LeadIntent } from "@/components/leads/leadStore"
 import { splitSections } from "@/lib/collegeContent"
-import { facetValues } from "@/lib/collegeFacets"
-import { slugValue } from "@/lib/filterContent"
 
 // Heavy below-fold components — loaded only when needed
 const EnquiryForm = dynamic(() => import("@/components/leads/EnquiryForm"), { ssr: false })
@@ -39,6 +37,8 @@ const ReviewSection = dynamic(() => import("@/components/colleges/ReviewSection"
 interface CollegeProfileProps {
   college: College
   details?: CollegeDetails
+  /** Listing pages that exist for this college's city and stream (checked on the server, so no link 404s) */
+  relatedLinks?: { label: string; href: string }[]
 }
 
 // Stream → standalone landing page (so related-search links never point at a guessed URL)
@@ -309,13 +309,13 @@ function buildFaqFallback(college: College): { q: string; a: string }[] {
     },
     {
       q: `Is ${college.shortName} affiliated to ${affil}?`,
-      a: `${college.shortName} is a ${college.type.toLowerCase()} institute${college.affiliation ? ` affiliated to / recognised by ${college.affiliation}` : ` affiliated to ${affil}`}. It holds NAAC ${college.naac} accreditation${college.nirfRank ? ` and is ranked #${college.nirfRank} in NIRF` : ""}. Degrees awarded by ${college.shortName} are recognised by UGC and applicable regulatory bodies.`,
+      a: `${college.shortName} is ${aOrAn(college.type)} ${college.type.toLowerCase()} institute${college.affiliation ? ` affiliated to / recognised by ${college.affiliation}` : ` affiliated to ${affil}`}. It holds NAAC ${college.naac} accreditation${college.nirfRank ? ` and is ranked #${college.nirfRank} in NIRF` : ""}. Degrees awarded by ${college.shortName} are recognised by UGC and applicable regulatory bodies.`,
     },
   ]
 }
 // ─────────────────────────────────────────────────────────────────────────────
 
-export default function CollegeProfile({ college, details }: CollegeProfileProps) {
+export default function CollegeProfile({ college, details, relatedLinks }: CollegeProfileProps) {
   const [activeSection, setActiveSection] = useState("overview")
   const [enquiryOpen, setEnquiryOpen] = useState(false)
   const [enquiryIntent, setEnquiryIntent] = useState<LeadIntent>("enquire")
@@ -360,7 +360,6 @@ export default function CollegeProfile({ college, details }: CollegeProfileProps
   }, [])
 
   const info = details?.info_content ? splitSections(details.info_content) : null
-  const cityName = (facetValues(college, "cities")[0] ?? "").replace(/\(.*?\)/g, "").replace(/\s+/g, " ").replace(/[,\s]+$/, "").trim()
 
   return (
     <div>
@@ -472,7 +471,9 @@ export default function CollegeProfile({ college, details }: CollegeProfileProps
                   { label: "Courses", value: college.courses.length > 0 ? `${college.courses.length} courses` : "—", icon: BookOpen, tone: "bg-emerald-50 text-emerald-600 ring-emerald-100" },
                   college.nirfRank
                     ? { label: "NIRF rank", value: `#${college.nirfRank}`, icon: Trophy, tone: "bg-violet-50 text-violet-600 ring-violet-100" }
-                    : { label: "Rating", value: college.reviewCount > 0 ? `${college.rating}/5` : "Not yet rated", icon: Star, tone: "bg-violet-50 text-violet-600 ring-violet-100" },
+                    : college.reviewCount > 0
+                      ? { label: "Rating", value: `${college.rating}/5`, icon: Star, tone: "bg-violet-50 text-violet-600 ring-violet-100" }
+                      : { label: "Hostel", value: college.hostel ? "Available" : "Not listed", icon: Home, tone: "bg-violet-50 text-violet-600 ring-violet-100" },
                 ].map(({ label, value, icon: Icon, tone }, i) => (
                   <div key={label} className="flex items-center gap-3 bg-white p-4 last:col-span-2 lg:last:col-span-1">
                     <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1", tone)}><Icon className="h-5 w-5" aria-hidden="true" /></span>
@@ -722,12 +723,15 @@ export default function CollegeProfile({ college, details }: CollegeProfileProps
                         <div key={c} className="border border-gray-100 rounded-xl p-4 hover:border-orange-200 transition-colors">
                           <BookOpen className="w-4 h-4 text-orange-500 mb-2" />
                           <p className="text-sm font-semibold text-gray-900">{c}</p>
-                          <p className="text-xs text-gray-400 mt-1">
-                            Fees: {formatFeesRange(college.feesRange.min, college.feesRange.max)} / year
-                          </p>
                         </div>
                       ))}
                     </div>
+                    {college.feesRange.max > 0 && (
+                      <p className="mt-4 text-xs text-gray-600">
+                        Annual fees across these courses: <strong className="text-gray-900">{formatFeesRange(college.feesRange.min, college.feesRange.max)}</strong>.
+                        The fee for each course differs; ask the college or a counsellor for the exact figure for yours.
+                      </p>
+                    )}
                   </SectionCard>
                 )}
                 {details?.courses_content && <ArticleCard title={`${college.shortName} Fee Structure: Details`} icon={IndianRupee} text={details.courses_content} />}
@@ -1335,10 +1339,7 @@ export default function CollegeProfile({ college, details }: CollegeProfileProps
             {[
               { label: `Best ${college.stream} Colleges in India`, href: STREAM_HUBS[college.stream] ?? `/colleges?stream=${encodeURIComponent(college.stream)}` },
               { label: `${college.type} Colleges in India`, href: college.type === "Government" ? "/colleges/government-colleges-in-india" : `/colleges?type=${encodeURIComponent(college.type)}` },
-              ...(cityName ? [
-                { label: `Colleges in ${cityName}`, href: `/colleges/colleges-in-${slugValue(cityName)}` },
-                { label: `${college.stream} Colleges in ${cityName}`, href: `/colleges/${slugValue(college.stream)}-colleges-in-${slugValue(cityName)}` },
-              ] : []),
+              ...(relatedLinks ?? []),
               { label: `Compare ${college.shortName}`, href: "/compare" },
               { label: "Free Admission Counselling", href: "/counselling" },
               ...(college.entranceExams[0] ? [{ label: `Colleges Accepting ${college.entranceExams[0].replace(/\(.*?\)/g, '').trim()}`, href: `/colleges?exam=${encodeURIComponent(college.entranceExams[0].replace(/\(.*?\)/g, '').replace(/\b20\d\d\b/g, '').trim())}` }] : []),

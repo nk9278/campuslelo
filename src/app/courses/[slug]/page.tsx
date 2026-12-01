@@ -15,6 +15,7 @@ import CourseFilterPageView, { courseFilterMetadata } from "@/components/courses
 import { getCourseFilterPage, allCourseFilterSlugs } from "@/lib/courseFilterPages"
 import CourseSectionNav from "@/components/courses/CourseSectionNav"
 import { safeJsonLd } from "@/lib/jsonld"
+import { ADMISSION_YEAR } from "@/lib/site"
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://campuslelo.com"
 
@@ -39,8 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return fp ? courseFilterMetadata(fp) : {}
   }
   return genMeta({
-    title: `${course.fullName} in Pune 2026: Fees, Top Colleges & Scope`,
-    description: `${course.fullName} in Pune: ${course.duration} ${course.level} program. Fees: ${formatFeesRange(course.avgFees.min, course.avgFees.max)}. Top colleges: ${course.topColleges.slice(0, 3).join(", ")}.`,
+    title: `${course.fullName} ${ADMISSION_YEAR}: Fees, Top Colleges, Scope & Salary`,
+    description: `${course.fullName} in India for ${ADMISSION_YEAR}: ${course.duration} ${course.level} program. Fees: ${formatFeesRange(course.avgFees.min, course.avgFees.max)}. Top colleges: ${course.topColleges.slice(0, 3).join(", ")}.`,
     path: `/courses/${slug}`,
     keywords: [ `${course.fullName.toLowerCase()}`],
   })

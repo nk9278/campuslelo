@@ -1,3 +1,4 @@
+import { aOrAn } from "@/lib/utils"
 import { collegeHref } from "@/lib/collegeHref"
 import { scrubCollege, scrubDetails, scrubArticle } from "@/lib/verified"
 import { Metadata } from "next"
@@ -5,6 +6,7 @@ import { notFound } from "next/navigation"
 import Link from "next/link"
 import { colleges, getCollegeBySlug } from "@/data/colleges"
 import { noidaColleges } from "@/data/noidaColleges"
+import { ADMISSION_YEAR } from "@/lib/site"
 
 export const revalidate = 300 // ISR, re-render every 5 min; on-demand revalidation via admin also busts this
 import { getCollegeBySlug as getDBCollege, DBCollege, CollegeDetails } from "@/lib/db"
@@ -309,8 +311,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const { college } = resolved
 
-  const nirfText   = college.nirfRank ? `, NIRF #${college.nirfRank}` : ""
-  const naacText   = college.naac ? `NAAC ${college.naac}` : ""
   const feesMin    = college.feesRange.min > 0 ? `₹${(college.feesRange.min / 100000).toFixed(1)}L` : ""
   const feesMax    = college.feesRange.max > 0 ? `₹${(college.feesRange.max / 100000).toFixed(1)}L/yr` : ""
   const feesText   = feesMin && feesMax ? ` | Fees ${feesMin}–${feesMax}` : ""
@@ -323,28 +323,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
                      college.stream === "Law" ? " Law" :
                      college.stream === "Architecture" ? " Architecture" : ""
   const where      = `${college.location ?? ""} ${college.address ?? ""} ${slug}`
-  const cityName   = college.city || (/greater[ -]noida/i.test(where) ? "Greater Noida" : /noida/i.test(where) ? "Noida" : (college.location ?? "").split(",").map((x) => x.trim()).filter(Boolean).find((x) => !/maharashtra|uttar pradesh|india/i.test(x) && !/\d/.test(x)) || "India")
+  const cityName   = cityOf(college) || (/greater[ -]noida/i.test(where) ? "Greater Noida" : /noida/i.test(where) ? "Noida" : (college.location ?? "").split(",").map((x) => x.trim()).filter(Boolean).find((x) => !/maharashtra|uttar pradesh|india/i.test(x) && !/\d/.test(x)) || "India")
   const exam1      = college.entranceExams[0] ?? "entrance exam"
   const exam2      = college.entranceExams[1] ? ` / ${college.entranceExams[1]}` : ""
-  // Title: College Name 2026 | NAAC + NIRF | Fees, Cutoff & Admission — max ~65 chars readable
-  const titleParts = [titleName(college), "2026", naacText ? `${naacText}${nirfText}` : nirfText.slice(2), "Fees, Cutoff & Admission"].filter(Boolean)
-  const title = titleParts.join(" | ")
+  // Title: "<College> 2027: Fees, Cutoff, Placements & Admission" (shortened word by word when long)
+  const title = `${titleName(college)} ${ADMISSION_YEAR}: Fees, Cutoff, Placements & Admission`
 
   return genMeta({
     title,
-    description: `${college.name} (${college.shortName}) is a ${college.type}${streamText} college in ${cityName}. Admission 2026 via ${exam1}${exam2}. See courses, hostel, scholarships and how to apply.`,
+    description: `${college.name} (${college.shortName}) is ${aOrAn(college.type ?? "")} ${college.type}${streamText} college in ${cityName}. Admission ${ADMISSION_YEAR} via ${exam1}${exam2}. See courses, hostel, scholarships and how to apply.`,
     path: `/colleges/${slug}`,
     keywords: [
       college.name.toLowerCase(),
       `${college.name.toLowerCase()} ${cityName.toLowerCase()}`,
-      `${college.name.toLowerCase()} admission 2026`,
-      `${college.name.toLowerCase()} fees 2026`,
+      `${college.name.toLowerCase()} admission ${ADMISSION_YEAR}`,
+      `${college.name.toLowerCase()} fees ${ADMISSION_YEAR}`,
       `${college.name.toLowerCase()} cutoff 2026`,
       `${college.name.toLowerCase()} placements`,
       `${college.name.toLowerCase()} ranking`,
       college.shortName.toLowerCase(),
-      `${college.shortName.toLowerCase()} admission 2026`,
-      `${college.shortName.toLowerCase()} fees 2026`,
+      `${college.shortName.toLowerCase()} admission ${ADMISSION_YEAR}`,
+      `${college.shortName.toLowerCase()} fees ${ADMISSION_YEAR}`,
       `${college.shortName.toLowerCase()} cutoff 2026`,
       `${college.shortName.toLowerCase()} placements`,
       `${college.shortName.toLowerCase()} hostel`,
@@ -366,7 +365,7 @@ export default async function CollegePage({ params }: Props) {
     notFound()
   }
   const { college, details } = resolved
-  const cityName = college.city || (college.location ?? "").split(",").map((x) => x.trim()).filter(Boolean).find((x) => !/maharashtra|uttar pradesh|india/i.test(x) && !/d/.test(x)) || "India"
+  const cityName = cityOf(college) || (college.location ?? "").split(",").map((x) => x.trim()).filter(Boolean).find((x) => !/maharashtra|uttar pradesh|india/i.test(x) && !/d/.test(x)) || "India"
 
   const breadcrumb = generateBreadcrumbSchema([
     { name: "Home", url: "/" },
@@ -482,8 +481,17 @@ export default async function CollegePage({ params }: Props) {
   }
   const compareLinks = comparePages[slug] ?? []
 
+  const filterSlugs = new Set(await allFilterPageSlugs())
   const hubSlug = `${slugValue(college.stream)}-colleges-in-${slugValue(similarPlace)}`
-  const streamHub = (await allFilterPageSlugs()).includes(hubSlug) ? `/colleges/${hubSlug}` : `/colleges?stream=${encodeURIComponent(college.stream)}`
+  const streamHub = filterSlugs.has(hubSlug) ? `/colleges/${hubSlug}` : `/colleges?stream=${encodeURIComponent(college.stream)}`
+  // "Colleges in <city>" links appear only when that listing page exists, so they never lead to a 404
+  const relatedLinks: { label: string; href: string }[] = []
+  if (myCity) {
+    const cityAll = `colleges-in-${slugValue(myCity)}`
+    const cityStream = `${slugValue(college.stream)}-colleges-in-${slugValue(myCity)}`
+    if (filterSlugs.has(cityAll)) relatedLinks.push({ label: `Colleges in ${myCity}`, href: `/colleges/${cityAll}` })
+    if (filterSlugs.has(cityStream)) relatedLinks.push({ label: `${college.stream} Colleges in ${myCity}`, href: `/colleges/${cityStream}` })
+  }
 
   // Online Degrees tab: a linked online university (online_universities.college_slug) wins over the college's own text fields
   const onlineUni = await getOnlineUniversityForCollege(slug)
@@ -511,7 +519,7 @@ export default async function CollegePage({ params }: Props) {
         <script id="howto-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(howToSchema) }} />
       )}
       <div className="bg-surface min-h-screen">
-        <CollegeProfile college={college} details={profileDetails} />
+        <CollegeProfile college={college} details={profileDetails} relatedLinks={relatedLinks} />
         <CollegeAtAGlance college={college} />
 
         {/* ── Server-rendered FAQ section — always visible to AI crawlers ──────

@@ -14,7 +14,7 @@ import { regionPages } from "@/data/mba/regionPages"
 import { bestPages } from "@/data/mba/bestPages"
 import { retiredPages } from "@/data/retiredPages"
 import { isNoindexPath } from "@/data/noindexPages"
-import { allFilterPageSlugs } from "@/lib/filterPages"
+import { indexableFilterPageSlugs } from "@/lib/filterPages"
 import { allCourseFilterSlugs } from "@/lib/courseFilterPages"
 import { allExamFilterSlugs } from "@/lib/examFilterPages"
 import { allSchSlugs } from "@/lib/scholarshipFilters"
@@ -384,7 +384,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }))
 
-  const filterPages: MetadataRoute.Sitemap = (await allFilterPageSlugs()).map((slug) => ({
+  const indexableListings = new Set(await indexableFilterPageSlugs())
+  const filterPages: MetadataRoute.Sitemap = [...indexableListings].map((slug) => ({
     url: `${BASE_URL}/colleges/${slug}`,
     lastModified: "2026-11-30",
     changeFrequency: "weekly" as const,
@@ -458,5 +459,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
     // Pune-only pages were folded into pan-India listing pages: never list a URL that now redirects, and list each URL once
     .filter((e) => !retired.has(e.url) && !isNoindexPath(new URL(e.url).pathname) && !REDIRECTED_PUNE.has(new URL(e.url).pathname.split("/")[1]))
+    // A /colleges/*-colleges-in-* or *-accepting-* listing is listed only when it has enough colleges to be indexed
+    // (hand-written entries above included), so the sitemap never points Google at a noindex page
+    .filter((e) => {
+      const m = new URL(e.url).pathname.match(/^\/colleges\/([a-z0-9-]*colleges-(?:in|accepting)-[a-z0-9-]+)$/)
+      return !m || indexableListings.has(m[1])
+    })
     .filter((e, i, all) => all.findIndex((x) => x.url === e.url) === i)
 }

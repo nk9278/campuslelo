@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start -p 5000",
     "create-admin": "node scripts/create-admin.mjs",
-    "db:check": "node scripts/db-check.mjs"
+    "db:check": "node scripts/db-check.mjs",
+    "cron": "node scripts/run-cron.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.80.0",

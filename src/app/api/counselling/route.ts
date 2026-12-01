@@ -47,12 +47,14 @@ export async function POST(req: NextRequest) {
       status:           'new',
     }).select('id').single()
 
-    if (error) console.error('[counselling] Supabase insert error:', error.message)
+    if (error) console.error('[counselling] database insert failed:', error.message)
+    const saved = !error
 
     const ref = data?.id ? `BOOK-${data.id.slice(-6).toUpperCase()}` : `BOOK-${Date.now().toString(36).toUpperCase()}`
 
+    let emailed = false
     try {
-      await sendLeadEmail({
+      emailed = await sendLeadEmail({
         name:       validated.name,
         phone:      validated.phone,
         email:      validated.email,
@@ -69,6 +71,8 @@ export async function POST(req: NextRequest) {
     } catch (emailErr) {
       console.error('[counselling] email failed:', emailErr)
     }
+
+    if (!saved && !emailed) return NextResponse.json({ success: false, message: 'We could not save your request. Please try again, or WhatsApp us.' }, { status: 503 })
 
     return NextResponse.json({
       success: true,

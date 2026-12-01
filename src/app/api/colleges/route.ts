@@ -38,7 +38,7 @@ export async function GET(request: NextRequest) {
     const limit  = Math.min(Number(searchParams.get('limit') ?? '20000'), 20000)
 
     const db = await fetchPublishedColleges()
-    const source = db.length ? 'authDb' : 'static'
+    const source = db.length ? 'database' : 'static'
     const list = (db.length ? db : builtInColleges()).filter((c) =>
       (!stream || c.stream?.toLowerCase() === stream) &&
       (!city || (c.city ?? c.location ?? '').toLowerCase().includes(city)) &&

@@ -1,8 +1,9 @@
 'use server'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { createClient } from '@/lib/db/server'
+import { createAdminClient } from '@/lib/db/client'
 import { upsertBlog, deleteBlog, approveContent, rejectContent } from '@/lib/db/queries-admin'
+import { requireAdmin, requireSuperAdmin, type AdminProfile } from '@/lib/server-auth'
 import type { ContentStatus } from '@/lib/db/types'
 
 function parseBlogForm(formData: FormData) {
@@ -24,33 +25,48 @@ function parseBlogForm(formData: FormData) {
   }
 }
 
-export async function createBlogAction(formData: FormData) {
-  const client = await createClient()
-  const { data: { user } } = await client.auth.getUser()
-  if (!user) throw new Error('Unauthorized')
+/** Agents cannot publish directly: their "published" becomes "pending" until a super admin approves it. */
+function allowedStatus(profile: AdminProfile, status: ContentStatus): ContentStatus {
+  return profile.role !== 'super_admin' && status === 'published' ? 'pending' : status
+}
 
+/** Agents may change only their own posts; super admins may change any. */
+async function assertCanEdit(profile: AdminProfile, id: string) {
+  if (profile.role === 'super_admin') return
+  const { data } = await createAdminClient().from('blogs').select('author_id').eq('id', id).maybeSingle()
+  if (!data || (data as { author_id: string | null }).author_id !== profile.id) throw new Error('You can only edit your own posts')
+}
+
+export async function createBlogAction(formData: FormData) {
+  const profile = await requireAdmin()
   const data = parseBlogForm(formData)
   if (!data.title || !data.slug) throw new Error('Title and slug are required')
 
-  await upsertBlog({ ...data, author_id: user.id })
+  await upsertBlog({ ...data, status: allowedStatus(profile, data.status), author_id: profile.id })
   revalidatePath('/admin/blogs')
   redirect('/admin/blogs')
 }
 
 export async function updateBlogAction(id: string, formData: FormData) {
+  const profile = await requireAdmin()
+  await assertCanEdit(profile, id)
   const data = parseBlogForm(formData)
-  await upsertBlog({ id, ...data })
+  await upsertBlog({ id, ...data, status: allowedStatus(profile, data.status) })
   revalidatePath('/admin/blogs')
   revalidatePath(`/blog/${data.slug}`)
   redirect('/admin/blogs')
 }
 
 export async function deleteBlogAction(id: string) {
+  const profile = await requireAdmin()
+  await assertCanEdit(profile, id)
   await deleteBlog(id)
   revalidatePath('/admin/blogs')
+  revalidatePath('/blog')
 }
 
 export async function approveBlogAction(id: string) {
+  await requireSuperAdmin()
   await approveContent('blogs', id)
   revalidatePath('/admin/blogs')
   revalidatePath('/admin/approvals')
@@ -58,6 +74,7 @@ export async function approveBlogAction(id: string) {
 }
 
 export async function rejectBlogAction(id: string) {
+  await requireSuperAdmin()
   await rejectContent('blogs', id)
   revalidatePath('/admin/blogs')
   revalidatePath('/admin/approvals')

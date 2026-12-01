@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const colleges = new Set(rows.map((r) => r.collegeName)).size
   return genMeta({
     title: rec?.meta_title || `${label} Cutoff 2026: College-wise & Category-wise Cutoffs`,
-    description: rec?.meta_description || `${label} cutoff 2026 for ${colleges} colleges: closing cutoffs and minimum percentiles by category, each with its source. Check your chances with the cutoff finder.`,
+    description: rec?.meta_description || `${label} cutoffs for ${colleges} colleges, for 2027 admission: official closing and minimum cutoffs by category, each linked to its source. Check your chances with the cutoff finder.`,
     path: `/cutoffs/${exam}`,
     keywords: [`${label.toLowerCase()} cutoff 2026`, `${label.toLowerCase()} cutoff`, `${label.toLowerCase()} college wise cutoff`, `${label.toLowerCase()} category wise cutoff`],
   })
