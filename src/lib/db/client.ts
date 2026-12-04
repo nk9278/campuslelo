@@ -37,13 +37,18 @@ export function getPool(): Pool {
   if (g.__clPool) return g.__clPool
   const { DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD } = process.env
   if (!DB_HOST || !DB_NAME || !DB_USER) throw new Error("Database is not configured: set DB_HOST, DB_NAME, DB_USER and DB_PASSWORD")
+  const socketPath = process.env.DB_SOCKET || undefined
   const pool = mysql.createPool({
-    host: DB_HOST,
+    // Node resolves "localhost" to IPv6 (::1) first, and many MySQL servers listen on IPv4 only, which
+    // fails with ECONNREFUSED. Use the IPv4 loopback address unless a socket file is configured.
+    ...(socketPath ? { socketPath } : { host: DB_HOST.toLowerCase() === "localhost" ? "127.0.0.1" : DB_HOST }),
     port: Number(DB_PORT || 3306),
     database: DB_NAME,
     user: DB_USER,
     password: DB_PASSWORD ?? "",
     connectionLimit: Number(process.env.DB_POOL_SIZE || 10),
+    connectTimeout: 10_000,
+    enableKeepAlive: true,
     waitForConnections: true,
     charset: "utf8mb4",
     timezone: "Z",

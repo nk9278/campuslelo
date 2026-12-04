@@ -7,6 +7,7 @@ import { colleges as staticColleges } from '@/data/colleges'
 import { noidaColleges } from '@/data/noidaColleges'
 import type { ContentStatus } from '@/lib/db/types'
 import { requireAdmin } from '@/lib/server-auth'
+import { notifySearchEngines } from "@/lib/indexnow"
 import { clearCollegesCache } from '@/lib/collegesData'
 
 /** Refresh every page that lists or shows colleges after an admin change. */
@@ -147,6 +148,7 @@ export async function updateCollegeAction(id: string, formData: FormData) {
   await upsertCollege({ id, ...data, details: merged })
   // Refresh the new slug and, if the slug was changed, the old one
   refreshCollegePages(data.slug, (before as { slug?: string } | null)?.slug)
+  if (data.slug && data.status === 'published') notifySearchEngines([`/colleges/${data.slug}`])
   redirect(`/admin/colleges/${id}`)
 }
 

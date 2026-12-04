@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { anthropic } from "@/lib/anthropic"
+import { anthropic, AI_MODEL_FAST } from "@/lib/anthropic"
 import { colleges } from "@/data/colleges"
 import { rateLimit } from "@/lib/ratelimit"
 
@@ -51,7 +51,7 @@ Based on this student profile, recommend the TOP 3 best matching colleges from t
 }`
 
     const message = await anthropic.messages.create({
-      model: "claude-haiku-4-5-20251001",
+      model: AI_MODEL_FAST,
       max_tokens: 1500,
       system: "You are an expert Pune college admissions counselor. Respond only with valid JSON. No markdown, no extra text.",
       messages: [{ role: "user", content: userQuery }],

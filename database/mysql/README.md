@@ -31,6 +31,8 @@ npm run db:check
 
 It connects, confirms all 18 tables exist and shows how many admin logins there are.
 
+Once the site is running, open **/api/health** in the browser. It says whether the database is connected and which tables are missing, without showing any password.
+
 ## 4. Create your admin login
 
 ```
@@ -46,6 +48,16 @@ npm install
 npm run build
 npm start
 ```
+
+## 6. Daily jobs (Hostinger cron)
+
+In hPanel → Advanced → Cron Jobs, add a daily job:
+
+```
+cd /home/<user>/<app-folder> && node scripts/run-cron.mjs auto-blog
+```
+
+It calls `/api/cron/auto-blog` with `CRON_SECRET` from `.env.local`. Test it first with `node scripts/run-cron.mjs auto-blog --dry`.
 
 ## Notes
 

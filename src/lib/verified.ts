@@ -1,4 +1,5 @@
 import type { College } from "@/types"
+import { aOrAn } from "@/lib/utils"
 
 // Verified-data policy: placement packages, NIRF ranks and similar figures are shown only when
 // they carry a source and a date. Until then they are removed from what the site renders,
@@ -16,6 +17,21 @@ const FIGURE_QUESTION = /placement|package|salary|recruit|\bnirf\b|ranking|\bran
 
 export function hasFigure(text: string): boolean {
   return FIGURE.test(text)
+}
+
+/**
+ * Take out promotional words that nothing on the page backs up ("premier", "serene", "consistently ranked
+ * among India's top 15", "most prestigious") and keep the factual sentence. Facts such as a NIRF rank belong
+ * in the data with a source and a year.
+ */
+export function softenPromo(text: string): string {
+  if (!text) return text
+  return text
+    .replace(/\bconsistently ranked among (?:the )?(?:India|Maharashtra)[’']s top \d+ /gi, "among the ")
+    .replace(/\bconsistently ranked among /gi, "among ")
+    // "a premier autonomous ..." becomes "an autonomous ...": choose a / an for the word that is left
+    .replace(/\b(a|an) (?:most prestigious |most respected |premier |serene |prestigious )+([A-Za-z]+)/gi, (_m, _art: string, next: string) => `${aOrAn(next)} ${next}`)
+    .replace(/\b(?:most prestigious|most respected|premier|serene|prestigious) /gi, "")
 }
 
 /** Remove the sentences that carry a package or NIRF figure; keep the rest of the paragraph. */
@@ -107,7 +123,7 @@ function scrubDeep<T>(value: T): T {
  */
 export function scrubCollege<C extends College>(c: C): C {
   if (SHOW_UNVERIFIED_FIGURES) return c
-  const description = scrubText(c.description) || `${c.name} is a ${c.type.toLowerCase()} ${c.stream.toLowerCase()} institution in ${c.location}.`
+  const description = softenPromo(scrubText(c.description)) || `${c.name} is ${aOrAn(c.type)} ${c.type.toLowerCase()} ${c.stream.toLowerCase()} institution in ${c.location}.`
   const faqs = (c.faqs ?? [])
     .filter((f) => !FIGURE_QUESTION.test(f.q))
     .map((f) => ({ q: f.q, a: scrubText(f.a) }))

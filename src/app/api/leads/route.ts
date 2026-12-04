@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { ZodError } from 'zod'
 import { leadSchema } from '@/lib/validations'
 import { createAdminClient } from '@/lib/db/client'
+import { saveOrMergeLead } from '@/lib/leadsServer'
 import { sendLeadEmail } from '@/lib/mailer'
 import { isAllowedOrigin } from '@/lib/csrf'
 import { timingSafeEqual, createHash } from 'crypto'
@@ -40,12 +41,12 @@ export async function POST(req: NextRequest) {
     let saved = false
     let leadId: string | null = null
     try {
-      const admin = createAdminClient()
-      const { data, error } = await admin.from('leads').insert(record).select('id').single()
-      if (error) console.error('[leads] Supabase insert error:', error.message)
-      else { saved = true; leadId = (data as { id?: string } | null)?.id ?? null }
+      // A repeat enquiry from the same phone within 30 days is merged into the existing lead
+      const r = await saveOrMergeLead(record)
+      if (r.error) console.error('[leads] database save failed:', r.error)
+      else { saved = true; leadId = r.id }
     } catch (dbErr) {
-      console.error('[leads] Supabase unavailable:', dbErr)
+      console.error('[leads] database unavailable:', dbErr)
     }
 
     let emailed = false

@@ -1,21 +1,34 @@
 import { Metadata } from "next"
+import { aOrAn } from "@/lib/utils"
 import { keywordsForPath } from "@/lib/mbaKeywords"
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://campuslelo.com"
 const SITE_NAME = "CampusLelo"
 const DEFAULT_OG_IMAGE = `${BASE_URL}/api/og`
 
-/** Search results cut titles at ~60 characters: drop trailing "| segments" (brand first) until it fits. */
-export function fitTitle(title: string, max = 58): string {
+/**
+ * Search results cut titles at about 60 characters. Shorten in this order, keeping the words that win the click:
+ * 1) drop trailing " | x" segments (the brand first); 2) trim the part after ": " word by word, so
+ * "Online MBA in India 2027: Fees, UGC-DEB Approval & EMI" loses "& EMI", not everything after the colon;
+ * 3) as a last resort cut at a word boundary.
+ */
+export function fitTitle(title: string, max = 60): string {
   if (title.length <= max) return title
-  // 1) drop trailing "| segments", 2) then trailing ": segments", always keeping the first part
-  for (const sep of [" | ", ": "]) {
-    const parts = title.split(sep)
-    while (parts.length > 1 && parts.join(sep).length > max) parts.pop()
-    title = parts.join(sep)
-    if (title.length <= max) break
+  const bars = title.split(" | ")
+  while (bars.length > 1 && bars.join(" | ").length > max) bars.pop()
+  title = bars.join(" | ")
+  if (title.length <= max) return title
+  const i = title.indexOf(": ")
+  if (i > 0 && i < max - 6) {
+    const head = title.slice(0, i)
+    const words = title.slice(i + 2).split(/\s+/)
+    while (words.length && `${head}: ${words.join(" ")}`.length > max) words.pop()
+    // never end on a dangling joiner such as "&", "and" or a comma
+    while (words.length && /^(?:&|and|or|with|for|of|in|the|a|an)$/i.test(words[words.length - 1])) words.pop()
+    const tail = words.join(" ").replace(/[,;:&\s]+$/, "")
+    return tail ? `${head}: ${tail}` : head
   }
-  return title
+  return title.slice(0, max).replace(/\s+\S*$/, "").replace(/[,;:&\s]+$/, "")
 }
 
 /** Long institution names (e.g. "… Medical College & Sassoon General Hospital") use the short name in titles. */
@@ -427,7 +440,7 @@ export function generateCollegeWebPageSchema(college: {
     "@id": pageUrl,
     url: pageUrl,
     name: `${college.name} 2026: Admission, Fees, Cutoff & Placement`,
-    description: `${college.name} (${college.shortName}) is a ${college.type ?? ''} college in ${college.location ?? "India"}. ${naacText}${nirfText}. Fees ${feesText}${placText}. Admission via ${college.entranceExams?.slice(0, 2).join(' / ') ?? 'entrance exam'}.`,
+    description: `${college.name} (${college.shortName}) is ${aOrAn(college.type ?? '')} ${college.type ?? ''} college in ${college.location ?? "India"}. ${naacText}${nirfText}. Fees ${feesText}${placText}. Admission via ${college.entranceExams?.slice(0, 2).join(' / ') ?? 'entrance exam'}.`,
     inLanguage: "en-IN",
     isPartOf: { "@id": `${BASE_URL}/#website` },
     about: { "@type": "CollegeOrUniversity", "@id": `${pageUrl}#college`, name: college.name },

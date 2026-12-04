@@ -1,13 +1,13 @@
 import AnswerBlock from "./AnswerBlock"
 import type { College } from "@/types"
-import { formatCurrency, formatFeesRange } from "@/lib/utils"
+import { formatCurrency, formatFeesRange, aOrAn } from "@/lib/utils"
 
 // ~60-word factual summary built only from the college's own record (no new claims).
 export default function CollegeAtAGlance({ college }: { college: College }) {
   const exams = Array.from(new Set(college.entranceExams.map((e) => e.replace(/\(.*?\)/g, "").replace(/\b20\d\d\b/g, "").trim()).filter(Boolean))).slice(0, 4)
   const hasFees = college.feesRange.min > 0 || college.feesRange.max > 0
   const facts = [
-    `${college.name} is a ${college.type.toLowerCase()} ${college.stream} institution in ${college.location}${college.established ? `, established in ${college.established}` : ""}.`,
+    `${college.name} is ${aOrAn(college.type)} ${college.type.toLowerCase()} ${college.stream} institution in ${college.location}${college.established ? `, established in ${college.established}` : ""}.`,
     `It holds NAAC grade ${college.naac}${college.nirfRank ? ` and is ranked #${college.nirfRank} in NIRF` : ""}.`,
     hasFees ? `Annual fees listed on CampusLelo are ${formatFeesRange(college.feesRange.min, college.feesRange.max)}${college.avgPlacement > 0 ? `, with an average package of ${formatCurrency(college.avgPlacement)}` : ""}.` : "",
     exams.length ? `Admission is through ${exams.join(", ")}.` : "",

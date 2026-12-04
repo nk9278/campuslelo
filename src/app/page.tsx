@@ -1,6 +1,7 @@
 ﻿import { Metadata } from "next"
 import Link from "next/link"
 import dynamic from "next/dynamic"
+import { ADMISSION_YEAR } from "@/lib/site"
 
 // ── Critical above-fold sections (server-render immediately) ──────────────────
 import HeroSection from "@/components/home/HeroSection"
@@ -13,6 +14,7 @@ import ExploreCards from "@/components/home/ExploreCards"
 import FindNearYou from "@/components/home/FindNearYou"
 import Testimonials from "@/components/home/Testimonials"
 import { ToolPromo, CounsellingPromo } from "@/components/promo/PromoBanner"
+import { getActiveBanners, AnnouncementRibbon, PromoStrips, PosterRow } from "@/components/home/HomeBanners"
 import { TOOLS } from "@/data/tools"
 
 // The homepage tool banner rotates once a day across the free tools (not counselling, which has its own banner)
@@ -30,7 +32,7 @@ import { generateMetadata as genMeta, generateOrganizationSchema, generateWebSit
 import { safeJsonLd } from "@/lib/jsonld"
 
 export const metadata: Metadata = genMeta({
-  title: "Colleges, Courses & Cutoffs Across India 2026 | CampusLelo",
+  title: `Best Colleges in India ${ADMISSION_YEAR}: Compare Fees & Cutoffs | CampusLelo`,
   description: "Compare colleges across India by fees, entrance exams and cutoffs, with a focus on Delhi NCR, Uttar Pradesh, Uttarakhand, Pune and Bengaluru. Check exam dates and IIM cutoffs, then talk to a counsellor free.",
   path: "/",
   keywords: [
@@ -71,7 +73,11 @@ const proof = {
   checked: new Date(latestCheck + "T00:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }),
 }
 
-export default function HomePage() {
+// Re-checked hourly; saving a banner in the admin refreshes the homepage at once (revalidatePath("/"))
+export const revalidate = 3600
+
+export default async function HomePage() {
+  const banners = await getActiveBanners()
   return (
     <>
       <script
@@ -125,6 +131,9 @@ export default function HomePage() {
       />
 
       <div>
+        {/* Announcement ribbon (Admin → Hero & Banners, type "hero") */}
+        <AnnouncementRibbon banner={banners.find((b) => b.type === "hero")} />
+
         {/* 1. Hero */}
         <HeroSection proof={proof} />
 
@@ -136,6 +145,10 @@ export default function HomePage() {
 
         {/* 4. Find colleges by city */}
         <FindNearYou />
+
+        {/* Promo strips and posters (Admin → Hero & Banners, types "banner" and "poster") */}
+        <PromoStrips banners={banners.filter((b) => b.type === "banner")} />
+        <PosterRow banners={banners.filter((b) => b.type === "poster")} />
 
         {/* Tool banner (rotates daily) */}
         <div className="mx-auto max-w-[calc(var(--container-7xl)+6rem)] px-5 py-6 sm:px-8 lg:px-12">

@@ -32,7 +32,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "https://campuslelo.com"),
   title: {
-    default: "CampusLelo: Colleges, Courses, Exams & Cutoffs Across India 2026",
+    default: "CampusLelo: Best Colleges, Courses, Exams & Cutoffs Across India 2027",
     template: "%s | CampusLelo",
   },
   description: "Compare colleges, courses, entrance exams and cutoffs across India, with a focus on Delhi NCR, Uttar Pradesh, Uttarakhand, Pune and Bengaluru. Every fee, date and cutoff links to its source. Free counselling.",

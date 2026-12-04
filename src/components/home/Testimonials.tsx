@@ -36,6 +36,16 @@ export default async function Testimonials() {
   const real = await load()
   const preview = real.length === 0 && process.env.NODE_ENV !== "production"
   const rows = preview ? SAMPLES : real
+  if (rows.length === 0) {
+    return (
+      <section aria-labelledby="share-story-heading" className="bg-[#F6F8FB] py-8 sm:py-10">
+        <div className="mx-auto flex max-w-[calc(var(--container-7xl)+6rem)] flex-col items-center gap-4 px-5 text-center sm:px-8 lg:px-12">
+          <h2 id="share-story-heading" className="text-lg font-extrabold text-[#012858] sm:text-xl">Used CampusLelo for your admission? Share your story.</h2>
+          <TestimonialForm />
+        </div>
+      </section>
+    )
+  }
   return (
     <section aria-labelledby="testimonials-heading" className="bg-[#F6F8FB] py-12 sm:py-14">
       <div className="mx-auto max-w-[calc(var(--container-7xl)+6rem)] px-5 sm:px-8 lg:px-12">

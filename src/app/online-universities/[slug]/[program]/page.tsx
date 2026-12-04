@@ -9,6 +9,7 @@ import { onlineProgramBySlug } from "@/data/onlinePrograms"
 import { ONLINE_CONTAINER, UniLogo, ApprovalChips, DemoBanner, uniHref, programHref, compareHref } from "@/components/online/OnlineShared"
 import { OnlineSection, Markdown, OnlineSectionNav } from "@/components/online/OnlineSection"
 import OnlineEnquiryButton from "@/components/online/OnlineEnquiryButton"
+import { ADMISSION_YEAR } from "@/lib/site"
 
 export const revalidate = 600
 
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { u, p } = await load(slug, program)
   if (!u || !p) return {}
   return genMeta({
-    title: `${programTitle(u, p)} 2026: Fees, Eligibility, Syllabus & Admission`,
+    title: `${programTitle(u, p)} ${ADMISSION_YEAR}: Fees, Eligibility, Syllabus & Admission`,
     description: `${p.name} at ${u.name}: ${p.duration ?? ""}${p.total_fees ? `, total fees ${inrFull(p.total_fees)}` : ""}. ${p.eligibility ? `Eligibility: ${p.eligibility}. ` : ""}${p.specializations.length ? `${p.specializations.length} specialisations. ` : ""}Compare with other universities.`,
     path: programHref(u, p),
     keywords: [`${displayName(u).toLowerCase()} ${p.name.toLowerCase()}`, `${displayName(u).toLowerCase()} ${p.name.toLowerCase()} fees`, `${p.name.toLowerCase()} eligibility`],

@@ -3,7 +3,7 @@ import { generateMetadata as genMeta } from "@/lib/seo"
 import PageSchema from "@/components/seo/PageSchema"
 
 export const metadata: Metadata = genMeta({
-  title: "College ROI Calculator 2026: Is Your College Worth the Fees? | CampusLelo",
+  title: "College ROI Calculator 2027: Is Your College Worth the Fees?",
   description: "Calculate the return on investment for any college. Enter fees, expected salary and loan details to see break-even time, net ROI and 10-year earning potential. Compare COEP, SIBM, VIT Pune and more.",
   path: "/roi-calculator",
   keywords: [

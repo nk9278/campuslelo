@@ -8,7 +8,7 @@ import { ToolHeader, MoreTools, TOOL_CONTAINER } from "@/components/tools/ToolLa
 export const revalidate = 300
 
 export const metadata: Metadata = genMeta({
-  title: "College Fees Calculator 2026 | Engineering & MBA Fee Estimator",
+  title: "College Fees Calculator 2027: Engineering & MBA Fee Estimator",
   description:
     "Calculate total 4-year engineering or 2-year MBA fees at colleges. Compare COEP (₹80K/yr), VIT Pune, SIBM (₹8L/yr), MIT-SOM. Includes scholarship deductions for SC/ST/OBC/EBC.",
   path: "/college-fees-calculator",

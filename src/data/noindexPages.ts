@@ -1,7 +1,7 @@
 // Pages kept out of search (X-Robots-Tag: noindex) and out of the sitemap until they carry enough sourced content.
 // They stay reachable for visitors. To bring one back, delete it from this list and add real, sourced detail first.
 // Reasons: very short after unsourced figures were removed, or one template repeated for many items.
-export const noindexExact: string[] = [
+const HAND_PICKED_NOINDEX: string[] = [
   "/colleges/colleges-in-pune",
   "/colleges/colleges-in-pune",
   "/colleges/engineering-colleges-in-pune",
@@ -105,6 +105,13 @@ export const noindexExact: string[] = [
   "/colleges/mba-colleges-in-pune",
   "/colleges/engineering-colleges-in-pune",
 ]
+
+/**
+ * Listing pages under /colleges/*-colleges-in-* are no longer on the hand-picked list: whether one is indexed now
+ * depends on how many colleges it shows (fewer than MIN_INDEXABLE, currently 6, gets noindex from the page itself
+ * and stays out of the sitemap; see src/lib/filterPages.ts). Everything else on the list is unchanged.
+ */
+export const noindexExact: string[] = HAND_PICKED_NOINDEX.filter((p) => !/^\/colleges\/[a-z0-9-]*colleges-in-[a-z0-9-]+$/.test(p))
 
 /** Every URL under these prefixes (the index pages /courses, /compare and /career-paths themselves stay indexed). */
 export const noindexPrefixes: string[] = ["/courses/", "/compare/", "/career-paths/"]

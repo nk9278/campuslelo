@@ -142,7 +142,7 @@ export default function CollegeRowCard({ college }: { college: College }) {
             {shortlisted ? "Shortlisted" : "Shortlist"}
           </button>
           <Link href={href} className="flex flex-1 items-center justify-center rounded-lg bg-[#012858] px-3 py-2.5 text-[13px] font-bold text-white shadow-md transition-colors hover:bg-[#024692] lg:flex-none">
-            Apply Now
+            View college
           </Link>
           <p className="hidden items-center justify-center gap-1.5 pt-1 text-xs font-semibold text-gray-700 lg:flex">
             {college.nirfRank ? (

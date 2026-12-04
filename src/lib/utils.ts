@@ -1,6 +1,13 @@
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
 
+/** "a" or "an" for the word that follows ("an Autonomous college", "a Private college"). */
+export function aOrAn(word: string): "a" | "an" {
+  const w = word.trim()
+  if (/^(?:uni|use|usu|uti|eu|one|once)/i.test(w)) return "a" // "a university", "a user", "a one-year course"
+  return /^(?:[aeiou]|hour|honest|honou?r)/i.test(w) ? "an" : "a"
+}
+
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
