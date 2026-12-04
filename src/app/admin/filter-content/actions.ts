@@ -72,6 +72,7 @@ export async function updateFilterContentAction(id: string, formData: FormData) 
 
 export async function deleteFilterContentAction(id: string) {
   await requireAdmin()
-  await createAdminClient().from('filter_content').delete().eq('id', id)
+  const { error } = await createAdminClient().from('filter_content').delete().eq('id', id)
+  if (error) throw new Error(error.message)
   bust()
 }

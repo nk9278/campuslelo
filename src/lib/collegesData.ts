@@ -37,6 +37,11 @@ export const builtInColleges = (): College[] => [
 let cache: { at: number; list: College[] } | null = null
 const TTL = 5 * 60 * 1000
 
+/** Drop the in-memory list so the next request reads fresh rows (called after an admin edit). */
+export function clearCollegesCache(): void {
+  cache = null
+}
+
 /** Built-in colleges plus every published database college; a database row wins over a built-in one with the same slug. */
 export async function getAllCollegesIndia(): Promise<College[]> {
   if (cache && Date.now() - cache.at < TTL) return cache.list

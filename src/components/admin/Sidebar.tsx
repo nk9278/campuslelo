@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import {
   LayoutDashboard, Building2, Laptop, BookOpen, GraduationCap, Compass, Target, FileText, Bot, Users, CheckCircle2,
-  Star, MessageSquareQuote, HelpCircle, Image as ImageIcon, Upload, UserCog, Menu, X, LogOut, ExternalLink,
+  Star, MessageSquareQuote, HelpCircle, Image as ImageIcon, Upload, UserCog, KeyRound, Menu, X, LogOut, ExternalLink,
 } from 'lucide-react'
 
 type NavLink = { href: string; label: string; icon: React.ElementType }
@@ -34,6 +34,7 @@ const SUPER_ADMIN: NavGroup[] = [
     { href: '/admin/approvals', label: 'Approvals', icon: CheckCircle2 },
     { href: '/admin/agents', label: 'Agents', icon: UserCog },
     { href: '/admin/import', label: 'JSON Import', icon: Upload },
+    { href: '/admin/account', label: 'My Account', icon: KeyRound },
   ] },
 ]
 
@@ -41,13 +42,14 @@ const AGENT: NavGroup[] = [
   { title: 'Overview', links: [{ href: '/admin', label: 'Dashboard', icon: LayoutDashboard }] },
   { title: 'Content', links: [
     { href: '/admin/colleges', label: 'Colleges', icon: Building2 },
+    { href: '/admin/online-universities', label: 'Online Universities', icon: Laptop },
     { href: '/admin/courses', label: 'College Courses & Fees', icon: BookOpen },
     { href: '/admin/course-pages', label: 'Course Pages', icon: GraduationCap },
     { href: '/admin/cutoffs', label: 'Cutoffs', icon: Target },
     { href: '/admin/filter-content', label: 'Listing Content', icon: Compass },
     { href: '/admin/blogs', label: 'Blogs', icon: FileText },
   ] },
-  { title: 'My work', links: [{ href: '/admin/approvals', label: 'My Submissions', icon: CheckCircle2 }] },
+  { title: 'My work', links: [{ href: '/admin/approvals', label: 'My Submissions', icon: CheckCircle2 }, { href: '/admin/account', label: 'My Account', icon: KeyRound }] },
 ]
 
 interface SidebarProps {

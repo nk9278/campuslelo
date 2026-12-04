@@ -1,13 +1,18 @@
 // Local file storage for admin image uploads (replaces Supabase Storage).
-// Files live in UPLOAD_DIR (default: <project>/uploads), outside /public so new uploads work after a
-// build, and are served by /api/uploads/<folder>/<file>.
+// Files live in UPLOAD_DIR (default: ~/campuslelo-uploads in production, <project>/uploads in development),
+// outside /public so new uploads work after a build, and are served by /api/uploads/<folder>/<file>.
+import os from "os"
 import path from "path"
 
 export const UPLOAD_FOLDERS = ["logos", "covers", "misc", "blogs"] as const
 
 export function uploadRoot(): string {
-  // turbopackIgnore: a runtime folder, not source code; without it the build traces the whole project
-  return path.resolve(/*turbopackIgnore: true*/ process.env.UPLOAD_DIR || path.join(/*turbopackIgnore: true*/ process.cwd(), "uploads"))
+  // turbopackIgnore: runtime folders, not source code; without it the build traces the whole project
+  if (process.env.UPLOAD_DIR) return path.resolve(/*turbopackIgnore: true*/ process.env.UPLOAD_DIR)
+  // In production keep uploads outside the app folder: hosts that rebuild the app on every
+  // deploy (Git auto-deploy) would otherwise wipe the images added from the admin panel.
+  if (process.env.NODE_ENV === "production") return path.join(/*turbopackIgnore: true*/ os.homedir(), "campuslelo-uploads")
+  return path.join(/*turbopackIgnore: true*/ process.cwd(), "uploads")
 }
 
 /** Absolute path for a relative upload path, or null if it would escape the upload folder. */
