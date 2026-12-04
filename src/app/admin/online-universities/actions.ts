@@ -3,6 +3,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createAdminClient } from '@/lib/db/client'
 import { requireAdmin } from '@/lib/server-auth'
+import { notifySearchEngines } from "@/lib/indexnow"
 
 const str = (f: FormData, k: string): string | null => ((f.get(k) as string) || '').trim() || null
 const num = (f: FormData, k: string): number | null => {
@@ -82,6 +83,7 @@ function programRow(f: FormData) {
 }
 
 function bust(slug?: string | null) {
+  if (slug) notifySearchEngines([`/online-universities/${slug}`, '/online-universities'])
   revalidatePath('/admin/online-universities')
   revalidatePath('/online-universities')
   revalidatePath('/online-degrees', 'layout')

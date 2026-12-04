@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/db/client'
+import { saveOrMergeLead } from '@/lib/leadsServer'
 import { sendLeadEmail } from '@/lib/mailer'
 import { isAllowedOrigin } from '@/lib/csrf'
 import { rateLimit } from '@/lib/ratelimit'
@@ -32,7 +33,7 @@ export async function POST(req: NextRequest) {
       `Consent (DPDP): yes v${String(consent_version ?? "-").slice(0, 20)} ${new Date().toISOString()}`,
     ].filter(Boolean).join('\n')
 
-    const { error } = await admin.from('leads').insert({
+    const _lead = await saveOrMergeLead({
       name:     'Alert Subscriber',
       phone,
       source:   'news_alert',
@@ -40,6 +41,7 @@ export async function POST(req: NextRequest) {
       page_url: referer || null,
       status:   'new',
     })
+    const error = _lead.error ? { message: _lead.error } : null
 
     if (error) console.error('[alert-subscribe] database insert failed:', error.message)
     const saved = !error

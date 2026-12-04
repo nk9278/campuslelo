@@ -2,7 +2,8 @@ import { Fragment } from 'react'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/db/server'
-import { getAllLeadsAdmin } from '@/lib/db/queries-admin'
+import { createAdminClient } from '@/lib/db/client'
+import { scoreLead } from '@/lib/leadsServer'
 import type { Lead } from '@/lib/db/types'
 import { LEAD_STATUSES, sourceLabel } from '@/lib/leadMeta'
 import LeadStatusSelect from '@/components/admin/LeadStatusSelect'
@@ -10,12 +11,15 @@ import { saveLeadNotesAction } from './actions'
 
 export const revalidate = 0
 
+const PAGE_SIZE = 50
+const BAND_STYLE = { hot: 'bg-red-100 text-red-700', warm: 'bg-amber-100 text-amber-800', cold: 'bg-gray-100 text-gray-500' } as const
+
 const STATUS_TABS = [{ value: '', label: 'All' }, ...LEAD_STATUSES.map((st) => ({ value: st.value as string, label: st.label }))]
 
 export default async function AdminLeadsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string; q?: string; expand?: string }>
+  searchParams: Promise<{ status?: string; q?: string; expand?: string; page?: string }>
 }) {
   const authDb = await createClient()
   const { data: { user } } = await authDb.auth.getUser()
@@ -23,28 +27,26 @@ export default async function AdminLeadsPage({
     .from('profiles').select('role').eq('id', user!.id).single()
   if (profile?.role !== 'super_admin') redirect('/admin')
 
-  const { status, q, expand } = await searchParams
-  let leads = await getAllLeadsAdmin(status || undefined)
+  const { status, q, expand, page: pageRaw } = await searchParams
+  const page = Math.max(1, Number(pageRaw) || 1)
 
-  if (q) {
-    const query = q.toLowerCase()
-    leads = leads.filter((l) =>
-      (l.name ?? '').toLowerCase().includes(query) ||
-      (l.phone ?? '').includes(query) ||
-      (l.email ?? '').toLowerCase().includes(query) ||
-      (l.stream ?? '').toLowerCase().includes(query) ||
-      (l.college_interest ?? '').toLowerCase().includes(query) ||
-      (l.source ?? '').toLowerCase().includes(query)
-    )
-  }
+  // Paged and searched in the database, so the page stays fast with thousands of leads
+  const admin = createAdminClient()
+  let query = admin.from('leads').select('*', { count: 'exact' })
+    .order('created_at', { ascending: false })
+    .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1)
+  if (status) query = query.eq('status', status)
+  const term = (q ?? '').replace(/[,()%*]/g, ' ').trim()
+  if (term) query = query.or(['name', 'phone', 'email', 'stream', 'college_interest', 'course_interest', 'source'].map((c) => `${c}.ilike.%${term}%`).join(','))
+  const { data, count } = await query
+  const leads = (data ?? []) as Lead[]
+  const total = count ?? leads.length
+  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE))
 
-  const counts = {
-    all: leads.length,
-    new: leads.filter(l => l.status === 'new').length,
-    contacted: leads.filter(l => l.status === 'contacted').length,
-    converted: leads.filter(l => l.status === 'converted').length,
-    lost: leads.filter(l => l.status === 'lost').length,
-  }
+  const countOf = async (st: string) => (await admin.from('leads').select('*', { count: 'exact', head: true }).eq('status', st)).count ?? 0
+  const [nNew, nContacted, nConverted] = await Promise.all([countOf('new'), countOf('contacted'), countOf('converted')])
+  const counts = { new: nNew, contacted: nContacted, converted: nConverted }
+  const pageHref = (p: number) => `/admin/leads?${new URLSearchParams({ ...(status ? { status } : {}), ...(q ? { q } : {}), ...(p > 1 ? { page: String(p) } : {}) }).toString()}`
 
   return (
     <div>
@@ -53,7 +55,7 @@ export default async function AdminLeadsPage({
         <div>
           <h1 className="text-2xl font-extrabold text-gray-900">Leads</h1>
           <p className="text-gray-500 text-sm mt-1">
-            {leads.length} leads{q ? ` matching "${q}"` : ''}
+            {total} leads{q ? ` matching "${q}"` : ''}
             {' · '}
             <span className="text-blue-600 font-medium">{counts.new} new</span>
             {' · '}
@@ -118,7 +120,7 @@ export default async function AdminLeadsPage({
                     <tr className="hover:bg-gray-50 transition-colors">
                       {/* # */}
                       <td className="px-4 py-3 text-xs text-gray-400 font-mono w-10 whitespace-nowrap">
-                        {leads.length - idx}
+                        {total - ((page - 1) * PAGE_SIZE + idx)}
                       </td>
 
                       {/* Name / Email */}
@@ -127,6 +129,9 @@ export default async function AdminLeadsPage({
                           className="font-medium text-gray-900 hover:text-blue-600">
                           {lead.name}
                         </Link>
+                        {(() => { const sc = scoreLead(lead as unknown as Record<string, unknown>); return (
+                          <span title={sc.reasons.join(', ') || 'Not enough detail yet'} className={`ml-2 rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase ${BAND_STYLE[sc.band]}`}>{sc.band} {sc.score}</span>
+                        ) })()}
                         {lead.email && <div className="text-xs text-gray-400">{lead.email}</div>}
                         {lead.stream && <div className="text-xs text-blue-500">{lead.stream}</div>}
                       </td>
@@ -213,6 +218,15 @@ export default async function AdminLeadsPage({
           </div>
         )}
       </div>
+      {pages > 1 && (
+        <nav aria-label="Lead pages" className="mt-4 flex items-center justify-between text-sm">
+          <span className="text-gray-500">Page {page} of {pages}</span>
+          <div className="flex gap-2">
+            {page > 1 && <Link href={pageHref(page - 1)} className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 font-semibold text-gray-700 hover:bg-gray-50">← Newer</Link>}
+            {page < pages && <Link href={pageHref(page + 1)} className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 font-semibold text-gray-700 hover:bg-gray-50">Older →</Link>}
+          </div>
+        </nav>
+      )}
     </div>
   )
 }

@@ -707,8 +707,8 @@ export default function CollegeProfile({ college, details, relatedLinks }: Colle
                               <td className="py-3 px-3 text-gray-600 text-xs">{c.eligibility}</td>
                               <td className="py-3 px-3 text-gray-600 text-xs">{c.selection}</td>
                               <td className="py-3 px-3 text-right">
-                                <div className="font-bold text-gray-900">{formatCurrency(c.total_fees)}</div>
-                                <div className="text-xs text-gray-400">{formatCurrency(c.fees_per_year)}/yr</div>
+                                <div className="font-bold text-gray-900">{c.total_fees > 0 ? formatCurrency(c.total_fees) : "Ask college"}</div>
+                                {c.fees_per_year > 0 && <div className="text-xs text-gray-400">{formatCurrency(c.fees_per_year)}/yr</div>}
                               </td>
                             </tr>
                           ))}

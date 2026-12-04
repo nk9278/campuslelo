@@ -25,6 +25,7 @@ export default async function AdminHeroPage() {
       <div className="mb-6">
         <h1 className="text-2xl font-extrabold text-gray-900">Hero & Banners</h1>
         <p className="text-gray-500 text-sm mt-1">{(banners ?? []).length} banner{(banners?.length ?? 0) !== 1 ? 's' : ''} configured</p>
+        <p className="text-gray-500 text-xs mt-1 max-w-2xl">Where they appear on the homepage: <strong>Hero</strong> = announcement ribbon above the hero (first active one), <strong>Banner</strong> = wide promo strip after the city section, <strong>Poster</strong> = image card in an Announcements row. Only active banners show; changes are live as soon as you save.</p>
       </div>
 
       {/* Existing banners */}

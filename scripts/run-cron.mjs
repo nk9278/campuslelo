@@ -10,7 +10,7 @@ import nextEnv from "@next/env"
 
 nextEnv.loadEnvConfig(process.cwd())
 
-const JOBS = { "auto-blog": "/api/cron/auto-blog", "seed-guides": "/api/cron/seed-guides" }
+const JOBS = { "auto-blog": "/api/cron/auto-blog", "seed-guides": "/api/cron/seed-guides", "daily-digest": "/api/cron/daily-digest" }
 const job = process.argv[2]
 const dry = process.argv.includes("--dry")
 if (!job || !JOBS[job]) {

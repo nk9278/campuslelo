@@ -276,7 +276,33 @@ export async function generateStaticParams() {
   return localSlugs
 }
 
-// Resolve college + details: Supabase published first, then local, then external API
+/** Rows saved at Admin → Courses for this college, in the shape the profile's fees table uses */
+async function getCollegeCourseRows(collegeId: unknown): Promise<NonNullable<CollegeDetails["courses_fees"]>> {
+  if (!collegeId) return []
+  try {
+    const { createAdminClient } = await import("@/lib/db/client")
+    const { data, error } = await createAdminClient()
+      .from("college_courses")
+      .select("course_name, specialization, course_type, duration, fees_per_year, total_fees, seats, eligibility, entrance_exam")
+      .eq("college_id", collegeId)
+      .order("course_name")
+    if (error || !data) return []
+    return (data as Record<string, unknown>[]).map((r) => ({
+      program: r.specialization ? `${r.course_name} (${r.specialization})` : String(r.course_name ?? ""),
+      level: (r.course_type as string) || undefined,
+      duration: (r.duration as string) || "",
+      eligibility: (r.eligibility as string) || "",
+      selection: (r.entrance_exam as string) || "",
+      fees_per_year: Number(r.fees_per_year) || 0,
+      total_fees: Number(r.total_fees) || 0,
+      seats: r.seats ? Number(r.seats) : undefined,
+    })).filter((r) => r.program)
+  } catch {
+    return []
+  }
+}
+
+// Resolve college + details: database (published) first, then the built-in data
 async function resolveCollege(slug: string): Promise<{ college: College; details?: CollegeDetails } | null> {
   // 1. Try Supabase published colleges
   try {
@@ -289,7 +315,10 @@ async function resolveCollege(slug: string): Promise<{ college: College; details
           ? { faqs: dbCollege.faqs }
           : undefined
       const details = normalizeDetails(rawDetails)
-      return { college: scrubCollege(mapDBToCollege(dbCollege)), details: scrubRichDetails(details) }
+      // Course-wise fees from Admin → Courses (table college_courses) take precedence over the free-text table
+      const courseRows = await getCollegeCourseRows(dbCollege.id)
+      const withCourses = courseRows.length ? { ...(details ?? {}), courses_fees: courseRows } as CollegeDetails : details
+      return { college: scrubCollege(mapDBToCollege(dbCollege)), details: scrubRichDetails(withCourses) }
     }
   } catch {
     // ignore DB errors, fall through

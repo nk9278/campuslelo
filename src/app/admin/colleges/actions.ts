@@ -7,6 +7,7 @@ import { colleges as staticColleges } from '@/data/colleges'
 import { noidaColleges } from '@/data/noidaColleges'
 import type { ContentStatus } from '@/lib/db/types'
 import { requireAdmin } from '@/lib/server-auth'
+import { notifySearchEngines } from "@/lib/indexnow"
 
 /** Parse a textarea (one item per line or comma-separated) into a string array */
 function parseLines(raw: string | null): string[] | null {
@@ -138,6 +139,7 @@ export async function updateCollegeAction(id: string, formData: FormData) {
   revalidatePath('/colleges')
   if (data.slug) {
     revalidatePath(`/colleges/${data.slug}`)
+    if (data.status === 'published') notifySearchEngines([`/colleges/${data.slug}`])
     // Also bust stream-specific listing pages
     revalidatePath(`/colleges`)
   }

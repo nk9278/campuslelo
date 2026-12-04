@@ -5,6 +5,7 @@ import { createAdminClient } from '@/lib/db/client'
 import { upsertBlog, deleteBlog, approveContent, rejectContent } from '@/lib/db/queries-admin'
 import { requireAdmin, requireSuperAdmin, type AdminProfile } from '@/lib/server-auth'
 import type { ContentStatus } from '@/lib/db/types'
+import { notifySearchEngines } from "@/lib/indexnow"
 
 function parseBlogForm(formData: FormData) {
   const tagsRaw = formData.get('tags') as string
@@ -52,6 +53,7 @@ export async function updateBlogAction(id: string, formData: FormData) {
   await assertCanEdit(profile, id)
   const data = parseBlogForm(formData)
   await upsertBlog({ id, ...data, status: allowedStatus(profile, data.status) })
+  if (allowedStatus(profile, data.status) === 'published') notifySearchEngines([`/blog/${data.slug}`])
   revalidatePath('/admin/blogs')
   revalidatePath(`/blog/${data.slug}`)
   redirect('/admin/blogs')
@@ -68,6 +70,8 @@ export async function deleteBlogAction(id: string) {
 export async function approveBlogAction(id: string) {
   await requireSuperAdmin()
   await approveContent('blogs', id)
+  const { data: b } = await createAdminClient().from('blogs').select('slug').eq('id', id).maybeSingle()
+  if ((b as { slug?: string } | null)?.slug) notifySearchEngines([`/blog/${(b as { slug: string }).slug}`, '/blog'])
   revalidatePath('/admin/blogs')
   revalidatePath('/admin/approvals')
   revalidatePath('/blog')
