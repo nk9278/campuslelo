@@ -1,0 +1,162 @@
+[
+  {
+    "name": "Example Institute of Technology, Pune",
+    "slug": "example-institute-of-technology-pune",
+    "short_name": "EIT Pune",
+    "type": "Private",
+    "established": 2001,
+    "affiliation": "Savitribai Phule Pune University",
+    "stream": "Engineering",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "location": "Hinjewadi, Pune",
+    "address": "Plot 12, Example Road, Hinjewadi Phase 2, Pune 411057",
+    "website": "https://www.example.edu.in",
+    "phone": "+91-20-0000-0000",
+    "email": "admissions@example.edu.in",
+    "logo_url": "https://www.example.edu.in/logo.png",
+    "cover_url": "https://www.example.edu.in/campus.jpg",
+    "description": "Example Institute of Technology (EIT) is a private engineering college in Hinjewadi, Pune, affiliated to Savitribai Phule Pune University. It offers BTech, MTech and MBA programs and admits students through MHT-CET and JEE Main.",
+    "naac_grade": "A",
+    "nirf_rank": null,
+    "courses": [
+      "BTech",
+      "MTech",
+      "MBA"
+    ],
+    "specializations": [
+      "Computer Engineering",
+      "Information Technology",
+      "Mechanical Engineering"
+    ],
+    "entrance_exams": [
+      "MHT-CET",
+      "JEE Main"
+    ],
+    "fees_min": 110000,
+    "fees_max": 165000,
+    "avg_placement": 550000,
+    "highest_pkg": 1800000,
+    "top_recruiters": [
+      "Example Tech",
+      "Sample Systems",
+      "Demo Motors"
+    ],
+    "hostel": true,
+    "highlights": [
+      "NAAC A grade",
+      "Hostel for boys and girls",
+      "Industry projects from year 2"
+    ],
+    "tags": [
+      "pune",
+      "engineering",
+      "private"
+    ],
+    "details": {
+      "courses_fees": [
+        {
+          "program": "BTech Computer Engineering",
+          "duration": "4 years",
+          "eligibility": "Class 12 with PCM, 50% (45% reserved)",
+          "selection": "MHT-CET / JEE Main + CAP rounds",
+          "fees_per_year": 165000,
+          "total_fees": 660000,
+          "seats": 120
+        },
+        {
+          "program": "MBA",
+          "duration": "2 years",
+          "eligibility": "Graduation with 50%",
+          "selection": "MAH-CET / CAT + GD-PI",
+          "fees_per_year": 150000,
+          "total_fees": 300000,
+          "seats": 60
+        }
+      ],
+      "admission_process": [
+        {
+          "step": 1,
+          "title": "Take the entrance exam",
+          "description": "Appear for MHT-CET or JEE Main for BTech, or MAH-CET/CAT for MBA."
+        },
+        {
+          "step": 2,
+          "title": "Register for CAP",
+          "description": "Register on the Maharashtra State CET Cell portal and fill your college options."
+        },
+        {
+          "step": 3,
+          "title": "Report to the college",
+          "description": "Confirm your seat with documents and the first fee instalment."
+        }
+      ],
+      "placements": {
+        "year": "2025",
+        "stats": [
+          {
+            "program": "BTech",
+            "avg_package": 550000,
+            "highest_package": 1800000,
+            "placement_pct": 82
+          }
+        ]
+      },
+      "scholarships": [
+        {
+          "name": "Merit scholarship",
+          "eligibility": "Top 5% in the first year",
+          "amount": "25% tuition waiver",
+          "provider": "Example Institute of Technology"
+        }
+      ],
+      "facilities": [
+        {
+          "name": "Central library",
+          "description": "Open till 10 pm with digital journals."
+        },
+        {
+          "name": "Hostel",
+          "description": "Separate hostels for boys and girls with mess."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What is the BTech fee at EIT Pune?",
+          "a": "BTech Computer Engineering costs about ₹1.65 lakh a year, about ₹6.6 lakh for four years. Hostel is extra."
+        },
+        {
+          "q": "Which exams does EIT Pune accept?",
+          "a": "MHT-CET and JEE Main for BTech, and MAH-CET or CAT for MBA. Seats are allotted through Maharashtra CAP rounds."
+        }
+      ],
+      "seo": {
+        "meta_title": "EIT Pune 2027: Fees, Cutoff, Placements & Admission",
+        "meta_description": "EIT Pune 2027 admission: BTech fees ₹1.65 lakh/yr, MHT-CET and JEE Main accepted, average package ₹5.5 LPA. Check courses, hostel and how to apply.",
+        "focus_keyword": "eit pune",
+        "keywords": [
+          "eit pune",
+          "eit pune fees",
+          "eit pune admission 2027",
+          "eit pune placements",
+          "eit pune cutoff",
+          "engineering colleges in hinjewadi"
+        ],
+        "question_keywords": [
+          "What is the fee of EIT Pune?",
+          "Is EIT Pune good for computer engineering?",
+          "Does EIT Pune accept JEE Main?"
+        ],
+        "answer_snippet": "EIT Pune is a private engineering college in Hinjewadi affiliated to SPPU. BTech costs about ₹1.65 lakh a year, admission is through MHT-CET or JEE Main and CAP rounds, and the average package is about ₹5.5 LPA.",
+        "geo_summary": "Example Institute of Technology (EIT) is a private engineering college in Hinjewadi, Pune, founded in 2001 and affiliated to Savitribai Phule Pune University. It is NAAC A graded and admits students through MHT-CET and JEE Main.",
+        "key_facts": [
+          "Established 2001",
+          "Affiliated to SPPU",
+          "NAAC A grade",
+          "BTech fee about ₹1.65 lakh a year",
+          "Average package about ₹5.5 LPA"
+        ]
+      }
+    }
+  }
+]

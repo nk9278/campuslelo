@@ -175,6 +175,11 @@ export async function approveContent(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { error } = await (admin.from(table) as any).update({ status: 'published' }).eq('id', id)
   if (error) throw error
+  // A blog needs a publish date to be listed and dated on the site
+  if (table === 'blogs') {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    await (admin.from('blogs') as any).update({ published_at: new Date().toISOString().slice(0, 19).replace('T', ' ') }).eq('id', id).is('published_at', null)
+  }
 }
 
 export async function rejectContent(

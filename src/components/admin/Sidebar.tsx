@@ -4,7 +4,8 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import {
   LayoutDashboard, Building2, Laptop, BookOpen, GraduationCap, Compass, Target, FileText, Bot, Users, CheckCircle2,
-  Star, MessageSquareQuote, HelpCircle, Image as ImageIcon, Upload, UserCog, KeyRound, Menu, X, LogOut, ExternalLink,
+  Star, MessageSquareQuote, HelpCircle, Image as ImageIcon, Upload, UserCog, KeyRound, Menu, X, LogOut, ExternalLink, Images, FolderOpen, Settings, History,
+  ClipboardList, Link2,
 } from 'lucide-react'
 
 type NavLink = { href: string; label: string; icon: React.ElementType }
@@ -13,11 +14,8 @@ type NavGroup = { title: string; links: NavLink[] }
 // Grouped by job: what an admin is trying to do, not which table it edits
 const SUPER_ADMIN: NavGroup[] = [
   { title: 'Overview', links: [{ href: '/admin', label: 'Dashboard', icon: LayoutDashboard }] },
-  { title: 'Students', links: [
+  { title: 'Sales', links: [
     { href: '/admin/leads', label: 'Leads', icon: Users },
-    { href: '/admin/reviews', label: 'Reviews', icon: Star },
-    { href: '/admin/qa', label: 'Q&A', icon: HelpCircle },
-    { href: '/admin/testimonials', label: 'Testimonials', icon: MessageSquareQuote },
   ] },
   { title: 'Content', links: [
     { href: '/admin/colleges', label: 'Colleges', icon: Building2 },
@@ -25,15 +23,24 @@ const SUPER_ADMIN: NavGroup[] = [
     { href: '/admin/courses', label: 'College Courses & Fees', icon: BookOpen },
     { href: '/admin/course-pages', label: 'Course Pages', icon: GraduationCap },
     { href: '/admin/cutoffs', label: 'Cutoffs', icon: Target },
+    { href: '/admin/exams', label: 'Exams', icon: ClipboardList },
     { href: '/admin/filter-content', label: 'Listing Content', icon: Compass },
-    { href: '/admin/blogs', label: 'Blogs', icon: FileText },
+    { href: '/admin/blogs', label: 'Articles & Blogs', icon: FileText },
     { href: '/admin/auto-blog', label: 'Auto-blog', icon: Bot },
-    { href: '/admin/hero', label: 'Homepage Banners', icon: ImageIcon },
+    { href: '/admin/media', label: 'Media Library', icon: FolderOpen },
+    { href: '/admin/gallery', label: 'Gallery', icon: Images },
+    { href: '/admin/hero', label: 'Hero Banners', icon: ImageIcon },
+    { href: '/admin/testimonials', label: 'Testimonials', icon: MessageSquareQuote },
+    { href: '/admin/reviews', label: 'Reviews', icon: Star },
+    { href: '/admin/qa', label: 'Q&A', icon: HelpCircle },
+    { href: '/admin/settings', label: 'Site Settings', icon: Settings },
   ] },
-  { title: 'Team', links: [
+  { title: 'Administration', links: [
+    { href: '/admin/agents', label: 'Users & Roles', icon: UserCog },
     { href: '/admin/approvals', label: 'Approvals', icon: CheckCircle2 },
-    { href: '/admin/agents', label: 'Agents', icon: UserCog },
-    { href: '/admin/import', label: 'JSON Import', icon: Upload },
+    { href: '/admin/activity', label: 'Activity Log', icon: History },
+    { href: '/admin/import', label: 'Bulk Import', icon: Upload },
+    { href: '/admin/import/link', label: 'Import from Link', icon: Link2 },
     { href: '/admin/account', label: 'My Account', icon: KeyRound },
   ] },
 ]
@@ -46,8 +53,11 @@ const AGENT: NavGroup[] = [
     { href: '/admin/courses', label: 'College Courses & Fees', icon: BookOpen },
     { href: '/admin/course-pages', label: 'Course Pages', icon: GraduationCap },
     { href: '/admin/cutoffs', label: 'Cutoffs', icon: Target },
+    { href: '/admin/exams', label: 'Exams', icon: ClipboardList },
     { href: '/admin/filter-content', label: 'Listing Content', icon: Compass },
-    { href: '/admin/blogs', label: 'Blogs', icon: FileText },
+    { href: '/admin/blogs', label: 'Articles & Blogs', icon: FileText },
+    { href: '/admin/media', label: 'Media Library', icon: FolderOpen },
+    { href: '/admin/gallery', label: 'Gallery', icon: Images },
   ] },
   { title: 'My work', links: [{ href: '/admin/approvals', label: 'My Submissions', icon: CheckCircle2 }, { href: '/admin/account', label: 'My Account', icon: KeyRound }] },
 ]

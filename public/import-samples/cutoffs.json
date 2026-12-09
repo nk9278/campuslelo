@@ -1,0 +1,42 @@
+[
+  {
+    "exam": "MHT-CET",
+    "exam_cycle": "2025",
+    "admission_year": 2025,
+    "college_name": "Example Institute of Technology, Pune",
+    "college_slug": "example-institute-of-technology-pune",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "stream": "Engineering",
+    "program": "BTech Computer Engineering",
+    "category": "General",
+    "round": "CAP Round 1",
+    "kind": "closing",
+    "measure": "percentile",
+    "value": 92.45,
+    "source_label": "State CET Cell CAP allotment list",
+    "source_url": "https://www.example-exam.org/cap-2025.pdf",
+    "source_type": "official",
+    "accessed": "2026-06-30"
+  },
+  {
+    "exam": "MHT-CET",
+    "exam_cycle": "2025",
+    "admission_year": 2025,
+    "college_name": "Example Institute of Technology, Pune",
+    "college_slug": "example-institute-of-technology-pune",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "stream": "Engineering",
+    "program": "BTech Computer Engineering",
+    "category": "OBC",
+    "round": "CAP Round 1",
+    "kind": "closing",
+    "measure": "percentile",
+    "value": 89.1,
+    "source_label": "State CET Cell CAP allotment list",
+    "source_url": "https://www.example-exam.org/cap-2025.pdf",
+    "source_type": "official",
+    "accessed": "2026-06-30"
+  }
+]

@@ -4,7 +4,7 @@
 import os from "os"
 import path from "path"
 
-export const UPLOAD_FOLDERS = ["logos", "covers", "misc", "blogs"] as const
+export const UPLOAD_FOLDERS = ["logos", "covers", "misc", "blogs", "gallery"] as const
 
 export function uploadRoot(): string {
   // turbopackIgnore: runtime folders, not source code; without it the build traces the whole project

@@ -1,0 +1,413 @@
+{
+  "colleges": [
+    {
+      "name": "Example Institute of Technology, Pune",
+      "slug": "example-institute-of-technology-pune",
+      "short_name": "EIT Pune",
+      "type": "Private",
+      "established": 2001,
+      "affiliation": "Savitribai Phule Pune University",
+      "stream": "Engineering",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "location": "Hinjewadi, Pune",
+      "address": "Plot 12, Example Road, Hinjewadi Phase 2, Pune 411057",
+      "website": "https://www.example.edu.in",
+      "phone": "+91-20-0000-0000",
+      "email": "admissions@example.edu.in",
+      "logo_url": "https://www.example.edu.in/logo.png",
+      "cover_url": "https://www.example.edu.in/campus.jpg",
+      "description": "Example Institute of Technology (EIT) is a private engineering college in Hinjewadi, Pune, affiliated to Savitribai Phule Pune University. It offers BTech, MTech and MBA programs and admits students through MHT-CET and JEE Main.",
+      "naac_grade": "A",
+      "nirf_rank": null,
+      "courses": [
+        "BTech",
+        "MTech",
+        "MBA"
+      ],
+      "specializations": [
+        "Computer Engineering",
+        "Information Technology",
+        "Mechanical Engineering"
+      ],
+      "entrance_exams": [
+        "MHT-CET",
+        "JEE Main"
+      ],
+      "fees_min": 110000,
+      "fees_max": 165000,
+      "avg_placement": 550000,
+      "highest_pkg": 1800000,
+      "top_recruiters": [
+        "Example Tech",
+        "Sample Systems",
+        "Demo Motors"
+      ],
+      "hostel": true,
+      "highlights": [
+        "NAAC A grade",
+        "Hostel for boys and girls",
+        "Industry projects from year 2"
+      ],
+      "tags": [
+        "pune",
+        "engineering",
+        "private"
+      ],
+      "details": {
+        "courses_fees": [
+          {
+            "program": "BTech Computer Engineering",
+            "duration": "4 years",
+            "eligibility": "Class 12 with PCM, 50% (45% reserved)",
+            "selection": "MHT-CET / JEE Main + CAP rounds",
+            "fees_per_year": 165000,
+            "total_fees": 660000,
+            "seats": 120
+          },
+          {
+            "program": "MBA",
+            "duration": "2 years",
+            "eligibility": "Graduation with 50%",
+            "selection": "MAH-CET / CAT + GD-PI",
+            "fees_per_year": 150000,
+            "total_fees": 300000,
+            "seats": 60
+          }
+        ],
+        "admission_process": [
+          {
+            "step": 1,
+            "title": "Take the entrance exam",
+            "description": "Appear for MHT-CET or JEE Main for BTech, or MAH-CET/CAT for MBA."
+          },
+          {
+            "step": 2,
+            "title": "Register for CAP",
+            "description": "Register on the Maharashtra State CET Cell portal and fill your college options."
+          },
+          {
+            "step": 3,
+            "title": "Report to the college",
+            "description": "Confirm your seat with documents and the first fee instalment."
+          }
+        ],
+        "placements": {
+          "year": "2025",
+          "stats": [
+            {
+              "program": "BTech",
+              "avg_package": 550000,
+              "highest_package": 1800000,
+              "placement_pct": 82
+            }
+          ]
+        },
+        "scholarships": [
+          {
+            "name": "Merit scholarship",
+            "eligibility": "Top 5% in the first year",
+            "amount": "25% tuition waiver",
+            "provider": "Example Institute of Technology"
+          }
+        ],
+        "facilities": [
+          {
+            "name": "Central library",
+            "description": "Open till 10 pm with digital journals."
+          },
+          {
+            "name": "Hostel",
+            "description": "Separate hostels for boys and girls with mess."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is the BTech fee at EIT Pune?",
+            "a": "BTech Computer Engineering costs about ₹1.65 lakh a year, about ₹6.6 lakh for four years. Hostel is extra."
+          },
+          {
+            "q": "Which exams does EIT Pune accept?",
+            "a": "MHT-CET and JEE Main for BTech, and MAH-CET or CAT for MBA. Seats are allotted through Maharashtra CAP rounds."
+          }
+        ],
+        "seo": {
+          "meta_title": "EIT Pune 2027: Fees, Cutoff, Placements & Admission",
+          "meta_description": "EIT Pune 2027 admission: BTech fees ₹1.65 lakh/yr, MHT-CET and JEE Main accepted, average package ₹5.5 LPA. Check courses, hostel and how to apply.",
+          "focus_keyword": "eit pune",
+          "keywords": [
+            "eit pune",
+            "eit pune fees",
+            "eit pune admission 2027",
+            "eit pune placements",
+            "eit pune cutoff",
+            "engineering colleges in hinjewadi"
+          ],
+          "question_keywords": [
+            "What is the fee of EIT Pune?",
+            "Is EIT Pune good for computer engineering?",
+            "Does EIT Pune accept JEE Main?"
+          ],
+          "answer_snippet": "EIT Pune is a private engineering college in Hinjewadi affiliated to SPPU. BTech costs about ₹1.65 lakh a year, admission is through MHT-CET or JEE Main and CAP rounds, and the average package is about ₹5.5 LPA.",
+          "geo_summary": "Example Institute of Technology (EIT) is a private engineering college in Hinjewadi, Pune, founded in 2001 and affiliated to Savitribai Phule Pune University. It is NAAC A graded and admits students through MHT-CET and JEE Main.",
+          "key_facts": [
+            "Established 2001",
+            "Affiliated to SPPU",
+            "NAAC A grade",
+            "BTech fee about ₹1.65 lakh a year",
+            "Average package about ₹5.5 LPA"
+          ]
+        }
+      }
+    }
+  ],
+  "courses": [
+    {
+      "name": "BTech CSE",
+      "full_name": "Bachelor of Technology in Computer Science and Engineering",
+      "slug": "btech-computer-science-example",
+      "level": "UG",
+      "stream": "Engineering",
+      "duration": "4 years",
+      "description": "A four-year engineering degree covering programming, data structures, computer systems, networks and AI.",
+      "eligibility": "Class 12 with Physics, Chemistry and Mathematics, usually 50% or more (45% for reserved categories).",
+      "entrance_exams": [
+        "JEE Main",
+        "MHT-CET",
+        "State CETs"
+      ],
+      "avg_fees_min": 80000,
+      "avg_fees_max": 350000,
+      "avg_salary": 600000,
+      "top_colleges": [
+        "Example Institute of Technology, Pune"
+      ],
+      "career_options": [
+        "Software developer",
+        "Data analyst",
+        "Cloud engineer",
+        "Cyber security analyst"
+      ],
+      "skills": [
+        "Programming",
+        "Problem solving",
+        "Mathematics"
+      ],
+      "subjects": [
+        "Data Structures",
+        "Operating Systems",
+        "DBMS",
+        "Computer Networks",
+        "Machine Learning"
+      ],
+      "details": {
+        "info_content": "BTech CSE is a four-year degree for students who enjoy maths and logical problem solving...",
+        "fees_content": "Government colleges charge roughly ₹80,000 a year; private colleges ₹1.5–3.5 lakh a year...",
+        "syllabus_content": "Years 1–2 build foundations in maths, programming and electronics...",
+        "admission_content": "Most colleges admit through JEE Main or a state CET followed by counselling...",
+        "scope_content": "Graduates work as developers, analysts and engineers; starting salaries usually range...",
+        "specializations": "Artificial Intelligence, Data Science, Cyber Security, Cloud Computing",
+        "highlights_table": "Duration | 4 years\nLevel | Undergraduate\nEligibility | Class 12 PCM, 50%\nExams | JEE Main, MHT-CET\nAverage fees | ₹80,000–3.5 lakh a year",
+        "faqs": [
+          {
+            "q": "Is BTech CSE hard?",
+            "a": "It needs steady practice in maths and programming, but students who code regularly from the first year usually cope well."
+          }
+        ],
+        "seo": {
+          "meta_title": "BTech CSE 2027: Fees, Syllabus, Colleges, Jobs & Salary",
+          "meta_description": "BTech CSE 2027 guide: eligibility, JEE Main and CET admission, fees ₹80K–3.5L a year, syllabus, top colleges, jobs and salary after graduation.",
+          "focus_keyword": "btech cse",
+          "keywords": [
+            "btech cse",
+            "btech cse fees",
+            "btech cse syllabus",
+            "btech cse salary",
+            "btech computer science admission 2027"
+          ],
+          "question_keywords": [
+            "What is BTech CSE?",
+            "What is the salary after BTech CSE?"
+          ],
+          "answer_snippet": "BTech CSE is a four-year engineering degree in computer science. Admission is through JEE Main or a state CET after Class 12 PCM, fees run from about ₹80,000 to ₹3.5 lakh a year, and graduates work as developers, analysts and engineers.",
+          "geo_summary": "Bachelor of Technology in Computer Science and Engineering (BTech CSE) is a four-year undergraduate engineering degree in India, open to Class 12 PCM students through JEE Main and state entrance exams.",
+          "key_facts": [
+            "4-year undergraduate degree",
+            "Needs Class 12 PCM",
+            "Admission via JEE Main or state CET"
+          ]
+        }
+      }
+    }
+  ],
+  "exams": [
+    {
+      "name": "ECET",
+      "slug": "ecet-example",
+      "full_name": "Example Common Entrance Test",
+      "category": "Engineering",
+      "conducting_body": "Example Testing Board",
+      "exam_date": "May 2027 (tentative)",
+      "registration_start": "January 2027",
+      "registration_end": "March 2027",
+      "official_website": "https://www.example-exam.org",
+      "description": "ECET is a state-level entrance test for admission to BTech programs in participating colleges...",
+      "eligibility": "Class 12 with Physics, Chemistry and Mathematics, minimum 45% marks.",
+      "exam_pattern": {
+        "mode": "Computer-based test",
+        "duration": "3 hours",
+        "marking_scheme": "+1 for each correct answer, no negative marking",
+        "sections": [
+          {
+            "name": "Physics",
+            "questions": 50,
+            "marks": 50
+          },
+          {
+            "name": "Chemistry",
+            "questions": 50,
+            "marks": 50
+          },
+          {
+            "name": "Mathematics",
+            "questions": 50,
+            "marks": 100
+          }
+        ]
+      },
+      "details": {
+        "important_dates": [
+          {
+            "event": "Registration opens",
+            "date": "January 2027"
+          },
+          {
+            "event": "Exam",
+            "date": "May 2027"
+          },
+          {
+            "event": "Result",
+            "date": "June 2027"
+          }
+        ],
+        "syllabus": "Physics, Chemistry and Mathematics from the Class 11 and 12 state board syllabus...",
+        "how_to_apply": "Register on the official website, fill the form, upload your photo and pay the fee online...",
+        "colleges_accepting": [
+          "Example Institute of Technology, Pune"
+        ],
+        "faqs": [
+          {
+            "q": "Is there negative marking in ECET?",
+            "a": "No. Each correct answer earns marks and wrong answers lose nothing, so attempt every question."
+          }
+        ],
+        "seo": {
+          "meta_title": "ECET 2027: Exam Date, Eligibility, Pattern & Syllabus",
+          "meta_description": "ECET 2027: registration January–March, exam in May, 150 questions in 3 hours with no negative marking. Check eligibility, syllabus and colleges.",
+          "focus_keyword": "ecet 2027",
+          "keywords": [
+            "ecet 2027",
+            "ecet exam date",
+            "ecet syllabus",
+            "ecet eligibility"
+          ],
+          "question_keywords": [
+            "When is ECET 2027?",
+            "Is there negative marking in ECET?"
+          ],
+          "answer_snippet": "ECET 2027 is expected in May 2027, with registration from January to March. It has 150 questions on Physics, Chemistry and Maths in 3 hours, with no negative marking.",
+          "geo_summary": "The Example Common Entrance Test (ECET) is a state-level engineering entrance exam conducted by the Example Testing Board for BTech admission.",
+          "key_facts": [
+            "150 questions",
+            "3 hours",
+            "No negative marking"
+          ]
+        }
+      }
+    }
+  ],
+  "blogs": [
+    {
+      "title": "How to Choose an Engineering College in 2027: A Simple Checklist",
+      "slug": "how-to-choose-engineering-college-2027-example",
+      "excerpt": "Fees, placements, location and your exam score: a step-by-step checklist for picking the right engineering college in 2027.",
+      "content": "## Start with your score\n\nYour JEE Main or CET score decides which colleges are realistic...\n\n## Compare total cost, not just tuition\n\n...\n\n## What to do next\n\nShortlist five colleges and book a [free counselling call](/counselling).",
+      "category": "Admissions",
+      "tags": [
+        "engineering",
+        "college admission 2027",
+        "checklist"
+      ],
+      "cover_url": "https://www.example.com/cover.jpg",
+      "read_time": 6
+    }
+  ],
+  "college_courses": [
+    {
+      "college_slug": "example-institute-of-technology-pune",
+      "course_name": "BTech",
+      "specialization": "Computer Engineering",
+      "course_type": "UG",
+      "duration": "4 years",
+      "fees_per_year": 165000,
+      "total_fees": 660000,
+      "seats": 120,
+      "eligibility": "Class 12 PCM, 50%",
+      "entrance_exam": "MHT-CET / JEE Main"
+    },
+    {
+      "college_slug": "example-institute-of-technology-pune",
+      "course_name": "MBA",
+      "specialization": null,
+      "course_type": "PG",
+      "duration": "2 years",
+      "fees_per_year": 150000,
+      "total_fees": 300000,
+      "seats": 60,
+      "eligibility": "Graduation, 50%",
+      "entrance_exam": "MAH-CET / CAT"
+    }
+  ],
+  "cutoffs": [
+    {
+      "exam": "MHT-CET",
+      "exam_cycle": "2025",
+      "admission_year": 2025,
+      "college_name": "Example Institute of Technology, Pune",
+      "college_slug": "example-institute-of-technology-pune",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "stream": "Engineering",
+      "program": "BTech Computer Engineering",
+      "category": "General",
+      "round": "CAP Round 1",
+      "kind": "closing",
+      "measure": "percentile",
+      "value": 92.45,
+      "source_label": "State CET Cell CAP allotment list",
+      "source_url": "https://www.example-exam.org/cap-2025.pdf",
+      "source_type": "official",
+      "accessed": "2026-06-30"
+    },
+    {
+      "exam": "MHT-CET",
+      "exam_cycle": "2025",
+      "admission_year": 2025,
+      "college_name": "Example Institute of Technology, Pune",
+      "college_slug": "example-institute-of-technology-pune",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "stream": "Engineering",
+      "program": "BTech Computer Engineering",
+      "category": "OBC",
+      "round": "CAP Round 1",
+      "kind": "closing",
+      "measure": "percentile",
+      "value": 89.1,
+      "source_label": "State CET Cell CAP allotment list",
+      "source_url": "https://www.example-exam.org/cap-2025.pdf",
+      "source_type": "official",
+      "accessed": "2026-06-30"
+    }
+  ]
+}

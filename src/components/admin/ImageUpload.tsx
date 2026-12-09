@@ -83,7 +83,8 @@ export default function ImageUpload({
       {/* URL text input + upload button row */}
       <div className="flex gap-2">
         <input
-          type="url"
+          type="text"
+          inputMode="url"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           placeholder="https://… or upload below"

@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { headers } from 'next/headers'
 import { createClient } from '@/lib/db/server'
 import { rateLimit } from '@/lib/ratelimit'
+import { logActivity } from "@/lib/activity"
 
 export async function loginAction(formData: FormData) {
   const email = ((formData.get('email') as string) || '').trim().toLowerCase()
@@ -23,8 +24,10 @@ export async function loginAction(formData: FormData) {
   const { error } = await db.auth.signInWithPassword({ email, password })
 
   if (error) {
+    await logActivity({ action: 'login.failed', actorEmail: 'System', target: email })
     redirect('/admin/login?error=' + encodeURIComponent(error.message))
   }
 
+  await logActivity({ action: 'login.success', actorEmail: email })
   redirect('/admin')
 }

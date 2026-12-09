@@ -1,3 +1,4 @@
+import { getSeoOverride } from "@/lib/dbExams"
 import { aOrAn } from "@/lib/utils"
 import { collegeHref } from "@/lib/collegeHref"
 import { scrubCollege, scrubDetails, scrubArticle } from "@/lib/verified"
@@ -356,11 +357,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const exam1      = college.entranceExams[0] ?? "entrance exam"
   const exam2      = college.entranceExams[1] ? ` / ${college.entranceExams[1]}` : ""
   // Title: "<College> 2027: Fees, Cutoff, Placements & Admission" (shortened word by word when long)
-  const title = `${titleName(college)} ${ADMISSION_YEAR}: Fees, Cutoff, Placements & Admission`
+  const seo = await getSeoOverride("colleges", slug)
+  const title = seo?.meta_title || `${titleName(college)} ${ADMISSION_YEAR}: Fees, Cutoff, Placements & Admission`
 
   return genMeta({
     title,
-    description: `${college.name} (${college.shortName}) is ${aOrAn(college.type ?? "")} ${college.type}${streamText} college in ${cityName}. Admission ${ADMISSION_YEAR} via ${exam1}${exam2}. See courses, hostel, scholarships and how to apply.`,
+    description: seo?.meta_description || `${college.name} (${college.shortName}) is ${aOrAn(college.type ?? "")} ${college.type}${streamText} college in ${cityName}. Admission ${ADMISSION_YEAR} via ${exam1}${exam2}. See courses, hostel, scholarships and how to apply.`,
     path: `/colleges/${slug}`,
     keywords: [
       college.name.toLowerCase(),
@@ -381,6 +383,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `${college.shortName.toLowerCase()} reviews`,
       `best ${college.stream.toLowerCase()} colleges in ${cityName.toLowerCase()}`,
       ...(college.entranceExams.map(e => `${e.toLowerCase()} colleges ${cityName.toLowerCase()}`)),
+      ...(seo?.keywords ?? []),
     ],
   })
 }

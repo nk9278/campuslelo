@@ -9,6 +9,7 @@ import type { ContentStatus } from '@/lib/db/types'
 import { requireAdmin } from '@/lib/server-auth'
 import { notifySearchEngines } from "@/lib/indexnow"
 import { clearCollegesCache } from '@/lib/collegesData'
+import { logActivity } from "@/lib/activity"
 
 /** Refresh every page that lists or shows colleges after an admin change. */
 function refreshCollegePages(...slugs: (string | null | undefined)[]) {
@@ -128,6 +129,7 @@ export async function createCollegeAction(formData: FormData) {
   if (!data.name || !data.slug) throw new Error('Name and slug are required')
   await upsertCollege(data)
   refreshCollegePages(data.slug)
+  await logActivity({ action: 'college.create', target: data.name })
   redirect('/admin/colleges')
 }
 
@@ -148,6 +150,7 @@ export async function updateCollegeAction(id: string, formData: FormData) {
   await upsertCollege({ id, ...data, details: merged })
   // Refresh the new slug and, if the slug was changed, the old one
   refreshCollegePages(data.slug, (before as { slug?: string } | null)?.slug)
+  await logActivity({ action: 'college.update', target: data.name })
   if (data.slug && data.status === 'published') notifySearchEngines([`/colleges/${data.slug}`])
   redirect(`/admin/colleges/${id}`)
 }
@@ -157,6 +160,7 @@ export async function deleteCollegeAction(id: string) {
   const { data: row } = await createAdminClient().from('colleges').select('slug').eq('id', id).maybeSingle()
   await deleteCollege(id)
   refreshCollegePages((row as { slug?: string } | null)?.slug)
+  await logActivity({ action: 'college.delete', target: (row as { slug?: string } | null)?.slug ?? id })
 }
 
 export async function approveReviewAction(reviewId: string, collegeId: string) {

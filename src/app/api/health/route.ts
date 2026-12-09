@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic'
 const TABLES = [
   'profiles', 'colleges', 'college_courses', 'blogs', 'leads', 'reviews', 'qa_questions', 'qa_answers', 'alumni',
   'hero_banners', 'featured_items', 'exams', 'course_pages', 'filter_content', 'cutoffs', 'testimonials',
-  'online_universities', 'online_programs',
+  'online_universities', 'online_programs', 'gallery_items', 'media_files', 'site_settings', 'activity_log',
 ]
 
 const HINTS: Record<string, string> = {

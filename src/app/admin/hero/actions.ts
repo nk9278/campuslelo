@@ -2,6 +2,7 @@
 import { createAdminClient } from '@/lib/db/client'
 import { revalidatePath } from 'next/cache'
 import { requireAdmin } from '@/lib/server-auth'
+import { logActivity } from "@/lib/activity"
 
 export async function upsertHeroAction(formData: FormData) {
   await requireAdmin()
@@ -25,6 +26,7 @@ export async function upsertHeroAction(formData: FormData) {
     const { error } = await admin.from('hero_banners').insert(payload)
     if (error) throw error
   }
+  await logActivity({ action: 'banner.save', target: title, details: type })
 
   revalidatePath('/admin/hero')
   revalidatePath('/')
@@ -35,6 +37,7 @@ export async function deleteHeroAction(id: string) {
   const admin = createAdminClient()
   const { error } = await admin.from('hero_banners').delete().eq('id', id)
   if (error) throw error
+  await logActivity({ action: 'banner.delete', target: id })
   revalidatePath('/admin/hero')
   revalidatePath('/')
 }

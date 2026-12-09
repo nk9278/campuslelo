@@ -6,6 +6,7 @@ import { upsertBlog, deleteBlog, approveContent, rejectContent } from '@/lib/db/
 import { requireAdmin, requireSuperAdmin, type AdminProfile } from '@/lib/server-auth'
 import type { ContentStatus } from '@/lib/db/types'
 import { notifySearchEngines } from "@/lib/indexnow"
+import { logActivity } from "@/lib/activity"
 
 function parseBlogForm(formData: FormData) {
   const tagsRaw = formData.get('tags') as string
@@ -44,6 +45,7 @@ export async function createBlogAction(formData: FormData) {
   if (!data.title || !data.slug) throw new Error('Title and slug are required')
 
   await upsertBlog({ ...data, status: allowedStatus(profile, data.status), author_id: profile.id })
+  await logActivity({ action: 'blog.create', target: data.title, details: allowedStatus(profile, data.status) })
   revalidatePath('/admin/blogs')
   redirect('/admin/blogs')
 }
@@ -53,6 +55,7 @@ export async function updateBlogAction(id: string, formData: FormData) {
   await assertCanEdit(profile, id)
   const data = parseBlogForm(formData)
   await upsertBlog({ id, ...data, status: allowedStatus(profile, data.status) })
+  await logActivity({ action: 'blog.update', target: data.title, details: allowedStatus(profile, data.status) })
   if (allowedStatus(profile, data.status) === 'published') notifySearchEngines([`/blog/${data.slug}`])
   revalidatePath('/admin/blogs')
   revalidatePath(`/blog/${data.slug}`)
@@ -63,6 +66,7 @@ export async function deleteBlogAction(id: string) {
   const profile = await requireAdmin()
   await assertCanEdit(profile, id)
   await deleteBlog(id)
+  await logActivity({ action: 'blog.delete', target: id })
   revalidatePath('/admin/blogs')
   revalidatePath('/blog')
 }
@@ -70,6 +74,7 @@ export async function deleteBlogAction(id: string) {
 export async function approveBlogAction(id: string) {
   await requireSuperAdmin()
   await approveContent('blogs', id)
+  await logActivity({ action: 'blog.approve', target: id })
   const { data: b } = await createAdminClient().from('blogs').select('slug').eq('id', id).maybeSingle()
   if ((b as { slug?: string } | null)?.slug) notifySearchEngines([`/blog/${(b as { slug: string }).slug}`, '/blog'])
   revalidatePath('/admin/blogs')
@@ -80,6 +85,7 @@ export async function approveBlogAction(id: string) {
 export async function rejectBlogAction(id: string) {
   await requireSuperAdmin()
   await rejectContent('blogs', id)
+  await logActivity({ action: 'blog.reject', target: id })
   revalidatePath('/admin/blogs')
   revalidatePath('/admin/approvals')
 }

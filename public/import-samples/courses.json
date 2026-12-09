@@ -1,0 +1,79 @@
+[
+  {
+    "name": "BTech CSE",
+    "full_name": "Bachelor of Technology in Computer Science and Engineering",
+    "slug": "btech-computer-science-example",
+    "level": "UG",
+    "stream": "Engineering",
+    "duration": "4 years",
+    "description": "A four-year engineering degree covering programming, data structures, computer systems, networks and AI.",
+    "eligibility": "Class 12 with Physics, Chemistry and Mathematics, usually 50% or more (45% for reserved categories).",
+    "entrance_exams": [
+      "JEE Main",
+      "MHT-CET",
+      "State CETs"
+    ],
+    "avg_fees_min": 80000,
+    "avg_fees_max": 350000,
+    "avg_salary": 600000,
+    "top_colleges": [
+      "Example Institute of Technology, Pune"
+    ],
+    "career_options": [
+      "Software developer",
+      "Data analyst",
+      "Cloud engineer",
+      "Cyber security analyst"
+    ],
+    "skills": [
+      "Programming",
+      "Problem solving",
+      "Mathematics"
+    ],
+    "subjects": [
+      "Data Structures",
+      "Operating Systems",
+      "DBMS",
+      "Computer Networks",
+      "Machine Learning"
+    ],
+    "details": {
+      "info_content": "BTech CSE is a four-year degree for students who enjoy maths and logical problem solving...",
+      "fees_content": "Government colleges charge roughly ₹80,000 a year; private colleges ₹1.5–3.5 lakh a year...",
+      "syllabus_content": "Years 1–2 build foundations in maths, programming and electronics...",
+      "admission_content": "Most colleges admit through JEE Main or a state CET followed by counselling...",
+      "scope_content": "Graduates work as developers, analysts and engineers; starting salaries usually range...",
+      "specializations": "Artificial Intelligence, Data Science, Cyber Security, Cloud Computing",
+      "highlights_table": "Duration | 4 years\nLevel | Undergraduate\nEligibility | Class 12 PCM, 50%\nExams | JEE Main, MHT-CET\nAverage fees | ₹80,000–3.5 lakh a year",
+      "faqs": [
+        {
+          "q": "Is BTech CSE hard?",
+          "a": "It needs steady practice in maths and programming, but students who code regularly from the first year usually cope well."
+        }
+      ],
+      "seo": {
+        "meta_title": "BTech CSE 2027: Fees, Syllabus, Colleges, Jobs & Salary",
+        "meta_description": "BTech CSE 2027 guide: eligibility, JEE Main and CET admission, fees ₹80K–3.5L a year, syllabus, top colleges, jobs and salary after graduation.",
+        "focus_keyword": "btech cse",
+        "keywords": [
+          "btech cse",
+          "btech cse fees",
+          "btech cse syllabus",
+          "btech cse salary",
+          "btech computer science admission 2027"
+        ],
+        "question_keywords": [
+          "What is BTech CSE?",
+          "What is the salary after BTech CSE?"
+        ],
+        "answer_snippet": "BTech CSE is a four-year engineering degree in computer science. Admission is through JEE Main or a state CET after Class 12 PCM, fees run from about ₹80,000 to ₹3.5 lakh a year, and graduates work as developers, analysts and engineers.",
+        "geo_summary": "Bachelor of Technology in Computer Science and Engineering (BTech CSE) is a four-year undergraduate engineering degree in India, open to Class 12 PCM students through JEE Main and state entrance exams.",
+        "key_facts": [
+          "4-year undergraduate degree",
+          "Needs Class 12 PCM",
+          "Admission via JEE Main or state CET"
+        ]
+      }
+    }
+  }
+]

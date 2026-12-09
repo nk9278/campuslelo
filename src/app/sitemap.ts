@@ -6,6 +6,7 @@ import { blogs as staticBlogs } from "@/data/blogs"
 import { programAdmissions } from "@/data/mba/programAdmissions"
 import { INSTITUTE_SHORT } from "@/data/mba/instituteLabels"
 import { exams } from "@/data/exams"
+import { getDbExamList } from "@/lib/dbExams"
 import { courses } from "@/data/courses"
 import { getAllCutoffParams } from "@/data/cutoffs"
 import { mbaExams, getMbaExam, EXAM_TOPICS, prepPageIndexable, type ExamTopic } from "@/data/mba/exams"
@@ -228,6 +229,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/mba-exam-calendar`,                                  lastModified: "2026-10-05", changeFrequency: "weekly",  priority: 0.9 },
     { url: `${BASE_URL}/site-map`,                                          lastModified: "2026-10-08", changeFrequency: "weekly",  priority: 0.5 },
     { url: `${BASE_URL}/about`,                                          lastModified: "2026-10-08", changeFrequency: "yearly",  priority: 0.5 },
+    { url: `${BASE_URL}/gallery`,                                         lastModified: "2026-12-09", changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE_URL}/press`,                                              lastModified: "2026-10-05", changeFrequency: "yearly",  priority: 0.3 },
     { url: `${BASE_URL}/mba-admission-in-delhi`,                               lastModified: "2026-10-27", changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE_URL}/pgdm-admission-in-delhi`,                              lastModified: "2026-10-27", changeFrequency: "weekly", priority: 0.9 },
@@ -342,6 +344,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     }))
 
+  // Exams added in the admin (bulk import, link import or the Exams editor)
+  const dbExamEntries: MetadataRoute.Sitemap = (await getDbExamList())
+    .filter((e) => !getMbaExam(e.slug) && !examPages.some((p) => p.url.endsWith(`/exams/${e.slug}`)))
+    .map((e) => ({
+      url: `${BASE_URL}/exams/${e.slug}`,
+      lastModified: e.updated_at ? new Date(e.updated_at).toISOString().slice(0, 10) : "2026-12-01",
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    }))
+
   // MBA/PGDM exam hubs + sub-pages (noindexed "colleges" pages excluded)
   const mbaExamPages: MetadataRoute.Sitemap = mbaExams.flatMap((exam) => [
     { url: `${BASE_URL}/exams/${exam.slug}`, lastModified: exam.lastReviewed, changeFrequency: "weekly" as const, priority: 0.9 },
@@ -453,6 +465,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...cutoffIndexPage,
     ...cutoffPages,
     ...examPages,
+    ...dbExamEntries,
     ...mbaExamPages,
     ...courseDetailPages,
     ...careerPathPages,

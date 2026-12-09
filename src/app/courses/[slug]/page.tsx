@@ -1,3 +1,4 @@
+import { getSeoOverride } from "@/lib/dbExams"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Link from "next/link"
@@ -39,11 +40,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const fp = await getCourseFilterPage(slug)
     return fp ? courseFilterMetadata(fp) : {}
   }
+  const seo = course.source === "db" ? await getSeoOverride("course_pages", slug) : null
   return genMeta({
-    title: `${course.fullName} ${ADMISSION_YEAR}: Fees, Top Colleges, Scope & Salary`,
-    description: `${course.fullName} in India for ${ADMISSION_YEAR}: ${course.duration} ${course.level} program. Fees: ${formatFeesRange(course.avgFees.min, course.avgFees.max)}. Top colleges: ${course.topColleges.slice(0, 3).join(", ")}.`,
+    title: seo?.meta_title || `${course.fullName} ${ADMISSION_YEAR}: Fees, Top Colleges, Scope & Salary`,
+    description: seo?.meta_description || `${course.fullName} in India for ${ADMISSION_YEAR}: ${course.duration} ${course.level} program. Fees: ${formatFeesRange(course.avgFees.min, course.avgFees.max)}. Top colleges: ${course.topColleges.slice(0, 3).join(", ")}.`,
     path: `/courses/${slug}`,
-    keywords: [ `${course.fullName.toLowerCase()}`],
+    keywords: [`${course.fullName.toLowerCase()}`, ...(seo?.keywords ?? [])],
   })
 }
 

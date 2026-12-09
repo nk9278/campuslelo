@@ -1,13 +1,14 @@
 import Link from 'next/link'
 import {
   Users, TrendingUp, PhoneCall, CheckCircle2, AlertTriangle, Building2, FileText, Laptop, Target, Database,
-  ArrowRight, Plus, ShieldCheck, Clock,
+  ArrowRight, Plus, ShieldCheck, Clock, FolderOpen, Images, History, Inbox,
 } from 'lucide-react'
 import { createAdminClient, getPool, isDbConfigured } from '@/lib/db/client'
 import { createClient } from '@/lib/db/server'
 import { scoreLead } from '@/lib/leadsServer'
 import { LEAD_STATUSES, sourceLabel, statusLabel, statusStyle } from '@/lib/leadMeta'
 import CountUp from '@/components/admin/CountUp'
+import { actionLabel, timeAgo, type ActivityRow } from '@/lib/activity'
 
 export const revalidate = 0
 
@@ -39,10 +40,10 @@ export default async function AdminDashboard() {
   const count = async (table: string, f?: (q: any) => any) => {
     let q = admin.from(table).select('*', { count: 'exact', head: true })
     if (f) q = f(q)
-    return (await q).count ?? 0
+    try { return (await q).count ?? 0 } catch { return 0 }
   }
 
-  const [healthy, colleges, blogs, onlineUnis, cutoffs, pendingBlogs, pendingReviews, pendingQa, leadsRes] = await Promise.all([
+  const [healthy, colleges, blogs, onlineUnis, cutoffs, pendingBlogs, pendingReviews, pendingQa, leadsRes, draftBlogs, mediaCount, galleryCount, totalLeads, newLeadsAll, activityRes] = await Promise.all([
     dbHealthy(),
     count('colleges', (q) => q.eq('status', 'published')),
     count('blogs', (q) => q.eq('status', 'published')),
@@ -54,7 +55,16 @@ export default async function AdminDashboard() {
     isSuperAdmin
       ? admin.from('leads').select('id,name,phone,stream,status,source,created_at,message,budget,email,course_interest,college_interest').gte('created_at', since30).order('created_at', { ascending: false }).limit(5000)
       : Promise.resolve({ data: [] as LeadRow[] }),
+    count('blogs', (q) => q.eq('status', 'draft')),
+    count('media_files'),
+    count('gallery_items', (q) => q.eq('is_active', true)),
+    isSuperAdmin ? count('leads') : Promise.resolve(0),
+    isSuperAdmin ? count('leads', (q) => q.eq('status', 'new')) : Promise.resolve(0),
+    isSuperAdmin
+      ? Promise.resolve(admin.from('activity_log').select('*').order('created_at', { ascending: false }).limit(8)).catch(() => ({ data: [] }))
+      : Promise.resolve({ data: [] }),
   ])
+  const activity = (((activityRes as { data: unknown }).data ?? []) as ActivityRow[])
   const leads = ((leadsRes as { data: LeadRow[] | null }).data ?? []) as LeadRow[]
   const pendingTotal = pendingBlogs + pendingReviews + pendingQa
 
@@ -69,7 +79,7 @@ export default async function AdminDashboard() {
   const convRate = leads.length ? Math.round((converted / leads.length) * 100) : 0
   const waiting = leads.filter((l) => l.status === 'new' && now - new Date(l.created_at).getTime() > 30 * 60000)
 
-  const days = Array.from({ length: 14 }, (_, i) => { const d = new Date(now - (13 - i) * DAY); return { key: dayKey(d), label: d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }), n: 0 } })
+  const days = Array.from({ length: 30 }, (_, i) => { const d = new Date(now - (29 - i) * DAY); return { key: dayKey(d), label: d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }), n: 0 } })
   for (const l of leads) { const d = days.find((x) => x.key === dayKey(new Date(l.created_at))); if (d) d.n++ }
   const maxDay = Math.max(1, ...days.map((d) => d.n))
 
@@ -123,15 +133,31 @@ export default async function AdminDashboard() {
         </div>
       )}
 
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {[
+          ...(isSuperAdmin ? [{ label: 'Total leads', value: totalLeads, icon: Inbox, sub: `${newLeadsAll} new · need follow-up`, href: '/admin/leads' }] : []),
+          { label: 'Articles live', value: blogs, icon: FileText, sub: `${draftBlogs} draft · ${pendingBlogs} waiting approval`, href: '/admin/blogs' },
+          { label: 'Media files', value: mediaCount, icon: FolderOpen, sub: `${galleryCount} in gallery`, href: '/admin/media' },
+          { label: 'Colleges live', value: colleges, icon: Building2, sub: `${onlineUnis} online universities`, href: '/admin/colleges' },
+          ...(!isSuperAdmin ? [{ label: 'Gallery photos', value: galleryCount, icon: Images, sub: 'Shown on /gallery', href: '/admin/gallery' }] : []),
+        ].map((k, i) => (
+          <Link key={k.label} href={k.href} className={`${card} admin-rise block p-4 hover:border-gray-300`} style={{ '--i': i + 5 } as React.CSSProperties}>
+            <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-gray-500"><k.icon className="h-3.5 w-3.5" aria-hidden="true" />{k.label}</span>
+            <p className="mt-2 text-3xl font-extrabold text-gray-900"><CountUp value={k.value} /></p>
+            <p className="mt-1 text-xs text-gray-500">{k.sub}</p>
+          </Link>
+        ))}
+      </div>
+
       {isSuperAdmin && (
         <div className="grid gap-6 lg:grid-cols-3">
           {/* 14-day chart */}
           <section className={`${card} p-5 lg:col-span-2`} aria-labelledby="trend-h">
             <div className="mb-4 flex items-center justify-between">
               <h2 id="trend-h" className="font-bold text-gray-900">Leads per day</h2>
-              <span className="text-xs text-gray-500">Last 14 days</span>
+              <span className="text-xs text-gray-500">Last 30 days · {leads.length} total</span>
             </div>
-            <div className="flex h-44 items-end gap-1.5" role="img" aria-label={`Leads per day for the last 14 days, highest ${maxDay}`}>
+            <div className="flex h-44 items-end gap-1" role="img" aria-label={`Leads per day for the last 30 days, highest ${maxDay}`}>
               {days.map((d, i) => (
                 <div key={d.key} className="group flex h-full flex-1 flex-col items-center justify-end gap-1">
                   <span className="text-[10px] font-semibold text-gray-500 opacity-0 transition-opacity group-hover:opacity-100">{d.n}</span>
@@ -139,7 +165,7 @@ export default async function AdminDashboard() {
                 </div>
               ))}
             </div>
-            <div className="mt-2 flex justify-between text-[10px] text-gray-400"><span>{days[0].label}</span><span>{days[6].label}</span><span>Today</span></div>
+            <div className="mt-2 flex justify-between text-[10px] text-gray-400"><span>{days[0].label}</span><span>{days[10].label}</span><span>{days[20].label}</span><span>Today</span></div>
           </section>
 
           {/* Funnel */}
@@ -233,6 +259,27 @@ export default async function AdminDashboard() {
                     {l.phone && <a href={`tel:${l.phone}`} className="rounded-lg bg-[#012858] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#024692]">Call</a>}
                     {l.phone && <a href={`https://wa.me/91${l.phone}`} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-[#25D366] px-3 py-1.5 text-xs font-semibold text-white">WhatsApp</a>}
                   </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+
+      {/* Recent activity */}
+      {isSuperAdmin && (
+        <section className={`${card} overflow-hidden`} aria-labelledby="act-h">
+          <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4">
+            <h2 id="act-h" className="flex items-center gap-2 font-bold text-gray-900"><History className="h-4 w-4 text-gray-500" aria-hidden="true" />Recent activity</h2>
+            <Link href="/admin/activity" className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline">Full log <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>
+          </div>
+          {activity.length === 0 ? <p className="p-6 text-center text-sm text-gray-500">No activity recorded yet.</p> : (
+            <ul className="divide-y divide-gray-100 text-sm">
+              {activity.map((a) => (
+                <li key={a.id} className={`grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 px-5 py-3 sm:grid-cols-[180px_minmax(0,1fr)_auto] ${a.action === 'login.failed' ? 'bg-red-50/40' : ''}`}>
+                  <span className="truncate font-semibold text-gray-900">{a.actor_email || 'System'}</span>
+                  <span className="order-3 col-span-2 truncate text-gray-600 sm:order-none sm:col-span-1">{actionLabel(a.action)}{a.target || a.details ? <span className="text-gray-400"> · {[a.target, a.details].filter(Boolean).join(' · ')}</span> : null}</span>
+                  <span className="text-right text-xs text-gray-400">{timeAgo(a.created_at)}</span>
                 </li>
               ))}
             </ul>
