@@ -15,7 +15,7 @@ const { DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD } = process.env
 console.log(`Connecting to ${DB_USER}@${DB_HOST}:${DB_PORT || 3306}/${DB_NAME} ...`)
 let conn
 try {
-  conn = await mysql.createConnection({ host: DB_HOST, port: Number(DB_PORT || 3306), database: DB_NAME, user: DB_USER, password: DB_PASSWORD ?? "", connectTimeout: 10000 })
+  conn = await mysql.createConnection({ ...(process.env.DB_SOCKET ? { socketPath: process.env.DB_SOCKET } : { host: DB_HOST.toLowerCase() === "localhost" ? "127.0.0.1" : DB_HOST }), port: Number(DB_PORT || 3306), database: DB_NAME, user: DB_USER, password: DB_PASSWORD ?? "", connectTimeout: 10000 })
   const [[v]] = await conn.query("SELECT VERSION() AS v")
   console.log(`Connected. Server version ${v.v}`)
   const [rows] = await conn.query("SHOW TABLES")

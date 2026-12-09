@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from "next/server"
 import { timingSafeEqual } from "node:crypto"
 import { runAutoBlog } from "@/lib/autoBlog"
 
-// Called once a day by Vercel Cron (see vercel.json). Vercel sends "Authorization: Bearer <CRON_SECRET>".
+// Called once a day: by Hostinger cron through scripts/run-cron.mjs, or by Vercel Cron (vercel.json).
+// Both send "Authorization: Bearer <CRON_SECRET>".
 // Without CRON_SECRET set the route refuses every request. Add ?dry=1 to see what would be written.
 export const dynamic = "force-dynamic"
 export const maxDuration = 60

@@ -4,6 +4,7 @@ import path from 'path'
 import { randomBytes } from 'crypto'
 import { createClient } from '@/lib/db/server'
 import { UPLOAD_FOLDERS, resolveUpload, uploadUrl } from '@/lib/uploads'
+import { createAdminClient } from '@/lib/db/client'
 
 const ALLOWED: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/svg+xml': 'svg', 'image/gif': 'gif' }
 
@@ -33,7 +34,12 @@ export async function POST(request: NextRequest) {
     await mkdir(path.dirname(full), { recursive: true })
     await writeFile(full, Buffer.from(await file.arrayBuffer()))
 
-    return NextResponse.json({ url: uploadUrl(rel) })
+    const url = uploadUrl(rel)
+    // Record it in the media library (skipped quietly if that table is not there yet)
+    try {
+      await createAdminClient().from('media_files').insert({ url, file_name: file.name.slice(0, 255) || path.basename(rel), folder, mime_type: file.type, size_bytes: file.size, uploaded_by: user.id })
+    } catch { /* media library optional */ }
+    return NextResponse.json({ url })
   } catch (err) {
     console.error('[POST /api/admin/upload]', err)
     return NextResponse.json({ error: 'Upload failed' }, { status: 500 })

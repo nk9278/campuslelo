@@ -32,6 +32,8 @@ const nextConfig: NextConfig = {
     }
     return config
   },
+  // Low-memory hosts and machines: NEXT_BUILD_CPUS=2 npm run build limits parallel page generation
+  ...(process.env.NEXT_BUILD_CPUS ? { experimental: { cpus: Number(process.env.NEXT_BUILD_CPUS) } } : {}),
   // MySQL driver and bcrypt run on the server only; keep them out of the bundle
   serverExternalPackages: ["mysql2", "bcryptjs"],
   images: {
@@ -224,7 +226,7 @@ const nextConfig: NextConfig = {
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://tagmanager.google.com",
               "font-src 'self' https://fonts.gstatic.com",
               "img-src 'self' data: blob: https: http: https://www.googletagmanager.com https://www.google-analytics.com https://ssl.gstatic.com",
-              "connect-src 'self' https://*.supabase.co https://api.anthropic.com wss://*.supabase.co https://va.vercel-scripts.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com",
+              "connect-src 'self' https://api.anthropic.com https://va.vercel-scripts.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com",
               "frame-src 'self' https://vercel.live https://www.googletagmanager.com",
               "object-src 'none'",
               "frame-ancestors 'self'",

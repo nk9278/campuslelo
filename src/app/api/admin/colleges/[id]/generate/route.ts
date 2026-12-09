@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { revalidatePath } from 'next/cache'
 import { createAdminClient } from '@/lib/db/client'
 import { createClient } from '@/lib/db/server'
-import { anthropic } from '@/lib/anthropic'
+import { anthropic, AI_MODEL_WRITER } from "@/lib/anthropic"
 
 async function requireAdmin() {
   const authDb = await createClient()
@@ -177,7 +177,7 @@ export async function POST(
     const prompt = buildPrompt(college as Record<string, unknown>)
 
     const message = await anthropic.messages.create({
-      model: 'claude-haiku-4-5-20251001',
+      model: AI_MODEL_WRITER,
       max_tokens: 4096,
       messages: [{ role: 'user', content: prompt }],
     })

@@ -109,6 +109,21 @@ function parseLocation(c: College): { area?: string; city?: string } {
   return { area: parts[0], city: parts[parts.length - 1] }
 }
 
+/**
+ * City and area for a college. Database rows often store the city field as "Kennedy Road, Pune" (area and city
+ * in one string); that made every college its own "city" and left /colleges/*-in-pune with no listing page.
+ * Split it: the last part is the city, the first part is the area.
+ */
+function cityAndArea(c: College): { area?: string; city?: string } {
+  if (c.city) {
+    const parts = c.city.split(",").map((x) => x.trim()).filter(Boolean)
+    while (parts.length > 1 && INDIAN_STATES.has(parts[parts.length - 1].toLowerCase())) parts.pop()
+    if (parts.length > 1) return { area: parts[0], city: parts[parts.length - 1] }
+    if (parts.length === 1) return { city: parts[0] }
+  }
+  return parseLocation(c)
+}
+
 function parseState(c: College): string | undefined {
   const last = (c.address || "").split(",").pop()?.replace(/\d+/g, "").trim()
   return last || undefined
@@ -119,8 +134,8 @@ export function facetValues(c: College, key: FacetKey): string[] {
     case "streams": return streamTags(c)
     case "courses": return Array.from(new Set(c.courses.map(courseGroup)))
     case "states": { const s = c.state || parseState(c); return s ? [s] : [] }
-    case "cities": { const v = c.city || parseLocation(c).city; return v ? [v] : [] }
-    case "areas": { const v = c.city ? undefined : parseLocation(c).area; return v ? [v] : [] }
+    case "cities": { const v = cityAndArea(c).city; return v ? [v] : [] }
+    case "areas": { const v = cityAndArea(c).area; return v ? [v] : [] }
     case "exams": return Array.from(new Set(c.entranceExams.map(examLabel).filter(Boolean)))
     case "types": return [c.type]
     case "fees": { const b = feeBucket(c); return b ? [b] : [] }

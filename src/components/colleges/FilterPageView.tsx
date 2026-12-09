@@ -6,11 +6,16 @@ import { collegeHref } from "@/lib/collegeHref"
 import { generateAutoContent, type FilterPart } from "@/lib/filterContent"
 import { splitSections } from "@/lib/collegeContent"
 import { scrubArticle } from "@/lib/verified"
-import { collegesForParts, getFilterRecord, pageTitle, relatedPages, type FilterPageDef } from "@/lib/filterPages"
+import { collegesForParts, getFilterRecord, pageTitle, relatedPages, MIN_INDEXABLE, ownerPathFor, type FilterPageDef } from "@/lib/filterPages"
 import RichContent from "@/components/colleges/RichContent"
 import CollegeRowCard from "@/components/colleges/CollegeRowCard"
+import { ADMISSION_YEAR } from "@/lib/site"
 
 const SHOWN = 30
+
+const NAAC_ORDER = ["A++", "A+", "A", "B++", "B+", "B", "C"]
+/** Higher is better; colleges without a grade sort last */
+const naacRank = (g?: string | null) => { const i = g ? NAAC_ORDER.indexOf(g.trim().toUpperCase()) : -1; return i < 0 ? 0 : NAAC_ORDER.length - i }
 
 /** Query-string URL on the interactive /colleges page with the same filters */
 function interactiveHref(parts: FilterPart[]): string {
@@ -25,13 +30,14 @@ function interactiveHref(parts: FilterPart[]): string {
 }
 
 async function load(def: FilterPageDef) {
-  const matched = (await collegesForParts(def.parts)).sort((a, b) => b.rating - a.rating || a.name.localeCompare(b.name))
+  // "Best" lists are ranked by a stated method: NAAC grade, then student rating, then name
+  const matched = (await collegesForParts(def.parts)).sort((a, b) => naacRank(b.naac) - naacRank(a.naac) || b.rating - a.rating || a.name.localeCompare(b.name))
   const record = await getFilterRecord(def.parts)
   const auto = generateAutoContent(def.parts, matched)
   return {
     matched,
     record,
-    h1: record?.h1 || auto.h1,
+    h1: record?.h1 || `Best ${auto.h1}`,
     intro: scrubArticle(record?.intro || auto.intro),
     body: scrubArticle(record?.body || auto.body),
     faqs: record?.faqs?.length ? record.faqs : auto.faqs,
@@ -40,9 +46,13 @@ async function load(def: FilterPageDef) {
 
 export async function filterPageMetadata(def: FilterPageDef): Promise<Metadata> {
   const { record, h1, matched } = await load(def)
-  const title = record?.meta_title || `${h1}: List ${new Date().getFullYear() >= 2026 ? 2026 : new Date().getFullYear()}, Fees & Admission`
-  const description = record?.meta_description || `${h1}: compare ${matched.length} colleges by fees, NAAC grade, entrance exams and hostel facilities. Free counselling on CampusLelo.`
-  return genMeta({ title, description, path: `/colleges/${def.slug}`, keywords: [h1.toLowerCase(), `${h1.toLowerCase()} fees`, `${h1.toLowerCase()} admission`] })
+  const title = record?.meta_title || `${h1} ${ADMISSION_YEAR}: Fees, Cutoff & Admission`
+  const description = record?.meta_description || `Compare the ${h1.replace(/^Best /, "best ")} for ${ADMISSION_YEAR} admission: ${matched.length} ${matched.length === 1 ? "college" : "colleges"} by fees, NAAC grade, entrance exams and hostels. Free counselling.`
+  const meta = genMeta({ title, description, path: `/colleges/${def.slug}`, keywords: [h1.toLowerCase(), `${h1.toLowerCase()} fees`, `${h1.toLowerCase()} admission`] })
+  // Thin listings (fewer than MIN_INDEXABLE colleges) are noindex so Google is not shown near-empty pages
+  const owner = ownerPathFor(def)
+  if (owner) return { ...meta, alternates: { ...meta.alternates, canonical: `${process.env.NEXT_PUBLIC_BASE_URL || "https://campuslelo.com"}${owner}` } }
+  return matched.length < MIN_INDEXABLE ? { ...meta, robots: { index: false, follow: true } } : meta
 }
 
 export default async function FilterPageView({ def }: { def: FilterPageDef }) {
@@ -71,7 +81,8 @@ export default async function FilterPageView({ def }: { def: FilterPageDef }) {
             <Link href="/colleges" className="hover:text-white">Colleges</Link><span aria-hidden="true">›</span>
             <span className="text-white" aria-current="page">{h1}</span>
           </nav>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">{h1} <span className="text-[#FB4312]">2026</span></h1>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">{h1} <span className="text-[#FB4312]">{ADMISSION_YEAR}</span></h1>
+          <p className="mt-2 text-xs text-blue-200">Ranked by NAAC grade, then student rating; colleges with the same grade are listed A to Z.</p>
           <p className="mt-2 text-sm text-blue-100">{matched.length} {matched.length === 1 ? "college" : "colleges"} listed. Compare by fees, NAAC grade and accepted exams.</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Link href={interactiveHref(def.parts)} className="text-xs font-semibold bg-white text-[#012858] px-4 py-2 rounded-full hover:bg-orange-50">Filter &amp; sort these colleges →</Link>

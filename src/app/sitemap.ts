@@ -6,6 +6,7 @@ import { blogs as staticBlogs } from "@/data/blogs"
 import { programAdmissions } from "@/data/mba/programAdmissions"
 import { INSTITUTE_SHORT } from "@/data/mba/instituteLabels"
 import { exams } from "@/data/exams"
+import { getDbExamList } from "@/lib/dbExams"
 import { courses } from "@/data/courses"
 import { getAllCutoffParams } from "@/data/cutoffs"
 import { mbaExams, getMbaExam, EXAM_TOPICS, prepPageIndexable, type ExamTopic } from "@/data/mba/exams"
@@ -14,7 +15,7 @@ import { regionPages } from "@/data/mba/regionPages"
 import { bestPages } from "@/data/mba/bestPages"
 import { retiredPages } from "@/data/retiredPages"
 import { isNoindexPath } from "@/data/noindexPages"
-import { allFilterPageSlugs } from "@/lib/filterPages"
+import { indexableFilterPageSlugs } from "@/lib/filterPages"
 import { allCourseFilterSlugs } from "@/lib/courseFilterPages"
 import { allExamFilterSlugs } from "@/lib/examFilterPages"
 import { allSchSlugs } from "@/lib/scholarshipFilters"
@@ -228,6 +229,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/mba-exam-calendar`,                                  lastModified: "2026-10-05", changeFrequency: "weekly",  priority: 0.9 },
     { url: `${BASE_URL}/site-map`,                                          lastModified: "2026-10-08", changeFrequency: "weekly",  priority: 0.5 },
     { url: `${BASE_URL}/about`,                                          lastModified: "2026-10-08", changeFrequency: "yearly",  priority: 0.5 },
+    { url: `${BASE_URL}/gallery`,                                         lastModified: "2026-12-09", changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE_URL}/press`,                                              lastModified: "2026-10-05", changeFrequency: "yearly",  priority: 0.3 },
     { url: `${BASE_URL}/mba-admission-in-delhi`,                               lastModified: "2026-10-27", changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE_URL}/pgdm-admission-in-delhi`,                              lastModified: "2026-10-27", changeFrequency: "weekly", priority: 0.9 },
@@ -342,6 +344,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     }))
 
+  // Exams added in the admin (bulk import, link import or the Exams editor)
+  const dbExamEntries: MetadataRoute.Sitemap = (await getDbExamList())
+    .filter((e) => !getMbaExam(e.slug) && !examPages.some((p) => p.url.endsWith(`/exams/${e.slug}`)))
+    .map((e) => ({
+      url: `${BASE_URL}/exams/${e.slug}`,
+      lastModified: e.updated_at ? new Date(e.updated_at).toISOString().slice(0, 10) : "2026-12-01",
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    }))
+
   // MBA/PGDM exam hubs + sub-pages (noindexed "colleges" pages excluded)
   const mbaExamPages: MetadataRoute.Sitemap = mbaExams.flatMap((exam) => [
     { url: `${BASE_URL}/exams/${exam.slug}`, lastModified: exam.lastReviewed, changeFrequency: "weekly" as const, priority: 0.9 },
@@ -384,7 +396,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }))
 
-  const filterPages: MetadataRoute.Sitemap = (await allFilterPageSlugs()).map((slug) => ({
+  const indexableListings = new Set(await indexableFilterPageSlugs())
+  const filterPages: MetadataRoute.Sitemap = [...indexableListings].map((slug) => ({
     url: `${BASE_URL}/colleges/${slug}`,
     lastModified: "2026-11-30",
     changeFrequency: "weekly" as const,
@@ -452,11 +465,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...cutoffIndexPage,
     ...cutoffPages,
     ...examPages,
+    ...dbExamEntries,
     ...mbaExamPages,
     ...courseDetailPages,
     ...careerPathPages,
   ]
     // Pune-only pages were folded into pan-India listing pages: never list a URL that now redirects, and list each URL once
     .filter((e) => !retired.has(e.url) && !isNoindexPath(new URL(e.url).pathname) && !REDIRECTED_PUNE.has(new URL(e.url).pathname.split("/")[1]))
+    // A /colleges/*-colleges-in-* or *-accepting-* listing is listed only when it has enough colleges to be indexed
+    // (hand-written entries above included), so the sitemap never points Google at a noindex page
+    .filter((e) => {
+      const m = new URL(e.url).pathname.match(/^\/colleges\/([a-z0-9-]*colleges-(?:in|accepting)-[a-z0-9-]+)$/)
+      return !m || indexableListings.has(m[1])
+    })
     .filter((e, i, all) => all.findIndex((x) => x.url === e.url) === i)
 }

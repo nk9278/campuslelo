@@ -1,11 +1,12 @@
 import Link from "next/link"
 import { Mail, Phone, MapPin } from "lucide-react"
+import { getSiteSettings, telHref } from "@/lib/siteSettings"
 
 // ── Social links ──────────────────────────────────────────────────────────
 const socialLinks = [
   {
     label: "Facebook",
-    href: "https://www.facebook.com/campuslelo",
+    key: "facebook",
     icon: (
       <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
@@ -14,7 +15,7 @@ const socialLinks = [
   },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/campuslelo",
+    key: "instagram",
     icon: (
       <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
@@ -25,7 +26,7 @@ const socialLinks = [
   },
   {
     label: "YouTube",
-    href: "https://www.youtube.com/@campuslelo",
+    key: "youtube",
     icon: (
       <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
@@ -35,7 +36,7 @@ const socialLinks = [
   },
   {
     label: "WhatsApp",
-    href: "https://wa.me/917753831118",
+    key: "whatsapp",
     icon: (
       <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
@@ -87,6 +88,7 @@ const footerLinks = {
     { label: "Scholarships 2026",           href: "/scholarships" },
     { label: "Alumni Q&A",                  href: "/qa" },
     { label: "Free Counselling",            href: "/counselling" },
+    { label: "Photo Gallery",               href: "/gallery" },
   ],
 }
 
@@ -115,7 +117,10 @@ const seoLinks = [
   { label: "Arts & Science Colleges India",    href: "/colleges/arts-and-science-colleges-in-india" },
 ]
 
-export default function Footer() {
+export default async function Footer() {
+  const s = await getSiteSettings()
+  const hrefFor = (key: string) => (key === "whatsapp" ? (s.whatsapp ? `https://wa.me/${s.whatsapp}` : "") : s[key] || "")
+  const socials = socialLinks.map((l) => ({ ...l, href: hrefFor(l.key) })).filter((l) => l.href)
   return (
     <footer style={{ backgroundColor: "var(--color-navy)" }} className="bg-rich-navy text-gray-300">
 
@@ -134,31 +139,31 @@ export default function Footer() {
             </Link>
 
             <p className="text-sm text-gray-400 leading-relaxed mb-5 max-w-xs">
-              College discovery for students across India, with a focus on Delhi NCR, Uttar Pradesh, Uttarakhand, Pune and Bengaluru. Compare colleges, courses, exams and cutoffs, each figure with its source.
+              {s.footer_about}
             </p>
 
             <div className="space-y-1 text-sm mb-5">
               <div className="flex items-center gap-2 text-gray-400">
                 <MapPin className="w-4 h-4 shrink-0" style={{ color: "var(--color-accent)" }} />
-                Undri, Pune, Maharashtra 411060
+                {s.address}
               </div>
               <div className="flex items-center gap-2 text-gray-400">
                 <Mail className="w-4 h-4 shrink-0" style={{ color: "var(--color-accent)" }} />
-                <a href="mailto:support@campuslelo.com" className="inline-block py-1.5 hover:text-white transition-colors">
-                  support@campuslelo.com
+                <a href={`mailto:${s.support_email}`} className="inline-block py-1.5 hover:text-white transition-colors">
+                  {s.support_email}
                 </a>
               </div>
               <div className="flex items-center gap-2 text-gray-400">
                 <Phone className="w-4 h-4 shrink-0" style={{ color: "var(--color-accent)" }} />
-                <a href="tel:+917753831118" className="inline-block py-1.5 hover:text-white transition-colors">
-                  +91 77538 31118
+                <a href={telHref(s.phone)} className="inline-block py-1.5 hover:text-white transition-colors">
+                  {s.phone}
                 </a>
               </div>
             </div>
 
             {/* Social icons */}
             <div className="flex items-center gap-2.5">
-              {socialLinks.map(({ label, href, icon }) => (
+              {socials.map(({ label, href, icon }) => (
                 <a
                   key={label}
                   href={href}
@@ -218,7 +223,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="max-w-[calc(var(--container-7xl)+6rem)] mx-auto px-5 sm:px-8 lg:px-12 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-gray-400">
-            © 2026 CampusLelo.com · All rights reserved · College discovery across India
+            © {new Date().getFullYear()} {s.footer_copyright}
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-gray-400">
             <Link href="/privacy"    className="inline-block py-1.5 hover:text-gray-200 transition-colors">Privacy Policy</Link>

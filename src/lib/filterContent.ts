@@ -1,5 +1,6 @@
 import type { College } from "@/types"
 import { facetValues, type FiltersState, type FacetKey } from "@/lib/collegeFacets"
+import { ADMISSION_YEAR } from "@/lib/site"
 
 // ── Filter content ───────────────────────────────────────────────────────────
 // Every combination of sidebar filters maps to a *filter key*, e.g.
@@ -85,7 +86,7 @@ export function pageSlugForParts(parts: FilterPart[]): string | null {
 
 // ── Auto-generated copy ──────────────────────────────────────────────────────
 
-const YEAR = 2026
+const YEAR = ADMISSION_YEAR
 const lakh = (n: number) => `₹${(n / 100000).toFixed(n >= 1000000 ? 0 : 1)} L`
 const list = (a: string[]) => (a.length <= 1 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`)
 const top = (vals: string[], n: number) => {

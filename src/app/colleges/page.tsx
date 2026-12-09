@@ -8,9 +8,10 @@ import CollegeListFallback from "@/components/colleges/CollegeListFallback"
 import CollegesHeroSearch from "@/components/colleges/CollegesHeroSearch"
 import { colleges } from "@/data/colleges"
 import { safeJsonLd } from "@/lib/jsonld"
+import { ADMISSION_YEAR } from "@/lib/site"
 
 export const metadata: Metadata = genMeta({
-  title: "Colleges in India 2026: Compare by Stream, City & Fees",
+  title: `Best Colleges in India ${ADMISSION_YEAR}: Compare by Stream, City & Fees`,
   description: "Browse colleges across India by stream, city, state, exam and fees: engineering, MBA, medical, law, design, pharmacy and more. Compare and shortlist free.",
   path: "/colleges",
   keywords: [

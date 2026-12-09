@@ -9,6 +9,7 @@ import { courseFilterPageMap, getCourseFilterRecord, type CourseFilterPageDef } 
 import { courseTitle, filterCourses, generateCourseContent } from "@/lib/courseFilters"
 import RichContent from "@/components/colleges/RichContent"
 import CourseRowCard from "@/components/courses/CourseRowCard"
+import { ADMISSION_YEAR } from "@/lib/site"
 
 async function load(def: CourseFilterPageDef) {
   const matched = filterCourses(def.parts, await getAllCourses())
@@ -33,7 +34,7 @@ function interactiveHref(def: CourseFilterPageDef): string {
 export async function courseFilterMetadata(def: CourseFilterPageDef): Promise<Metadata> {
   const { record, h1, matched } = await load(def)
   return genMeta({
-    title: record?.meta_title || `${h1}: List 2026, Fees & Admission`,
+    title: record?.meta_title || `Best ${h1} ${ADMISSION_YEAR}: Fees, Colleges & Admission`,
     description: record?.meta_description || `${h1}: compare ${matched.length} courses by fees, duration, eligibility and entrance exams. Free counselling on CampusLelo.`,
     path: `/courses/${def.slug}`,
     keywords: [h1.toLowerCase(), `${h1.toLowerCase()} fees`, `${h1.toLowerCase()} admission`],

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { anthropic, COUNSELOR_SYSTEM_PROMPT } from "@/lib/anthropic"
+import { anthropic, counselorSystemPrompt, AI_MODEL_FAST } from "@/lib/anthropic"
 import { rateLimit } from "@/lib/ratelimit"
 
 export const runtime = "nodejs"
@@ -30,9 +30,9 @@ export async function POST(req: NextRequest) {
     ]
 
     const stream = await anthropic.messages.stream({
-      model: "claude-haiku-4-5-20251001",
+      model: AI_MODEL_FAST,
       max_tokens: 1024,
-      system: COUNSELOR_SYSTEM_PROMPT,
+      system: await counselorSystemPrompt(),
       messages: apiMessages,
     })
 

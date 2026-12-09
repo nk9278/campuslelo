@@ -535,7 +535,7 @@ export default async function BlogPostPage({ params }: Props) {
                 </Link>
                 <Link href="/counselling"
                   className="flex items-center justify-center gap-2 w-full bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold py-2.5 rounded-lg transition-colors">
-                  Apply Now <ArrowRight className="w-4 h-4" />
+                  View details <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>

@@ -12,6 +12,7 @@ import { ONLINE_CONTAINER, UniLogo, ApprovalChips, DemoBanner, UniversityCard, p
 import { OnlineSection, Markdown, OnlineSectionNav } from "@/components/online/OnlineSection"
 import OnlineEnquiryButton from "@/components/online/OnlineEnquiryButton"
 import { collegeHref } from "@/lib/collegeHref"
+import { ADMISSION_YEAR } from "@/lib/site"
 
 export const revalidate = 600
 
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!u) return {}
   const range = feeRange(u)
   return genMeta({
-    title: `${u.name}: 2026 Admission, Courses, Fees & Approvals`,
+    title: `${u.name} ${ADMISSION_YEAR}: Admission, Courses, Fees & Approvals`,
     description: `${u.name}${place(u) ? ` (${place(u)})` : ""}: ${u.programs.length} online programs${range ? ` with fees from ${inr(range.min)}` : ""}. ${u.approvals.length ? `Approvals: ${u.approvals.join(", ")}. ` : ""}See course-wise fees, admission, exams and EMI.`,
     path: uniHref(u),
     keywords: [u.name.toLowerCase(), `${displayName(u).toLowerCase()} fees`, `${displayName(u).toLowerCase()} courses`, `is ${displayName(u).toLowerCase()} ugc approved`],

@@ -10,11 +10,12 @@ import { ONLINE_CONTAINER, UniversityCard, DemoBanner, compareHref } from "@/com
 import OnlineFiltersSidebar from "@/components/online/OnlineFiltersSidebar"
 import { CounsellingPromo } from "@/components/promo/PromoBanner"
 import { cn } from "@/lib/utils"
+import { ADMISSION_YEAR } from "@/lib/site"
 
 export const revalidate = 600
 
 export const metadata: Metadata = genMeta({
-  title: "Online Universities in India 2026: UGC-DEB Approved, Fees & Programs",
+  title: `Best Online Universities in India ${ADMISSION_YEAR}: UGC-DEB Approved, Fees`,
   description: "Compare UGC-DEB entitled online universities in India. Filter by program (MBA, MCA, BBA, BCA, B.Com, MA), fees, approvals and NAAC grade, then compare up to three side by side.",
   path: "/online-universities",
   keywords: ["online universities in india", "ugc deb approved online universities", "online university fees", "compare online universities"],

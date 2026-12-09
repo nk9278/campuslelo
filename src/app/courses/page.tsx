@@ -5,11 +5,12 @@ import { generateMetadata as genMeta } from "@/lib/seo"
 import CourseListing from "@/components/courses/CourseListing"
 import PageSchema from "@/components/seo/PageSchema"
 import { getAllCourses } from "@/lib/coursePages"
+import { ADMISSION_YEAR } from "@/lib/site"
 
 export const revalidate = 300
 
 export const metadata: Metadata = genMeta({
-  title: "Courses in India 2026: Engineering, MBA, MBBS, Law & More",
+  title: `Courses in India ${ADMISSION_YEAR}: Engineering, MBA, MBBS, Law & More`,
   description:
     "Browse undergraduate and postgraduate courses across India. Compare fees, duration, eligibility, entrance exams and the colleges offering B.Tech, MBA, MBBS, BCA, BBA, law and more.",
   path: "/courses",

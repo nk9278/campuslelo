@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, Fraunces } from "next/font/google"
 import "./globals.css"
 import Header from "@/components/layout/Header"
 import Footer from "@/components/layout/Footer"
+import PublicOnly, { SiteMain } from "@/components/layout/PublicOnly"
 import SiteToolBanner from "@/components/promo/SiteToolBanner"
 import { CompareFloatingBar } from "@/components/ui/CompareButton"
 import LeadWidgets from "@/components/leads/LeadWidgets"
@@ -32,7 +33,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "https://campuslelo.com"),
   title: {
-    default: "CampusLelo: Colleges, Courses, Exams & Cutoffs Across India 2026",
+    default: "CampusLelo: Best Colleges, Courses, Exams & Cutoffs Across India 2027",
     template: "%s | CampusLelo",
   },
   description: "Compare colleges, courses, entrance exams and cutoffs across India, with a focus on Delhi NCR, Uttar Pradesh, Uttarakhand, Pune and Bengaluru. Every fee, date and cutoff links to its source. Free counselling.",
@@ -153,14 +154,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P8MN7G8X" title="Google Tag Manager" height="0" width="0" style={{ display: "none", visibility: "hidden" }} />
         </noscript>
         <a href="#main-content" className="skip-link">Skip to main content</a>
-        <Header />
-        <main id="main-content" tabIndex={-1} className="flex-1 pt-14 outline-none" style={{ marginTop: "var(--leadbar-h, 0px)" }}>
-          {children}
-        </main>
-        <SiteToolBanner />
-        <Footer />
-        <CompareFloatingBar />
-        <LeadWidgets />
+        <PublicOnly><Header /></PublicOnly>
+        <SiteMain>{children}</SiteMain>
+        <PublicOnly>
+          <SiteToolBanner />
+          <Footer />
+          <CompareFloatingBar />
+          <LeadWidgets />
+        </PublicOnly>
       </body>
     </html>
   )

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { anthropic } from "@/lib/anthropic"
+import { anthropic, AI_MODEL_FAST } from "@/lib/anthropic"
 import { colleges } from "@/data/colleges"
 import { rateLimit } from "@/lib/ratelimit"
 
@@ -109,7 +109,7 @@ Provide a full comparison in this exact JSON format:
 Respond with valid JSON only. No markdown.`
 
     const message = await anthropic.messages.create({
-      model: "claude-haiku-4-5-20251001",
+      model: AI_MODEL_FAST,
       max_tokens: 2000,
       system: "You are a Pune college expert. Provide accurate, data-driven comparisons. Respond with valid JSON only.",
       messages: [{ role: "user", content: prompt }],

@@ -2,6 +2,8 @@ import Link from 'next/link'
 import { getPendingApprovals } from '@/lib/db/queries-admin'
 import { approveItemAction, rejectItemAction } from './actions'
 import type { Review, QaQuestion } from '@/lib/db/types'
+import { requireAdmin } from '@/lib/server-auth'
+import { getImportedDrafts, DraftsSection } from './drafts'
 
 export const revalidate = 0
 
@@ -23,8 +25,10 @@ function ApproveRejectButtons({ table, id }: { table: 'blogs' | 'reviews' | 'qa_
 }
 
 export default async function ApprovalsPage() {
-  const { blogs, reviews, qa } = await getPendingApprovals()
-  const total = blogs.length + reviews.length + qa.length
+  const profile = await requireAdmin()
+  const [{ blogs, reviews, qa }, drafts] = await Promise.all([getPendingApprovals(), getImportedDrafts()])
+  const draftCount = drafts.reduce((n, g) => n + g.count, 0)
+  const total = blogs.length + reviews.length + qa.length + draftCount
 
   return (
     <div>
@@ -43,6 +47,9 @@ export default async function ApprovalsPage() {
           <p className="text-green-600 text-sm mt-1">Check back later when users submit content.</p>
         </div>
       )}
+
+      {/* Imported and link-drafted content */}
+      <DraftsSection groups={drafts} canApprove={profile.role === 'super_admin'} />
 
       {/* Blogs */}
       {blogs.length > 0 && (

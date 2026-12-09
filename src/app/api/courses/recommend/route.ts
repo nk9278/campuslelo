@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { anthropic } from "@/lib/anthropic"
+import { anthropic, AI_MODEL_FAST } from "@/lib/anthropic"
 import { colleges } from "@/data/colleges"
 
 export const runtime = "nodejs"
@@ -58,7 +58,7 @@ Respond ONLY with valid JSON:
 }`
 
     const message = await anthropic.messages.create({
-      model: "claude-haiku-4-5-20251001",
+      model: AI_MODEL_FAST,
       max_tokens: 1200,
       system: "You are an expert Indian college admissions counselor. Respond ONLY with valid JSON. No markdown, no extra text.",
       messages: [{ role: "user", content: prompt }],

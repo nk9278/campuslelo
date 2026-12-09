@@ -1,0 +1,26 @@
+[
+  {
+    "college_slug": "example-institute-of-technology-pune",
+    "course_name": "BTech",
+    "specialization": "Computer Engineering",
+    "course_type": "UG",
+    "duration": "4 years",
+    "fees_per_year": 165000,
+    "total_fees": 660000,
+    "seats": 120,
+    "eligibility": "Class 12 PCM, 50%",
+    "entrance_exam": "MHT-CET / JEE Main"
+  },
+  {
+    "college_slug": "example-institute-of-technology-pune",
+    "course_name": "MBA",
+    "specialization": null,
+    "course_type": "PG",
+    "duration": "2 years",
+    "fees_per_year": 150000,
+    "total_fees": 300000,
+    "seats": 60,
+    "eligibility": "Graduation, 50%",
+    "entrance_exam": "MAH-CET / CAT"
+  }
+]

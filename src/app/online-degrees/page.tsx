@@ -4,11 +4,12 @@ import { safeJsonLd } from "@/lib/jsonld"
 import { getOnlineUniversities, programsOfType } from "@/lib/onlineUniversities"
 import { ONLINE_PROGRAMS } from "@/data/onlinePrograms"
 import OnlineDegreesView, { ONLINE_FAQS } from "@/components/online/OnlineDegreesView"
+import { ADMISSION_YEAR } from "@/lib/site"
 
 export const revalidate = 600
 
 export const metadata: Metadata = genMeta({
-  title: "Online Degree Programs in India 2026: UGC-Approved MBA, MCA, BBA, BCA",
+  title: `Best Online Degree Programs in India ${ADMISSION_YEAR}: UGC-Approved MBA, MCA, BBA`,
   description: "Compare UGC-entitled online degrees in India: online MBA, MCA, BBA, BCA, B.Com and MA. Duration, eligibility, fees and how to check UGC-DEB approval before you apply.",
   path: "/online-degrees",
   keywords: ["online degree programs india", "ugc approved online degree", "online mba india", "online mca", "online bba", "online bca"],

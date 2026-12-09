@@ -602,3 +602,16 @@ a:focus-visible .hex-node circle { stroke: #E0170F; stroke-width: 3; }
 .lead-sheet { animation: lead-up .35s cubic-bezier(.2,.8,.2,1); }
 @media (min-width: 768px) { .lead-sheet { animation: lead-pop .28s ease-out; } }
 @media (prefers-reduced-motion: reduce) { .lead-sheet { animation: none; } }
+
+/* Admin: menu drawer and dashboard entrance (calm, and off for reduced motion) */
+@keyframes admin-fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes admin-slide { from { transform: translateX(-100%) } to { transform: none } }
+@keyframes admin-rise { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+@keyframes admin-grow { from { transform: scaleY(0) } to { transform: scaleY(1) } }
+@keyframes admin-grow-x { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+.admin-fade { animation: admin-fade .2s ease-out both }
+.admin-slide { animation: admin-slide .25s cubic-bezier(.2,.8,.2,1) both }
+.admin-rise { animation: admin-rise .45s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 60ms) }
+.admin-bar { transform-origin: bottom; animation: admin-grow .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 30ms) }
+.admin-bar-x { transform-origin: left; animation: admin-grow-x .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 50ms) }
+@media (prefers-reduced-motion: reduce) { .admin-fade, .admin-slide, .admin-rise, .admin-bar, .admin-bar-x { animation: none } }

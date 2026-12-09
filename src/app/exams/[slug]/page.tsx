@@ -11,6 +11,8 @@ import { getMbaExam, MBA_EXAM_SLUGS } from "@/data/mba/exams"
 import ExamFilterPageView, { examFilterMetadata } from "@/components/exams/ExamFilterPageView"
 import { getExamFilterPage, allExamFilterSlugs } from "@/lib/examFilterPages"
 import { MbaExamHub, examHubMetadata } from "@/components/exams/MbaExamRoutes"
+import { getDbExam } from "@/lib/dbExams"
+import DbExamPage, { dbExamMetadata } from "@/components/exams/DbExamPage"
 
 export const revalidate = 3600
 
@@ -31,6 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const mbaExam = getMbaExam(slug)
   if (mbaExam) return examHubMetadata(mbaExam)
+  const dbExam = await getDbExam(slug)
+  if (dbExam) return dbExamMetadata(dbExam)
   const exam = exams.find(e => e.name.toLowerCase().replace(/\s+/g, "-") === slug)
   if (!exam) {
     const fp = getExamFilterPage(slug)
@@ -47,6 +51,8 @@ export default async function ExamDetailPage({ params }: Props) {
   const { slug } = await params
   const mbaExam = getMbaExam(slug)
   if (mbaExam) return <MbaExamHub exam={mbaExam} />
+  const dbExam = await getDbExam(slug)
+  if (dbExam) return <DbExamPage exam={dbExam} />
 
   const exam = exams.find(e => e.name.toLowerCase().replace(/\s+/g, "-") === slug)
   if (!exam) {

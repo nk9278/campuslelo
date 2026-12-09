@@ -57,7 +57,9 @@ export async function upsertCourseAction(
   if (error) return { error: error.message }
 
   revalidatePath('/admin/courses')
-  revalidatePath(`/colleges/${payload.college_id}`)
+  // refresh the public profile (its URL uses the slug, not the id)
+  const { data: col } = await createAdminClient().from('colleges').select('slug').eq('id', payload.college_id).maybeSingle()
+  if ((col as { slug?: string } | null)?.slug) revalidatePath(`/colleges/${(col as { slug: string }).slug}`)
   return { success: true }
 }
 

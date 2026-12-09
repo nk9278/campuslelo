@@ -455,7 +455,7 @@ export default function ReviewSection({ collegeSlug, collegeName, staticReviews 
           <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-8 text-center">
             <Star className="w-10 h-10 text-gray-200 mx-auto mb-3" />
             <p className="font-semibold text-gray-700 mb-1">Be the first to review {collegeName}!</p>
-            <p className="text-sm text-gray-400 mb-4">Your experience helps thousands of students choose the right college.</p>
+            <p className="text-sm text-gray-400 mb-4">Your honest experience helps other students choose.</p>
             <button
               onClick={() => setShowForm(true)}
               className="inline-flex items-center gap-2 font-semibold text-white px-6 py-2.5 rounded-xl text-sm hover:opacity-90 transition-all"

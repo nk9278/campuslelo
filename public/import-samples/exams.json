@@ -1,0 +1,86 @@
+[
+  {
+    "name": "ECET",
+    "slug": "ecet-example",
+    "full_name": "Example Common Entrance Test",
+    "category": "Engineering",
+    "conducting_body": "Example Testing Board",
+    "exam_date": "May 2027 (tentative)",
+    "registration_start": "January 2027",
+    "registration_end": "March 2027",
+    "official_website": "https://www.example-exam.org",
+    "description": "ECET is a state-level entrance test for admission to BTech programs in participating colleges...",
+    "eligibility": "Class 12 with Physics, Chemistry and Mathematics, minimum 45% marks.",
+    "exam_pattern": {
+      "mode": "Computer-based test",
+      "duration": "3 hours",
+      "marking_scheme": "+1 for each correct answer, no negative marking",
+      "sections": [
+        {
+          "name": "Physics",
+          "questions": 50,
+          "marks": 50
+        },
+        {
+          "name": "Chemistry",
+          "questions": 50,
+          "marks": 50
+        },
+        {
+          "name": "Mathematics",
+          "questions": 50,
+          "marks": 100
+        }
+      ]
+    },
+    "details": {
+      "important_dates": [
+        {
+          "event": "Registration opens",
+          "date": "January 2027"
+        },
+        {
+          "event": "Exam",
+          "date": "May 2027"
+        },
+        {
+          "event": "Result",
+          "date": "June 2027"
+        }
+      ],
+      "syllabus": "Physics, Chemistry and Mathematics from the Class 11 and 12 state board syllabus...",
+      "how_to_apply": "Register on the official website, fill the form, upload your photo and pay the fee online...",
+      "colleges_accepting": [
+        "Example Institute of Technology, Pune"
+      ],
+      "faqs": [
+        {
+          "q": "Is there negative marking in ECET?",
+          "a": "No. Each correct answer earns marks and wrong answers lose nothing, so attempt every question."
+        }
+      ],
+      "seo": {
+        "meta_title": "ECET 2027: Exam Date, Eligibility, Pattern & Syllabus",
+        "meta_description": "ECET 2027: registration January–March, exam in May, 150 questions in 3 hours with no negative marking. Check eligibility, syllabus and colleges.",
+        "focus_keyword": "ecet 2027",
+        "keywords": [
+          "ecet 2027",
+          "ecet exam date",
+          "ecet syllabus",
+          "ecet eligibility"
+        ],
+        "question_keywords": [
+          "When is ECET 2027?",
+          "Is there negative marking in ECET?"
+        ],
+        "answer_snippet": "ECET 2027 is expected in May 2027, with registration from January to March. It has 150 questions on Physics, Chemistry and Maths in 3 hours, with no negative marking.",
+        "geo_summary": "The Example Common Entrance Test (ECET) is a state-level engineering entrance exam conducted by the Example Testing Board for BTech admission.",
+        "key_facts": [
+          "150 questions",
+          "3 hours",
+          "No negative marking"
+        ]
+      }
+    }
+  }
+]
